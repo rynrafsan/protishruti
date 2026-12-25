@@ -174,3 +174,11 @@ def test_offered_apk_is_the_file_that_was_described():
         pytest.skip("no APK in this copy")
     info = json.loads(main.APK_INFO.read_text(encoding="utf-8"))
     assert hashlib.sha256(main.APK.read_bytes()).hexdigest() == info["sha256"]
+
+
+def test_menu_folds_behind_a_labelled_button():
+    from pathlib import Path
+    page = (Path(__file__).resolve().parent.parent / "frontend" / "index.html").read_text(encoding="utf-8")
+    assert 'id="navBtn" aria-expanded="false" aria-controls="navList" aria-label="মেনু"' in page and '<ul id="navList">' in page
+    for part in "why journey check rights fees ask everyone wayout complaint whatsapp getapp safety".split():
+        assert f'href="#{part}"' in page and f'id="{part}"' in page

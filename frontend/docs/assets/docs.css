@@ -251,6 +251,7 @@ main { padding: 34px 48px 120px; min-width: 0; }
   main { padding: 26px 30px 100px; }
   .col { margin: 0 auto; }
 }
+@media (max-width: 820px) { .tb-btn .label { display: none; } }
 @media (max-width: 720px) {
   :root { --topbar: 54px; }
   body { font-size: 16.5px; }

@@ -638,7 +638,6 @@ footer .chain i.on { background: #2E9E6B; }
 .secbar a:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
 main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px); }
 @media (max-width: 1180px) { .secbar a.sec { padding: 3px 8px 0; font-size: 14.5px; } .secbar .brand small { display: none; } }
-.secbar ul.more { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 28px; }
 @media (max-width: 680px) {
   :root { --navh: 50px; }
   .secbar .wrap { gap: 10px; padding-right: 0; }
@@ -646,6 +645,37 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
   .secbar .brand svg { width: 34px; height: 34px; }
   .secbar ul { margin-left: 0; }
   .secbar a.sec { font-size: 14.5px; padding: 3px 10px 0; }
+}
+/* Menu button: the script adds .burger when the links do not fit in one line. Without the script the links scroll sideways. */
+@media (min-width: 1181px) { .secbar .wrap { max-width: 1480px; } }
+.navgo, .navbtn { display: none; }
+.secbar.burger .wrap { max-width: 1120px; padding-right: 24px; }
+.secbar.burger .brand { margin-right: auto; }
+.secbar.burger .brand span { display: block; }
+.secbar.burger .navgo { display: inline-flex; align-items: center; min-height: 40px; padding: 2px 14px 0; background: var(--gold); color: var(--green-900); font-weight: 600; font-size: 15px; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+.secbar.burger .navbtn { display: inline-flex; align-items: center; gap: 9px; min-width: 44px; min-height: 44px; padding: 0 10px; background: none; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; color: #fff; font: 600 15px/1 var(--body); cursor: pointer; }
+.navbtn:hover { border-color: #fff; }
+.navbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.navbtn i { position: relative; width: 20px; height: 14px; flex: none; }
+.navbtn i::before, .navbtn i::after, .navbtn i b { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .18s, opacity .18s; }
+.navbtn i::before { top: 0; } .navbtn i b { top: 6px; } .navbtn i::after { top: 12px; }
+.navbtn[aria-expanded="true"] i::before { transform: translateY(6px) rotate(45deg); }
+.navbtn[aria-expanded="true"] i::after { transform: translateY(-6px) rotate(-45deg); }
+.navbtn[aria-expanded="true"] i b { opacity: 0; }
+.secbar.burger ul { display: none; }
+.secbar.burger.open ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 20px; position: absolute; top: 100%; left: 0; right: 0; height: auto; max-height: calc(100vh - var(--navh)); max-height: calc(100dvh - var(--navh)); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 8px max(16px, calc((100% - 1120px) / 2 + 24px)) 18px; background: var(--green-900); border-top: 1px solid rgba(200,164,86,.4); box-shadow: 0 18px 30px -14px rgba(0,0,0,.6); }
+.secbar.burger li[hidden] { display: none; }
+.secbar.burger a.sec { flex: 1; min-height: 48px; padding: 2px 12px 0; font-size: 17px; white-space: normal; border-bottom: 1px solid rgba(255,255,255,.12); border-left: 3px solid transparent; }
+.secbar.burger a.sec:hover { background: rgba(255,255,255,.06); }
+.secbar.burger a.sec[aria-current="true"] { border-bottom-color: rgba(255,255,255,.12); border-left-color: var(--gold); background: rgba(255,255,255,.06); }
+@media (max-width: 680px) { .secbar.burger .wrap { padding-right: 16px; } }
+@media (max-width: 400px) { .secbar.burger .navbtn span { display: none; } }
+@media (max-width: 330px) { .secbar.burger .brand span { display: none; } }
+/* Fingers need bigger targets than a mouse */
+@media (max-width: 960px), (pointer: coarse) {
+  .examples button, .quick button, .qchips button, .topics button, .tool { min-height: 44px; }
+  .examples button, .quick button { padding-left: 15px; padding-right: 15px; }
+  .chips .x { min-width: 40px; min-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -661,7 +691,9 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
         <svg aria-hidden="true" focusable="false" viewBox="8 7 48 50"><defs><clipPath id="navmarkclip"><path d="M29.5 9h15l9 9v33a4 4 0 0 1-4 4H29.5a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/></clipPath></defs><path d="M29.5 9h15l9 9v33a4 4 0 0 1-4 4H29.5a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z" fill="#FBFAF4"/><path d="M44.5 9v5.5a3.5 3.5 0 0 0 3.5 3.5H53.5z" fill="#E9D9AE"/><path d="M44.5 29h4M44.5 35h4M31.5 46h16" stroke="#1B6B53" stroke-width="2.4" stroke-linecap="round" opacity=".45"/><path d="M15.5 22h21a5 5 0 0 1 5 5v11.5a5 5 0 0 1-5 5H22.5l-7.5 7v-7a5 5 0 0 1-4.5-5V27a5 5 0 0 1 5-5z" fill="#C8A456"/><path d="M15.5 22h21a5 5 0 0 1 5 5v11.5a5 5 0 0 1-5 5H22.5l-7.5 7v-7a5 5 0 0 1-4.5-5V27a5 5 0 0 1 5-5z" fill="#1B6B53" clip-path="url(#navmarkclip)"/><path d="M18.0 33l5 5 10.5-11" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span><b>প্রতিশ্রুতি</b><small>Protishruti</small></span>
       </a>
-    <ul>
+    <a class="navgo" href="#check">যাচাই করুন</a>
+    <button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navList" aria-label="মেনু"><i aria-hidden="true"><b></b></i><span>মেনু</span></button>
+    <ul id="navList">
       <li><a class="sec" href="#why">কেন প্রতিশ্রুতি</a></li>
       <li><a class="sec" href="#journey">কখন কাজে লাগে</a></li>
       <li><a class="sec is-primary" href="#check">যাচাই করুন</a></li>
@@ -1958,11 +1990,31 @@ function render(d) {
     if (!a) return;
     a.setAttribute('aria-current', 'true');
     const l = a.offsetLeft - list.offsetLeft, r = l + a.offsetWidth;
-    if (l < list.scrollLeft || r > list.scrollLeft + list.clientWidth) list.scrollTo({ left: l - 12, behavior: 'smooth' });
+    if (!bar.classList.contains('burger') && (l < list.scrollLeft || r > list.scrollLeft + list.clientWidth)) list.scrollTo({ left: l - 12, behavior: 'smooth' });
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
-  const fit = () => { list.classList.remove('more'); list.classList.toggle('more', list.scrollWidth > list.clientWidth + 2); mark(); };
+  /* Menu button: only when the links do not fit in one line */
+  const btn = $('navBtn');
+  function open(on, back) {
+    bar.classList.toggle('open', on); btn.setAttribute('aria-expanded', on);
+    if (!on && back) btn.focus();
+  }
+  function fit() {
+    const was = bar.classList.contains('burger');
+    bar.classList.remove('burger');  // measure the links in one line
+    const tight = list.scrollWidth > list.clientWidth + 2;
+    bar.classList.toggle('burger', tight);
+    if (was && !tight) open(false);
+    mark();
+  }
+  btn.addEventListener('click', () => open(!bar.classList.contains('open')));
+  list.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) open(false, true); });
+  document.addEventListener('click', e => { if (!bar.contains(e.target) || e.target.closest('.brand, .navgo')) open(false); });
+  bar.addEventListener('focusout', e => { if (e.relatedTarget && !bar.contains(e.relatedTarget)) open(false); });
   addEventListener('resize', fit);
+  new MutationObserver(fit).observe(list, { attributes: true, attributeFilter: ['hidden'], subtree: true });  // features appear later
+  if (document.fonts) document.fonts.ready.then(fit);
   fit();
 })();
 </script>

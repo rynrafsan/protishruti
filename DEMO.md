@@ -7,7 +7,8 @@ The people, papers and money in this demo are invented (SPECIMEN). The clicks we
 1. Open the site 10 minutes early, so the free server is awake.
 2. Copy the text below to your clipboard, and have `data/demo/specimen_visa.json` on the computer.
 3. In a second tab, open `/docs/admin/review` and sign in. Leave it open.
-4. In a third tab, open `/complaint/demo`. It is the backup if anything is slow.
+4. On a screen narrower than about 1360 px, the top-bar links are behind the **মেনু** button.
+5. In a third tab, open `/complaint/demo`. It is the backup if anything is slow.
 
 ```
 সৌদি আরবে ড্রাইভারের কাজ, বেতন ৩৫ হাজার টাকা। আমি নগদ ৪ লাখ ৫০ হাজার টাকা দিয়েছি।
