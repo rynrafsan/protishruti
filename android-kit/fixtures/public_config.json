@@ -1,0 +1,8 @@
+{
+  "llm_provider": "mock",
+  "asr_enabled": false,
+  "asr_backend": "local",
+  "chain_valid": true,
+  "whatsapp_number": null,
+  "whatsapp_link": null
+}

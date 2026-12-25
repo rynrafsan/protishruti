@@ -15,7 +15,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 
-from .redact import redact
+from .redact import redact, redact_promise
 from . import asr, config, docreader, explain, extract, record, rules, whatsapp
 from .docsite import live as docs_live, routes as docs_routes
 from .schema import CheckResult, Promise
@@ -62,12 +62,13 @@ def _read_safely(data: bytes, filename: str, mime: str | None, hint: str | None 
     try:
         return docreader.read_document(data, filename, mime, hint=hint)
     except Exception as e:  # API key, quota, network, model output...
-        log.exception("Could not read %s", filename)
+        reason = redact(f"{type(e).__name__}: {e}"[:200])
+        log.error("Could not read %s: %s", redact(filename or ""), reason)  # no traceback: it can quote the document
         name = (filename or "").lower()
-        guess = next((t for t in ("visa", "payslip", "demand_letter", "contract") if t.split("_")[0] in name), "contract")
+        # A file called "contract" that nobody could read is not proof of a contract, so it stays unknown
+        guess = next((t for t in ("visa", "payslip", "demand_letter") if t.split("_")[0] in name), docreader.UNKNOWN)
         src = hint if hint in docreader.DOC_TYPES else guess
-        reason = f"{type(e).__name__}: {e}"[:200]
-        return Promise(source=src, unreadable_fields=[f"all fields (could not read {filename}: {reason})"])
+        return redact_promise(Promise(source=src, unreadable_fields=[f"all fields (could not read {filename}: {reason})"]))
 
 
 @app.get("/", include_in_schema=False)
@@ -143,7 +144,7 @@ async def transcribe(audio: UploadFile = File(...)):
                              suffix=Path(audio.filename or "").suffix or ".ogg"))["text"]
     except RuntimeError as e:
         raise HTTPException(400, str(e))
-    log.info("Heard: %s", heard)
+    log.info("Heard %d characters", len(heard))  # never the words: they can hold names and numbers
     return {"text": redact(heard)}
 
 
@@ -163,11 +164,11 @@ async def check(
     # re-transcribing the audio; the audio is still kept in the record.
     if audio is not None and audio.filename:
         data = await audio.read()
-        attachments[f"audio:{audio.filename}"] = data
+        attachments[f"audio:{redact(audio.filename)}"] = data
     if audio is not None and audio.filename and not (transcript or "").strip():
         try:
             heard = (await _step("Speech-to-text", asr.transcribe, data, suffix=Path(audio.filename).suffix or ".ogg"))["text"]
-            log.info("Heard: %s", heard)
+            log.info("Heard %d characters", len(heard))
             if heard:
                 transcript, from_voice = heard, True
         except RuntimeError as e:
@@ -175,7 +176,7 @@ async def check(
                 raise HTTPException(400, str(e))
     if promise_json:
         try:
-            promise = Promise.model_validate(json.loads(promise_json))
+            promise = redact_promise(Promise.model_validate(json.loads(promise_json)))
         except ValueError as e:
             raise HTTPException(400, f"promise_json is not valid: {e}"[:300])
     elif transcript:
@@ -187,18 +188,18 @@ async def check(
     docs, slips = [], []
     for up in documents:
         b = await up.read()
-        attachments[f"doc:{up.filename}"] = b
-        docs.append(await _step(f"Reading {up.filename}", _read_safely, b, up.filename, up.content_type))
+        attachments[f"doc:{redact(up.filename or '')}"] = b
+        docs.append(await _step(f"Reading {redact(up.filename or '')}", _read_safely, b, up.filename, up.content_type))
     for up in payslips:
         b = await up.read()
-        attachments[f"payslip:{up.filename}"] = b
-        slips.append(await _step(f"Reading {up.filename}", _read_safely, b, up.filename, up.content_type, hint="payslip"))
+        attachments[f"payslip:{redact(up.filename or '')}"] = b
+        slips.append(await _step(f"Reading {redact(up.filename or '')}", _read_safely, b, up.filename, up.content_type, hint="payslip"))
     slips += [d for d in docs if d.source == "payslip"]  # a payslip uploaded as a document
     docs = [d for d in docs if d.source != "payslip"]
 
     # 3. Rules decide; 4. AI explains
     flags = rules.run_rules(promise, docs, slips)
-    missing = rules.not_checked(promise, docs)
+    missing = rules.not_checked(promise, docs, slips)
     text = await _step("Writing the explanation", explain.explain, flags, missing)
 
     result = CheckResult(transcript=redact(transcript) if transcript else None, promise=promise, documents=docs, payslips=slips, flags=flags,
@@ -212,6 +213,6 @@ async def check(
 @app.get("/api/records/{record_id}", response_class=HTMLResponse)
 def get_record(record_id: str):
     """Printable Promise Record page."""
-    if not record_id.isalnum() or not (config.RECORDS_DIR / f"{record_id}.json").exists():
+    if not record.exists(record_id):
         raise HTTPException(404, "Record not found")
     return record.render_html(record_id)

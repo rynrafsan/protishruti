@@ -1,0 +1,144 @@
+{
+  "topics": [
+    {
+      "id": "fees",
+      "label": "খরচ ও টাকা",
+      "questions": [
+        "সৌদি যেতে সরকারি খরচ কত?",
+        "কাতার যেতে ৪ লাখ টাকা দিয়েছি, বেশি হয়েছে?",
+        "নারী গৃহকর্মী সৌদি গেলে কত টাকা লাগে?",
+        "কোন দেশে যেতে সরকারি খরচ কত, পুরো তালিকা",
+        "ফ্রি ভিসা কি আসলেই ফ্রি?"
+      ],
+      "doc_title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+      "sections": [
+        "সরকার খরচের সীমা ঠিক করে দেয়",
+        "দেশভিত্তিক সর্বোচ্চ খরচ",
+        "সৌদি আরবে নারী গৃহকর্মী: শূন্য খরচ",
+        "বাস্তবে কর্মীরা কত দেন",
+        "ফ্রি ভিসা ও ভিসা কেনাবেচা"
+      ],
+      "sources": [
+        "https://www.dhakatribune.com/amp/bangladesh/399203/highest-costs-lowest-returns-bangladeshi",
+        "https://www.dhakatribune.com/bangladesh/399203/highest-costs-lowest-returns-bangladeshi",
+        "https://www.thedailystar.net/frontpage/saudi-job-tk-165-lakh-1278076",
+        "https://www.thedailystar.net/node/2959876"
+      ]
+    },
+    {
+      "id": "agencies",
+      "label": "দালাল ও এজেন্সি",
+      "questions": [
+        "এজেন্সির লাইসেন্স কীভাবে যাচাই করব?",
+        "RL নম্বর কী?",
+        "দালালকে টাকা দিলে কী লিখে রাখব?"
+      ],
+      "doc_title": "রিক্রুটিং এজেন্সি ও লাইসেন্স যাচাই",
+      "sections": [
+        "RL লাইসেন্স কী",
+        "লাইসেন্স কীভাবে যাচাই করবেন",
+        "ওভারসিজ এমপ্লয়মেন্ট প্ল্যাটফর্ম",
+        "দালাল ও সাব-এজেন্ট"
+      ],
+      "sources": [
+        "https://blog.wego.com/bmet-verify-recruitment-agency/",
+        "https://thefinancialexpress.com.bd/national/bmets-services-digitalised-through-overseas-employment-platform-asif-nazrul",
+        "https://www.tbsnews.net/bangladesh/migration/government-exploring-ways-register-middlemen-overseas-recruitment-process"
+      ]
+    },
+    {
+      "id": "complaints",
+      "label": "অভিযোগ ও টাকা ফেরত",
+      "questions": [
+        "বিএমইটি-তে অভিযোগ কীভাবে করব?",
+        "জেলায় অভিযোগ করার অফিস কোনটা?",
+        "সালিশে টাকা ফেরত পেতে কত দিন লাগে?",
+        "দালালের বিরুদ্ধে আদালতে মামলা করা যায়?"
+      ],
+      "doc_title": "অভিযোগ, সালিশ ও ক্ষতিপূরণ",
+      "sections": [
+        "বিএমইটি-তে অভিযোগ",
+        "জেলা অফিসে",
+        "সালিশে কত সময় ও কত টাকা",
+        "বায়রা-র সালিশ সেল ও আদালত"
+      ],
+      "sources": [
+        "https://thefinancialexpress.com.bd/analysis/the-migration-grievance-redress-mechanism-1547821416",
+        "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416",
+        "https://www.tbsnews.net/node/774514"
+      ]
+    },
+    {
+      "id": "oema_2013",
+      "label": "আইন ও অধিকার",
+      "questions": [
+        "দালাল মিথ্যা প্রতিশ্রুতি দিলে শাস্তি কী?",
+        "ক্ষতিপূরণের মামলা কে করতে পারে?",
+        "এজেন্সির দোষে দেশে ফিরতে হলে খরচ কে দেবে?",
+        "চুক্তিপত্র পাওয়া কি আমার অধিকার?"
+      ],
+      "doc_title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩ (OEMA 2013)",
+      "sections": [
+        "আইনটি কী",
+        "ধারা ৩১: মিথ্যা প্রতিশ্রুতি দিয়ে টাকা নেওয়া অপরাধ",
+        "ধারা ২৮: ক্ষতিপূরণের মামলা",
+        "ধারা ২২: তথ্য পাওয়ার অধিকার",
+        "ধারা ২৭: আইনি সহায়তার অধিকার",
+        "ধারা ২৯: দেশে ফেরার অধিকার",
+        "অধ্যায় ৩: রিক্রুটিং এজেন্সি ও লাইসেন্স"
+      ],
+      "sources": [
+        "https://www.tbsnews.net/node/260497",
+        "https://www.thedailystar.net/node/3391481"
+      ]
+    },
+    {
+      "id": "helplines",
+      "label": "বিদেশে বিপদে",
+      "questions": [
+        "বিদেশে বেতন না দিলে কোথায় যাব?",
+        "বিদেশ থেকে কোন নম্বরে ফোন করব?",
+        "বিনা টাকায় উকিল কোথায় পাব?",
+        "জীবন ঝুঁকিতে থাকলে কী করব?"
+      ],
+      "doc_title": "হেল্পলাইন ও সাহায্যের জায়গা",
+      "sections": [
+        "প্রবাসবন্ধু কল সেন্টার ১৬১৩৫",
+        "বিনা খরচে আইনি সহায়তা: লিগ্যাল এইড ১৬৬৯৯",
+        "জরুরি বিপদে ৯৯৯",
+        "দূতাবাসের শ্রম কল্যাণ উইং"
+      ],
+      "sources": [
+        "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416",
+        "https://www.bssnews.net/bangla/law-and-courts/263685",
+        "https://www.dhakatribune.com/bangladesh/293573/govt-launches-probash-bondhu-hotline-service-for"
+      ]
+    },
+    {
+      "id": "safe_migration",
+      "label": "যাওয়ার আগে",
+      "questions": [
+        "ভিসায় লেখা কাজ আর দালালের কথা না মিললে কী করব?",
+        "কোন কোন কাগজের কপি রাখব?",
+        "রাশিয়া যাওয়া কি ঝুঁকিপূর্ণ?",
+        "চুক্তিপত্রে কী কী লেখা থাকা দরকার?"
+      ],
+      "doc_title": "নিরাপদ অভিবাসনের প্রস্তুতি",
+      "sections": [
+        "লিখিত চুক্তিপত্র আগে",
+        "ভিসায় কী লেখা আছে মিলিয়ে নিন",
+        "কাগজের কপি নিজের কাছে",
+        "মানবপাচার থেকে সতর্কতা"
+      ],
+      "sources": [
+        "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416",
+        "https://www.ecoi.net/en/file/local/1403190/1930_1499338332_int-cmw-ngo-bgd-26841-e.pdf",
+        "https://www.ilo.org/ilo-helpdesk-questions-and-answers-business-and-labour-migration",
+        "https://www.tbsnews.net/bangladesh/migration/false-promises-abroad-no-justice-home-new-study-sheds-light-migrants-perils"
+      ]
+    }
+  ],
+  "passages": 28,
+  "contextual": true,
+  "generate": false
+}

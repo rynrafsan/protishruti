@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 import uuid
 from datetime import datetime, timezone
 
@@ -22,38 +23,61 @@ def _canonical(obj) -> bytes:
     return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
-def _last_hash() -> str:
-    if CHAIN.exists():
+def _read_chain() -> list[dict] | None:
+    """The chain, [] before the first record, or None when the file is damaged."""
+    if not CHAIN.exists():
+        return []
+    try:
         chain = json.loads(CHAIN.read_text(encoding="utf-8"))
-        if chain:
-            return chain[-1]["hash"]
-    return "0" * 64
+        return chain if all(link["record_id"] and link["hash"] for link in chain) else None
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def _read_record(record_id: str) -> dict | None:
+    try:
+        body = json.loads((config.RECORDS_DIR / f"{record_id}.json").read_text(encoding="utf-8"))
+        return body if body["hash"] and body["prev_hash"] and body["result"] else None
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def exists(record_id: str) -> bool:
+    """True for a readable record (not for chain.json, which sits in the same folder)."""
+    return bool(re.fullmatch(r"[0-9a-f]{12}", record_id)) and _read_record(record_id) is not None
 
 
 def save_record(result: CheckResult, attachments: dict[str, bytes]) -> tuple[str, str]:
+    chain = _read_chain()
+    if chain is None:  # keep the damaged file as evidence; verify_chain() goes on reporting it
+        CHAIN.rename(CHAIN.with_name(f"chain.damaged-{uuid.uuid4().hex[:8]}"))
+        chain = []
     rid = uuid.uuid4().hex[:12]
     body = {
         "record_id": rid,
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "prev_hash": _last_hash(),
+        "prev_hash": chain[-1]["hash"] if chain else "0" * 64,
         "attachments_sha256": {name: hashlib.sha256(b).hexdigest() for name, b in attachments.items()},
         "result": result.model_dump(exclude={"record_id", "record_hash"}),
     }
     digest = hashlib.sha256(_canonical(body)).hexdigest()
     body["hash"] = digest
     (config.RECORDS_DIR / f"{rid}.json").write_text(json.dumps(body, ensure_ascii=False, indent=2), encoding="utf-8")
-    chain = json.loads(CHAIN.read_text(encoding="utf-8")) if CHAIN.exists() else []
     chain.append({"record_id": rid, "hash": digest, "prev_hash": body["prev_hash"]})
     CHAIN.write_text(json.dumps(chain, indent=2), encoding="utf-8")
     return rid, digest
 
 
 def verify_chain() -> bool:
-    if not CHAIN.exists():
-        return True
+    """False when a record was changed, or when a record or the chain file is missing or damaged."""
+    chain = _read_chain()
+    if chain is None or any(CHAIN.parent.glob("chain.damaged-*")):
+        return False
     prev = "0" * 64
-    for link in json.loads(CHAIN.read_text(encoding="utf-8")):
-        body = json.loads((config.RECORDS_DIR / f"{link['record_id']}.json").read_text(encoding="utf-8"))
+    for link in chain:
+        body = _read_record(link["record_id"])
+        if body is None:
+            return False
         stored = body.pop("hash")
         if body["prev_hash"] != prev or hashlib.sha256(_canonical(body)).hexdigest() != stored:
             return False

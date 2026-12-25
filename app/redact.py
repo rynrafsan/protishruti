@@ -32,3 +32,16 @@ def redact(text: str) -> str:
         out.append(text[pos:s]); out.append(repl); pos = e
     out.append(text[pos:])
     return "".join(out)
+
+
+def redact_promise(p):
+    """The same Promise with ID numbers masked in every text field, including evidence."""
+    def mask(v):
+        if isinstance(v, str):
+            return redact(v)
+        if isinstance(v, list):
+            return [mask(x) for x in v]
+        if isinstance(v, dict):
+            return {k: mask(x) for k, x in v.items()}
+        return v
+    return type(p).model_validate(mask(p.model_dump()))

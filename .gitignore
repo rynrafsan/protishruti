@@ -6,3 +6,5 @@ data/synthetic/
 .venv/
 .pytest_cache/
 data/runtime/
+.idea/
+protishruti-pack.zip

@@ -1,0 +1,125 @@
+package com.protishruti.app.data
+
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.FormBody
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.Response
+import java.io.File
+import java.io.IOException
+import java.io.InterruptedIOException
+import java.util.concurrent.TimeUnit
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+
+/** What went wrong, in terms a worker can act on. The server's own message is never shown. */
+enum class Problem { OFFLINE, TIMEOUT, VOICE_OFF, VOICE_FAILED, TOO_LARGE, BAD_INPUT, NOT_FOUND, SERVER }
+
+class ApiException(val problem: Problem, cause: Throwable? = null) : IOException(problem.name, cause)
+
+/** FastAPI sends `detail` as a string, or as a list of field errors. */
+fun errorDetail(body: String): String? = runCatching {
+    when (val detail = (ApiJson.parseToJsonElement(body) as? JsonObject)?.get("detail")) {
+        is JsonPrimitive -> detail.contentOrNull
+        is JsonArray -> detail.joinToString("; ") { ((it as? JsonObject)?.get("msg") as? JsonPrimitive)?.contentOrNull.orEmpty() }
+        else -> null
+    }
+}.getOrNull()
+
+fun problemFor(status: Int, body: String): Problem {
+    val detail = errorDetail(body).orEmpty()
+    return when {
+        "ASR is disabled" in detail -> Problem.VOICE_OFF
+        status == 413 || "larger than 25 MB" in detail -> Problem.TOO_LARGE
+        "Speech-to-text" in detail || "ASR_BACKEND" in detail -> Problem.VOICE_FAILED
+        status == 404 -> Problem.NOT_FOUND
+        status in 400..499 && status != 429 -> Problem.BAD_INPUT
+        else -> Problem.SERVER
+    }
+}
+
+/** A file ready to send. The server reads the type from the name, so the extension must be right. */
+class Upload(val file: File, val name: String, val mime: String)
+
+class Api(private val baseUrl: String, timeoutSeconds: Long = 240) {
+    private val http = OkHttpClient.Builder()
+        .connectTimeout(30, TimeUnit.SECONDS)
+        .writeTimeout(60, TimeUnit.SECONDS)
+        .readTimeout(timeoutSeconds, TimeUnit.SECONDS) // the free server sleeps, and each paper can take a minute
+        .callTimeout(timeoutSeconds, TimeUnit.SECONDS)
+        .build()
+
+    suspend fun health() { send(get("/health")) }
+    suspend fun config(): PublicConfig = parse(PublicConfig.serializer(), send(get("/api/public-config")))
+    suspend fun legalJson(): String = send(get("/api/legal"))
+    suspend fun topicsJson(): String = send(get("/api/ask/topics"))
+    suspend fun recordHtml(id: String): String = send(get("/api/records/$id"))
+
+    suspend fun transcribe(audio: Upload): String {
+        val body = form().addFormDataPart("audio", audio.name, audio.body()).build()
+        return parse(Transcript.serializer(), send(post("/api/transcribe", body))).text
+    }
+
+    suspend fun ask(question: String): Answer =
+        parse(Answer.serializer(), send(post("/api/ask", FormBody.Builder().add("question", question).build())))
+
+    /** Returns the raw reply so that it can be kept across a restart; read it with [parse]. */
+    suspend fun check(transcript: String, fromVoice: Boolean, audio: Upload?, documents: List<Upload>, payslips: List<Upload>): String {
+        val body = form().addFormDataPart("transcript", transcript)
+        if (fromVoice) body.addFormDataPart("from_voice", "true")
+        audio?.let { body.addFormDataPart("audio", it.name, it.body()) }
+        documents.forEach { body.addFormDataPart("documents", it.name, it.body()) }
+        payslips.forEach { body.addFormDataPart("payslips", it.name, it.body()) }
+        return send(post("/api/check", body.build()))
+    }
+
+    private fun get(path: String) = Request.Builder().url(baseUrl + path).build()
+    private fun post(path: String, body: RequestBody) = Request.Builder().url(baseUrl + path).post(body).build()
+    private fun form() = MultipartBody.Builder().setType(MultipartBody.FORM)
+    private fun Upload.body() = file.asRequestBody(mime.toMediaType())
+
+    private suspend fun send(request: Request): String = suspendCancellableCoroutine { waiting ->
+        val call = http.newCall(request)
+        waiting.invokeOnCancellation { call.cancel() }
+        call.enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                if (waiting.isActive) waiting.resumeWithException(readable(e))
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                val result = runCatching {
+                    response.use {
+                        val text = it.body.string()
+                        if (!it.isSuccessful) throw ApiException(problemFor(it.code, text))
+                        text
+                    }
+                }
+                if (!waiting.isActive) return
+                result.fold({ waiting.resume(it) }, { waiting.resumeWithException(readable(it)) })
+            }
+        })
+    }
+
+    private fun readable(e: Throwable): Throwable = when (e) {
+        is ApiException -> e
+        is InterruptedIOException -> ApiException(Problem.TIMEOUT, e)
+        else -> ApiException(Problem.OFFLINE, e)
+    }
+
+    companion object {
+        /** A reply that is not the expected JSON is a server problem, not a crash. */
+        fun <T> parse(type: KSerializer<T>, json: String): T =
+            try { ApiJson.decodeFromString(type, json) } catch (e: IllegalArgumentException) { throw ApiException(Problem.SERVER, e) }
+    }
+}

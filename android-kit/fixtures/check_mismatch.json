@@ -1,0 +1,178 @@
+{
+  "transcript": "সৌদিতে ফ্যাক্টরির কাজ, বেতন ৩৫ হাজার টাকা। আমি মোট ৪ লাখ টাকা দিয়েছি। লাইসেন্স RL-9001।",
+  "promise": {
+    "source": "voice_note",
+    "employer_name": null,
+    "job_title": "factory worker",
+    "visa_category": null,
+    "country": "SA",
+    "monthly_salary": {
+      "amount": 35000.0,
+      "currency": "BDT"
+    },
+    "hours_per_day": null,
+    "contract_months": null,
+    "fees_paid": [
+      {
+        "amount_bdt": 400000.0,
+        "paid_to": "broker",
+        "date": null
+      }
+    ],
+    "agency_license_no": "RL-9001",
+    "visa_expiry": null,
+    "has_written_contract": null,
+    "pay_period": null,
+    "deductions_amount": null,
+    "deductions_reason": null,
+    "salary_delay_days": null,
+    "evidence": [
+      {
+        "field": "job_title",
+        "span": "ফ্যাক্টরি",
+        "bbox": null,
+        "confidence": 0.5
+      },
+      {
+        "field": "monthly_salary",
+        "span": "বেতন 35 হাজার",
+        "bbox": null,
+        "confidence": 0.5
+      },
+      {
+        "field": "fees_paid",
+        "span": "4 লাখ টাকা দিয়েছি",
+        "bbox": null,
+        "confidence": 0.5
+      }
+    ],
+    "unreadable_fields": []
+  },
+  "documents": [
+    {
+      "source": "visa",
+      "employer_name": "Al Noor Trading (FICTIONAL)",
+      "job_title": "cleaner",
+      "visa_category": "domestic worker",
+      "country": "SA",
+      "monthly_salary": {
+        "amount": null,
+        "currency": null
+      },
+      "hours_per_day": null,
+      "contract_months": null,
+      "fees_paid": [],
+      "agency_license_no": null,
+      "visa_expiry": "2027-12-31",
+      "has_written_contract": null,
+      "pay_period": null,
+      "deductions_amount": null,
+      "deductions_reason": null,
+      "salary_delay_days": null,
+      "evidence": [],
+      "unreadable_fields": []
+    }
+  ],
+  "payslips": [],
+  "flags": [
+    {
+      "rule_id": "R01",
+      "severity": "critical",
+      "title_en": "Job on the documents differs from the promised job",
+      "title_bn": "কাগজে লেখা কাজ আর প্রতিশ্রুত কাজ আলাদা",
+      "promised": "factory worker",
+      "found": "cleaner",
+      "source": "visa document",
+      "law_bn": "মিথ্যা প্রতিশ্রুতি বা বেতন-সুবিধার মিথ্যা আশ্বাস দিয়ে টাকা নেওয়া বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩-এর ধারা ৩১-এ শাস্তিযোগ্য অপরাধ (৫ বছর পর্যন্ত কারাদণ্ড ও জরিমানা)। ক্ষতিপূরণের জন্য ধারা ২৮-এ মামলা করা যায়।",
+      "action_bn": "টাকা দেওয়া বন্ধ রাখুন, কাগজ ও রসিদ রাখুন। প্রবাসবন্ধু কল সেন্টার ১৬১৩৫ (টোল ফ্রি, ২৪ ঘণ্টা)।",
+      "refs": [
+        {
+          "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩ (OEMA 2013)",
+          "section": "ধারা ৩১: মিথ্যা প্রতিশ্রুতি দিয়ে টাকা নেওয়া অপরাধ",
+          "source": "https://www.thedailystar.net/node/3391481"
+        },
+        {
+          "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩ (OEMA 2013)",
+          "section": "ধারা ২৮: ক্ষতিপূরণের মামলা",
+          "source": "https://www.thedailystar.net/node/3391481"
+        }
+      ]
+    },
+    {
+      "rule_id": "R02",
+      "severity": "critical",
+      "title_en": "Domestic-worker visa, but a company job was promised",
+      "title_bn": "গৃহকর্মীর ভিসা, অথচ কোম্পানির চাকরির প্রতিশ্রুতি দেওয়া হয়েছে",
+      "promised": "factory worker",
+      "found": "domestic worker",
+      "source": "visa document",
+      "law_bn": "মিথ্যা প্রতিশ্রুতি বা বেতন-সুবিধার মিথ্যা আশ্বাস দিয়ে টাকা নেওয়া বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩-এর ধারা ৩১-এ শাস্তিযোগ্য অপরাধ (৫ বছর পর্যন্ত কারাদণ্ড ও জরিমানা)। ক্ষতিপূরণের জন্য ধারা ২৮-এ মামলা করা যায়। সৌদি আরবে নারী গৃহকর্মীদের জন্য সরকার-নির্ধারিত খরচ শূন্য টাকা।",
+      "action_bn": "গৃহকর্মীর ভিসায় কারখানা বা অফিসের কাজের কথা বলা হলে যাওয়ার আগে নিশ্চিত হন। প্রবাসবন্ধু কল সেন্টার ১৬১৩৫ (টোল ফ্রি, ২৪ ঘণ্টা)।",
+      "refs": [
+        {
+          "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩ (OEMA 2013)",
+          "section": "ধারা ৩১: মিথ্যা প্রতিশ্রুতি দিয়ে টাকা নেওয়া অপরাধ",
+          "source": "https://www.thedailystar.net/node/3391481"
+        },
+        {
+          "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+          "section": "সৌদি আরবে নারী গৃহকর্মী: শূন্য খরচ",
+          "source": "https://www.thedailystar.net/node/2959876"
+        }
+      ]
+    },
+    {
+      "rule_id": "R05",
+      "severity": "critical",
+      "title_en": "Fees paid are above the government cap",
+      "title_bn": "সরকার-নির্ধারিত খরচের চেয়ে বেশি টাকা নেওয়া হয়েছে",
+      "promised": "Cap for SA: 165,000 BDT",
+      "found": "Paid: 400,000 BDT",
+      "source": "Government migration cost table (data/cost_caps.json)",
+      "law_bn": "সরকার প্রতিটি দেশের জন্য সর্বোচ্চ অভিবাসন খরচ ঠিক করে দেয়। বেশি নেওয়ার প্রমাণ পেলে ব্যবস্থা নেওয়ার কথা সরকার বলেছে; বিএমইটি-তে অভিযোগ করলে সালিশে টাকা ফেরত বা ক্ষতিপূরণ পাওয়া যায়।",
+      "action_bn": "প্রতিটি টাকার রসিদ চান। বিএমইটি বা জেলা কর্মসংস্থান ও জনশক্তি অফিসে (DEMO) অভিযোগ করুন। প্রবাসবন্ধু কল সেন্টার ১৬১৩৫ (টোল ফ্রি, ২৪ ঘণ্টা)।",
+      "refs": [
+        {
+          "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+          "section": "সরকার খরচের সীমা ঠিক করে দেয়",
+          "source": "https://www.thedailystar.net/frontpage/saudi-job-tk-165-lakh-1278076"
+        },
+        {
+          "title": "অভিযোগ, সালিশ ও ক্ষতিপূরণ",
+          "section": "বিএমইটি-তে অভিযোগ",
+          "source": "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416"
+        }
+      ]
+    },
+    {
+      "rule_id": "R07",
+      "severity": "warning",
+      "title_en": "No written employment contract provided",
+      "title_bn": "লিখিত চাকরির চুক্তিপত্র নেই",
+      "promised": null,
+      "found": null,
+      "source": "Ask for a signed contract before paying or flying",
+      "law_bn": "চুক্তির মাধ্যমে অভিবাসন প্রক্রিয়া, কাজের পরিবেশ ও আইনি অধিকারের তথ্য পাওয়া আপনার অধিকার (ধারা ২২)।",
+      "action_bn": "টাকা দেওয়ার বা বিমানে ওঠার আগে নিজের বোঝা ভাষায় লিখিত, স্বাক্ষরিত চুক্তিপত্র চান।",
+      "refs": [
+        {
+          "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩ (OEMA 2013)",
+          "section": "ধারা ২২: তথ্য পাওয়ার অধিকার",
+          "source": "https://www.thedailystar.net/node/3391481"
+        },
+        {
+          "title": "নিরাপদ অভিবাসনের প্রস্তুতি",
+          "section": "লিখিত চুক্তিপত্র আগে",
+          "source": "https://www.ilo.org/ilo-helpdesk-questions-and-answers-business-and-labour-migration"
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    "Whether the documents are genuine (use the official visa check and the agency registry)",
+    "Real working and living conditions at the employer"
+  ],
+  "explanation_bn": "• কাগজে লেখা কাজ আর প্রতিশ্রুত কাজ আলাদা। প্রতিশ্রুতি: factory worker। পাওয়া গেছে: cleaner। (সূত্র: visa document)\n• গৃহকর্মীর ভিসা, অথচ কোম্পানির চাকরির প্রতিশ্রুতি দেওয়া হয়েছে। প্রতিশ্রুতি: factory worker। পাওয়া গেছে: domestic worker। (সূত্র: visa document)\n• সরকার-নির্ধারিত খরচের চেয়ে বেশি টাকা নেওয়া হয়েছে। প্রতিশ্রুতি: Cap for SA: 165,000 BDT। পাওয়া গেছে: Paid: 400,000 BDT। (সূত্র: Government migration cost table (data/cost_caps.json))\n• লিখিত চাকরির চুক্তিপত্র নেই। (সূত্র: Ask for a signed contract before paying or flying)\n\nযা যাচাই করা হয়নি: Whether the documents are genuine (use the official visa check and the agency registry); Real working and living conditions at the employer\n\nআপনার করণীয়:\n1. টাকা দেওয়ার আগে লিখিত ও স্বাক্ষরিত চুক্তিপত্র চান।\n2. এজেন্সির লাইসেন্স (RL) নম্বর সরকারি তালিকায় (oep.gov.bd) মিলিয়ে নিন।\n3. সন্দেহ হলে প্রবাসবন্ধু কল সেন্টার ১৬১৩৫-এ (টোল ফ্রি) ফোন করুন; বিনা খরচে আইনি সহায়তার জন্য লিগ্যাল এইড ১৬৬৯৯।\n\n(এটি আইনি তথ্য, আইনি পরামর্শ নয়।)",
+  "record_id": "c8ef40c3f17a",
+  "record_hash": "6f73966deea1d5d04ba2df363edab44c0db79bae238ba9bc9490415f6eb09e58"
+}

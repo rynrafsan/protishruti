@@ -1,0 +1,85 @@
+{
+  "transcript": "সৌদিতে ফ্যাক্টরির কাজ, বেতন ৩৫ হাজার টাকা। আমি মোট ১ লাখ টাকা দিয়েছি। লাইসেন্স RL-9001।",
+  "promise": {
+    "source": "voice_note",
+    "employer_name": null,
+    "job_title": "factory worker",
+    "visa_category": null,
+    "country": "SA",
+    "monthly_salary": {
+      "amount": 35000.0,
+      "currency": "BDT"
+    },
+    "hours_per_day": null,
+    "contract_months": null,
+    "fees_paid": [
+      {
+        "amount_bdt": 100000.0,
+        "paid_to": "broker",
+        "date": null
+      }
+    ],
+    "agency_license_no": "RL-9001",
+    "visa_expiry": null,
+    "has_written_contract": null,
+    "pay_period": null,
+    "deductions_amount": null,
+    "deductions_reason": null,
+    "salary_delay_days": null,
+    "evidence": [
+      {
+        "field": "job_title",
+        "span": "ফ্যাক্টরি",
+        "bbox": null,
+        "confidence": 0.5
+      },
+      {
+        "field": "monthly_salary",
+        "span": "বেতন 35 হাজার",
+        "bbox": null,
+        "confidence": 0.5
+      },
+      {
+        "field": "fees_paid",
+        "span": "1 লাখ টাকা দিয়েছি",
+        "bbox": null,
+        "confidence": 0.5
+      }
+    ],
+    "unreadable_fields": []
+  },
+  "documents": [
+    {
+      "source": "contract",
+      "employer_name": "Al Noor Trading (FICTIONAL)",
+      "job_title": "factory worker",
+      "visa_category": null,
+      "country": "SA",
+      "monthly_salary": {
+        "amount": 1200.0,
+        "currency": "SAR"
+      },
+      "hours_per_day": null,
+      "contract_months": null,
+      "fees_paid": [],
+      "agency_license_no": null,
+      "visa_expiry": null,
+      "has_written_contract": null,
+      "pay_period": null,
+      "deductions_amount": null,
+      "deductions_reason": null,
+      "salary_delay_days": null,
+      "evidence": [],
+      "unreadable_fields": []
+    }
+  ],
+  "payslips": [],
+  "flags": [],
+  "not_checked": [
+    "Whether the documents are genuine (use the official visa check and the agency registry)",
+    "Real working and living conditions at the employer"
+  ],
+  "explanation_bn": "আপনি যা দেখিয়েছেন তাতে কোনো অমিল পাওয়া যায়নি। এর মানে এই নয় যে চাকরিটি নিরাপদ।\n\nযা যাচাই করা হয়নি: Whether the documents are genuine (use the official visa check and the agency registry); Real working and living conditions at the employer\n\nআপনার করণীয়:\n1. টাকা দেওয়ার আগে লিখিত ও স্বাক্ষরিত চুক্তিপত্র চান।\n2. এজেন্সির লাইসেন্স (RL) নম্বর সরকারি তালিকায় (oep.gov.bd) মিলিয়ে নিন।\n3. সন্দেহ হলে প্রবাসবন্ধু কল সেন্টার ১৬১৩৫-এ (টোল ফ্রি) ফোন করুন; বিনা খরচে আইনি সহায়তার জন্য লিগ্যাল এইড ১৬৬৯৯।\n\n(এটি আইনি তথ্য, আইনি পরামর্শ নয়।)",
+  "record_id": "2a32d80ccb69",
+  "record_hash": "17f818238ceb63ad92677d0f80181505bcebbc6459829b9c83a898057e3d0115"
+}

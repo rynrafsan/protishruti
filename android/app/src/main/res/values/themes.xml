@@ -1,0 +1,8 @@
+<resources>
+    <color name="dark_green">#0A3A2E</color>
+    <color name="paper">#EAF0EC</color>
+    <style name="Theme.Protishruti" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">#0E4B3B</item>
+    </style>
+</resources>

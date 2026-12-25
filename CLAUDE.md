@@ -18,8 +18,9 @@ A prototype that checks what a broker promised a Bangladeshi migrant worker agai
 - `app/asr.py` — Bengali.AI regional Whisper (enable with ASR_ENABLED=true).
 - `app/explain.py` — flags → Bangla text (LLM or template).
 - `app/record.py` — SHA-256 hash-chained records + HTML view.
-- `app/main.py` — FastAPI: `/api/check`, `/api/records/{id}`, `/health`; `app/whatsapp.py` — webhook.
+- `app/main.py` — FastAPI: `/api/check`, `/api/records/{id}`, `/health`; `app/chat.py` — the channel-neutral conversation; `app/whatsapp.py` — webhook, a thin adapter over it.
 - `app/docsite/` — live `/docs` (pitch deck + tech docs + live data) and `/docs/admin`; content in `data/docs/content.json`. Swagger is at `/api/docs`.
+- `android/` — the Android app (Kotlin, Compose); it only calls the API, with no rules, AI keys or flag logic.
 - `tools/synth/` — synthetic case generator + renderer; `tools/evaluate.py` — per-rule recall.
 
 ## Conventions

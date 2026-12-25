@@ -6,3 +6,9 @@ __pycache__/
 .pytest_cache/
 .git/
 data/runtime/
+android/
+android-kit/
+_pack/
+.idea/
+*.zip
+data/official/raw/

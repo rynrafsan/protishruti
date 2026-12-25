@@ -6,14 +6,17 @@ and payslips say, or with official reference data (cost caps, agency registry).
 from __future__ import annotations
 
 import csv
-import re
 import json
+import logging
+import re
 from datetime import date, datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Optional
 
-from .schema import Flag, Promise
+from . import config
+from .redact import to_ascii_digits
+from .schema import Flag, Money, Promise
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -34,7 +37,28 @@ def load_agencies(path: Path | None = None) -> dict[str, dict]:
         return {row["license_no"].strip().upper(): row for row in csv.DictReader(f)}
 
 
-AGENCIES = load_agencies()
+SAMPLE_CSV = DATA / "agencies_sample.csv"
+
+
+def configured_agencies() -> tuple[dict[str, dict], bool]:
+    """(agencies, is_sample) from AGENCY_CSV. If that file cannot be read the sample list is used,
+    and is_sample stays True so that nobody is told their licence was "not found"."""
+    path = Path(config.AGENCY_CSV.split("#")[0].strip() or SAMPLE_CSV)
+    path = path if path.is_absolute() else config.ROOT / path
+    try:
+        return load_agencies(path), path.resolve() == SAMPLE_CSV.resolve()
+    except (OSError, KeyError, UnicodeDecodeError):
+        logging.getLogger("protishruti").error("AGENCY_CSV could not be read; using the sample list")
+        return load_agencies(SAMPLE_CSV), True
+
+
+AGENCIES, AGENCIES_ARE_SAMPLE = configured_agencies()
+
+
+def licence_key(lic: str) -> str:
+    """'RL-9001', 'RL 9001', 'rl no. ৯০০১' and '9001' are the same licence."""
+    digits = "".join(re.findall(r"\d+", to_ascii_digits(lic)))
+    return digits.lstrip("0") or lic.strip().upper()
 
 # ---------- helpers ----------
 
@@ -62,8 +86,18 @@ def job_category(text: Optional[str]) -> Optional[str]:
 def to_bdt(amount: Optional[float], currency: Optional[str]) -> Optional[float]:
     if amount is None or not currency:
         return None
-    rate = FX.get(currency.upper())
+    rate = FX.get(currency.strip().upper())
     return amount * rate if rate else None
+
+
+def comparable(a: Money, b: Money) -> Optional[tuple[float, float]]:
+    """Both amounts in one currency: as they are when it is the same, else in BDT. None = cannot compare."""
+    if a.amount is None or b.amount is None:
+        return None
+    if a.currency and b.currency and a.currency.strip().upper() == b.currency.strip().upper():
+        return a.amount, b.amount
+    x, y = to_bdt(a.amount, a.currency), to_bdt(b.amount, b.currency)
+    return None if x is None or y is None else (x, y)
 
 
 def _norm_name(s: str) -> str:
@@ -91,16 +125,21 @@ def _first(docs: list[Promise], attr: str):
             return v, d
     return None, None
 
+
+def _sources(docs: list[Promise]) -> str:
+    return ", ".join(dict.fromkeys(f"{d.source} document" for d in docs))
+
 # ---------- rules ----------
 
 def r01_job_mismatch(p: Promise, docs: list[Promise]) -> list[Flag]:
-    doc_job, d = _first(docs, "job_title")
-    pc, dc = job_category(p.job_title), job_category(doc_job)
-    if pc and dc and pc != dc:
+    pc = job_category(p.job_title)
+    bad = [d for d in docs if pc and job_category(d.job_title) not in (None, pc)]
+    if bad:
+        jobs = "; ".join(dict.fromkeys(d.job_title for d in bad))
         return [Flag(rule_id="R01", severity="critical",
                      title_en="Job on the documents differs from the promised job",
                      title_bn="কাগজে লেখা কাজ আর প্রতিশ্রুত কাজ আলাদা",
-                     promised=p.job_title, found=doc_job, source=f"{d.source} document")]
+                     promised=p.job_title, found=jobs, source=_sources(bad))]
     return []
 
 
@@ -139,18 +178,22 @@ def r03_employer(p: Promise, docs: list[Promise]) -> list[Flag]:
 
 
 def r04_salary(p: Promise, docs: list[Promise]) -> list[Flag]:
-    sal, d = _first(docs, "monthly_salary")
-    if not sal or sal.amount is None:
-        return []
-    promised = to_bdt(p.monthly_salary.amount, p.monthly_salary.currency)
-    found = to_bdt(sal.amount, sal.currency)
-    if promised and found and found < promised * 0.95:
+    low = []  # (found / promised, document), for every document that names a lower salary
+    for d in docs:
+        pair = comparable(p.monthly_salary, d.monthly_salary)
+        if pair and pair[0] > 0 and pair[1] < pair[0] * 0.95:
+            low.append((pair[1] / pair[0], d))
+    if low:
+        sal = min(low, key=lambda x: x[0])[1].monthly_salary  # report the lowest
+        promised = to_bdt(p.monthly_salary.amount, p.monthly_salary.currency)
+        found = to_bdt(sal.amount, sal.currency)
+        about = f" (about {found:,.0f} BDT vs {promised:,.0f} BDT)" if found is not None and promised else ""
         return [Flag(rule_id="R04", severity="critical",
                      title_en="Salary on the documents is lower than promised",
                      title_bn="কাগজে বেতন প্রতিশ্রুতির চেয়ে কম",
                      promised=f"{p.monthly_salary.amount:g} {p.monthly_salary.currency}",
-                     found=f"{sal.amount:g} {sal.currency} (about {found:,.0f} BDT vs {promised:,.0f} BDT)",
-                     source=f"{d.source} document; approximate exchange rates in data/fx_rates.json")]
+                     found=f"{sal.amount:g} {sal.currency}{about}",
+                     source=_sources([d for _, d in low]) + "; approximate exchange rates in data/fx_rates.json")]
     return []
 
 
@@ -169,6 +212,7 @@ def r05_fee_cap(p: Promise, docs: list[Promise]) -> list[Flag]:
 
 def r06_agency(p: Promise, docs: list[Promise], agencies: dict | None = None,
                today: date | None = None) -> list[Flag]:
+    sample = AGENCIES_ARE_SAMPLE if agencies is None else False
     agencies = agencies if agencies is not None else AGENCIES
     today = today or date.today()
     lic = p.agency_license_no or _first(docs, "agency_license_no")[0]
@@ -177,13 +221,21 @@ def r06_agency(p: Promise, docs: list[Promise], agencies: dict | None = None,
                      title_en="No recruiting agency licence number given",
                      title_bn="রিক্রুটিং এজেন্সির লাইসেন্স নম্বর দেওয়া হয়নি",
                      source="Ask the broker for the RL number and check it on the official agency list")]
-    row = agencies.get(lic.strip().upper())
+    row = {licence_key(k): v for k, v in agencies.items()}.get(licence_key(lic))
+    if not row and sample:
+        return [Flag(rule_id="R06", severity="warning",
+                     title_en="Agency licence could not be checked",
+                     title_bn="এজেন্সির লাইসেন্স যাচাই করা যায়নি",
+                     found=lic, source="Only a fictional sample agency list is loaded; check the RL number on oep.gov.bd")]
     if not row:
         return [Flag(rule_id="R06", severity="critical",
                      title_en="Agency licence not found in the agency list",
                      title_bn="এজেন্সির লাইসেন্স তালিকায় পাওয়া যায়নি",
                      found=lic, source="Agency registry snapshot (data/agencies_*.csv)")]
-    expired = row.get("valid_until") and datetime.strptime(row["valid_until"], "%Y-%m-%d").date() < today
+    try:
+        expired = datetime.strptime(row.get("valid_until") or "", "%Y-%m-%d").date() < today
+    except ValueError:  # no date in the list
+        expired = False
     if row["status"].lower() != "active" or expired:
         return [Flag(rule_id="R06", severity="critical",
                      title_en="Agency licence is not active",
@@ -231,14 +283,17 @@ def r09_visa_expiry(p: Promise, docs: list[Promise], today: date | None = None) 
     return []
 
 
-def r10_payslip_salary(p: Promise, docs: list[Promise], slips: list[Promise]) -> list[Flag]:
+def _expected_salary(p: Promise, docs: list[Promise]) -> Money:
     contract_sal, _ = _first(docs, "monthly_salary")
-    base = contract_sal if contract_sal and contract_sal.amount else p.monthly_salary
-    expected = to_bdt(base.amount, base.currency)
+    return contract_sal if contract_sal and contract_sal.amount else p.monthly_salary
+
+
+def r10_payslip_salary(p: Promise, docs: list[Promise], slips: list[Promise]) -> list[Flag]:
+    base = _expected_salary(p, docs)
     flags = []
     for s in slips:
-        got = to_bdt(s.monthly_salary.amount, s.monthly_salary.currency)
-        if expected and got and got < expected * 0.95:
+        pair = comparable(base, s.monthly_salary)
+        if pair and pair[1] and pair[1] < pair[0] * 0.95:
             flags.append(Flag(rule_id="R10", severity="critical",
                               title_en="Paid less than the contract salary",
                               title_bn="চুক্তির চেয়ে কম বেতন দেওয়া হয়েছে",
@@ -269,6 +324,8 @@ def r12_late_salary(p: Promise, docs: list[Promise], slips: list[Promise]) -> li
             for s in slips if s.salary_delay_days and s.salary_delay_days > 30]
 
 
+_LABEL = {"manual": "document"}  # a paper of unknown type
+
 PRE_DEPARTURE_RULES = [r01_job_mismatch, r02_visa_type, r03_employer, r04_salary, r05_fee_cap,
                        r06_agency, r07_no_contract, r08_watchlist, r09_visa_expiry]
 POST_ARRIVAL_RULES = [r10_payslip_salary, r11_deductions, r12_late_salary]
@@ -286,12 +343,30 @@ def run_rules(promise: Promise, docs: list[Promise], slips: list[Promise] | None
     return attach(sorted(flags, key=lambda f: order[f.severity]))
 
 
-def not_checked(promise: Promise, docs: list[Promise]) -> list[str]:
+def _salary_gap(a: Money, b: Money, where: str) -> list[str]:
+    """Say so when two salaries were given but could not be compared."""
+    if a.amount is None or b.amount is None or comparable(a, b):
+        return []
+    if not a.currency or not b.currency:
+        return [f"Salary on {where} (currency not clear)"]
+    missing = next(m.currency for m in (b, a) if m.currency.strip().upper() not in FX)
+    return [f"Salary on {where} (no exchange rate for {missing.strip().upper()})"]
+
+
+def not_checked(promise: Promise, docs: list[Promise], slips: list[Promise] | None = None) -> list[str]:
     """What the system could NOT verify. Always shown to the user (no false reassurance)."""
     items = ["Whether the documents are genuine (use the official visa check and the agency registry)",
              "Real working and living conditions at the employer"]
     if not docs:
         items.insert(0, "No documents were provided, so nothing could be compared")
+    slips = slips or []
+    lic = promise.agency_license_no or _first(docs, "agency_license_no")[0]
+    if lic and AGENCIES_ARE_SAMPLE and licence_key(lic) not in map(licence_key, AGENCIES):
+        items.append(f"Agency licence {lic} (only a sample agency list is loaded)")
     for d in docs:
-        items += [f"Unreadable on {d.source}: {f}" for f in d.unreadable_fields]
-    return items
+        items += _salary_gap(promise.monthly_salary, d.monthly_salary, _LABEL.get(d.source, d.source))
+    for s in slips:
+        items += _salary_gap(_expected_salary(promise, docs), s.monthly_salary, "payslip")
+    for d in docs + slips:
+        items += [f"Unreadable on {_LABEL.get(d.source, d.source)}: {f}" for f in d.unreadable_fields]
+    return list(dict.fromkeys(items))
