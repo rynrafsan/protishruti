@@ -189,324 +189,433 @@
     "filing": "এই খসড়া আমরা কোথাও পাঠাই না। আপনি পড়ে, ঠিক করে, নিজে জমা দেবেন। কোথায় আর কীভাবে জমা দেবেন, তা জানতে প্রবাসবন্ধু ১৬১৩৫ নম্বরে ফোন করুন। বিনা খরচে আইনি সহায়তার জন্য ১৬৬৯৯।",
     "disclaimer": "এটি আইনি তথ্য, আইনি পরামর্শ নয়। জমা দেওয়ার আগে সব তথ্য নিজে মিলিয়ে নিন, পারলে একজন আইনজীবীকে দেখান।"
   },
+  "official": {
+    "fees": {
+      "topic": "fees",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "stale": false,
+      "changed": false,
+      "demo": false,
+      "change_bn": null,
+      "stale_bn": null
+    },
+    "law": {
+      "topic": "law",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "stale": false,
+      "changed": false,
+      "demo": false,
+      "change_bn": null,
+      "stale_bn": null
+    }
+  },
+  "check_links": [
+    {
+      "country": "SA",
+      "country_bn": "সৌদি আরব",
+      "title_bn": "সৌদি পররাষ্ট্র মন্ত্রণালয়ের ভিসা প্ল্যাটফর্ম",
+      "note_bn": "পাতাটি আরবিতে। না বুঝলে দূতাবাস বা ১৬১৩৫ নম্বরে জিজ্ঞেস করুন।",
+      "url": "https://visa.mofa.gov.sa/Enjaz/GetVisaInformation/Org",
+      "opened_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    {
+      "country": "AE",
+      "country_bn": "সংযুক্ত আরব আমিরাত",
+      "title_bn": "চাকরি ও ভিসার প্রতারণা এড়ানোর সরকারি পরামর্শ",
+      "note_bn": "পাতাটি ইংরেজিতে।",
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud",
+      "opened_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    {
+      "country": "QA",
+      "country_bn": "কাতার",
+      "title_bn": "কাতার স্বরাষ্ট্র মন্ত্রণালয়ের ভিসা সেবা",
+      "note_bn": "ইংরেজি পাতায় “Visa Inquiry and Printing” অংশ দেখুন।",
+      "url": "https://portal.moi.gov.qa/wps/portal/MOIInternet/services/inquiries/visaservices",
+      "opened_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    {
+      "country": "SG",
+      "country_bn": "সিঙ্গাপুর",
+      "title_bn": "সিঙ্গাপুর জনশক্তি মন্ত্রণালয়ে ওয়ার্ক পাস যাচাই",
+      "note_bn": "ইংরেজি পাতা। লগইন লাগে না।",
+      "url": "https://www.mom.gov.sg/check-wp",
+      "opened_bn": "২৫ ডিসেম্বর ২০২৬"
+    }
+  ],
   "laws": {
     "১": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43276.html",
       "title": "সংক্ষিপ্ত শিরোনাম ও প্রবর্তন",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১০": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43304.html",
       "title": "লাইসেন্স প্রাপ্তির যোগ্যতা",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১১": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43305.html",
       "title": "লাইসেন্সের মেয়াদ ও নবায়ন",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১২": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43310.html",
       "title": "লাইসেন্স স্থগিতকরণ ও বাতিল",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৩": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43311.html",
       "title": "লাইসেন্স প্রত্যাহার",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৪": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43314.html",
       "title": "শাখা অফিস",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৪ক": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-52936.html",
       "title": "সাব-এজেন্ট বা প্রতিনিধি নিয়োগ, ইত্যাদি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৫": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43315.html",
       "title": "রিক্রুটিং এজেন্টের দায়িত্ব",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৬": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43318.html",
       "title": "রিক্রুটিং এজেন্টের শ্রেণীবিভাগ",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৭": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43319.html",
       "title": "লাইসেন্স হস্তান্তর ও ঠিকানা পরিবর্তন, ইত্যাদি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৮": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43320.html",
       "title": "জামানত বাজেয়াপ্তকরণ, ইত্যাদি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "১৯": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43286.html",
       "title": "অভিবাসী কর্মীর নিবন্ধন ও স্বার্থ সংরক্ষণ",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43281.html",
       "title": "সংজ্ঞা",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২০": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43287.html",
       "title": "বহির্গমন ছাড়পত্র",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২১": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43288.html",
       "title": "অভিবাসন ব্যয়",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২২": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43291.html",
       "title": "কর্মসংস্থান চুক্তি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২৩": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43294.html",
       "title": "শ্রম কল্যাণ উইং",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২৪": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43295.html",
       "title": "শ্রম কল্যাণ উইং এর দায়িত্ব",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২৫": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43297.html",
       "title": "অভিবাসন বিষয়ক দ্বিপাক্ষিক চুক্তি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২৬": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43298.html",
       "title": "তথ্যের অধিকার",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২৭": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43299.html",
       "title": "আইনগত সহায়তা",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২৮": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43301.html",
       "title": "দেওয়ানী মামলা দায়েরের অধিকার",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "২৯": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43302.html",
       "title": "দেশে ফিরিয়া আসিবার অধিকার",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43284.html",
       "title": "অভিবাসী কর্মী প্রেরণের কর্তৃত্ব",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩০": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43303.html",
       "title": "আর্থিক ও অন্যান্য কল্যাণমূলক কর্মসূচি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩০ক": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-52937.html",
       "title": "অভিবাসী কর্মীর দায়-দায়িত্ব",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩১": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43321.html",
       "title": "অবৈধভাবে বিদেশে কর্মী প্রেরণ, অর্থ গ্রহণ, ইত্যাদির দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩২": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43326.html",
       "title": "অননুমোদিত বিজ্ঞাপন প্রকাশের দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৩": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43327.html",
       "title": "বৈদেশিক কর্মসংস্থান সম্পর্কিত চাহিদাপত্র, ভিসা বা কার্যানুমতিপত্র সংগ্রহে অবৈধ পন্থা গ্রহণ বা ক্রয়-বিক্রয়ের দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৩ক": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-52938.html",
       "title": "লাইসেন্স বাতিল বা প্রত্যাহারের পর রিক্রুটমেন্ট সংক্রান্ত কার্যক্রমের দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৪": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43333.html",
       "title": "বহির্গমন স্থান ব্যতীত অন্য স্থান দিয়া বহির্গমনের ব্যবস্থাকরণের দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৫": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43334.html",
       "title": "ধারা ১৪ বা ১৪ক এর বিধান লঙ্ঘন করিয়া শাখা অফিস পরিচালনা ও সাব-এজেন্ট নিয়োপের দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৫ক": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-54317.html",
       "title": "অন্যান্য অপরাধের দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৬": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43335.html",
       "title": "অপরাধ সংঘটনের সহায়তা, প্ররোচনা, ইত্যাদির দণ্ড",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৭": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43336.html",
       "title": "কোম্পানী কর্তৃক অপরাধ সংঘটন",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৮": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43337.html",
       "title": "বিচার",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৩৯": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43338.html",
       "title": "অপরাধের আমলযোগ্যতা, আপসযোগ্যতা, ইত্যাদি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43289.html",
       "title": "অভিবাসন",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪০": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43339.html",
       "title": "মোবাইল কোর্ট আইন, ২০০৯ এর প্রয়োগ",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪১": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43340.html",
       "title": "সরকারের নিকট অভিযোগ উত্থাপন",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪২": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43306.html",
       "title": "তল্লাশি",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪৩": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43307.html",
       "title": "অবৈধভাবে গৃহীত অর্থ উদ্ধার",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪৪": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43308.html",
       "title": "ক্ষমতার্পণ এবং প্রতিনিধি নিয়োগ",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪৫": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43309.html",
       "title": "অসুবিধা দূরীকরণে সরকারের ক্ষমতা",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪৬": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43312.html",
       "title": "অন্যান্য আইনের পরিপূরক গণ্য হওয়া",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪৭": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43313.html",
       "title": "বিধি প্রণয়নের ক্ষমতা",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪৮": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43316.html",
       "title": "ইংরেজিতে অনূদিত পাঠ প্রকাশ",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৪৯": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43317.html",
       "title": "রহিতকরণ ও হেফাজত",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৫": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43290.html",
       "title": "কতিপয় ব্যক্তির বহির্গমনের ক্ষেত্রে এই আইনের অপ্রযোজ্যতা",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৬": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43292.html",
       "title": "সমতা নীতির প্রয়োগ",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৭": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43293.html",
       "title": "বহির্গমনের স্থান",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৮": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43296.html",
       "title": "অভিবাসন সংক্রান্ত নিষেধাজ্ঞা",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     },
     "৯": {
       "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43300.html",
       "title": "লাইসেন্স",
       "checked": "2026-12-25",
-      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+      "changed": false
     }
   },
   "act": {

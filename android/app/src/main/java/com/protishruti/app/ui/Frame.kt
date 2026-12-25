@@ -64,6 +64,7 @@ private fun title(screen: Screen) = when (screen) {
     Screen.SHARED -> "দেখে নিন"
     Screen.COMPLAINT -> "অভিযোগের খসড়া"
     Screen.DRAFT -> "অভিযোগের খসড়া"
+    Screen.EVERYONE -> "সবার প্রশ্ন"
 }
 
 /** Labels in the bars may grow, but not so far that five of them no longer fit on a small phone. */

@@ -26,6 +26,7 @@ import com.protishruti.app.ui.AskScreen
 import com.protishruti.app.ui.ChannelsScreen
 import com.protishruti.app.ui.CheckActions
 import com.protishruti.app.ui.CheckScreen
+import com.protishruti.app.ui.EveryoneScreen
 import com.protishruti.app.ui.FeesScreen
 import com.protishruti.app.ui.Frame
 import com.protishruti.app.ui.ComplaintScreen
@@ -39,6 +40,7 @@ import com.protishruti.app.ui.ProtishrutiTheme
 import com.protishruti.app.ui.ResultScreen
 import com.protishruti.app.ui.RightsScreen
 import com.protishruti.app.ui.SafetyScreen
+import com.protishruti.app.ui.ShareQuestion
 import com.protishruti.app.ui.SharedScreen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -162,6 +164,39 @@ class ScreensTest(private val font: Float) {
     @Test fun shared() = draw("18-shared", Screen.SHARED) { SharedScreen(Inbox(listOf(SharedItem("বেতন ৩৫ হাজার"),
         SharedItem(file = com.protishruti.app.data.Attachment("a", "/none.jpg", com.protishruti.app.data.FileKind.IMAGE, "ছবি")),
         SharedItem(file = com.protishruti.app.data.Attachment("b", "/none.ogg", com.protishruti.app.data.FileKind.AUDIO, "ভয়েস নোট"))), listOf("ফাইলটি খোলা যায়নি।")), false, false, { _, _ -> }, {}, {}, {}) }
+
+    @Test fun askLaw() {
+        draw("22-ask-law", Screen.ASK) { ask("ask_law") }
+        shows("আইনের লেখা, হুবহু"); shows("সরকারি পাতা সর্বশেষ যাচাই")
+        rule.onAllNodesWithText("ধারা ৩৩", substring = true)[0].performClick()
+        rule.waitForIdle(); check("22b-ask-law-open")
+        assertTrue(rule.onAllNodesWithText("সরকারি আইনের পাতা").fetchSemanticsNodes().isNotEmpty())
+    }
+    @Test fun everyone() {
+        draw("23-everyone", Screen.EVERYONE) { EveryoneScreen(content, questions, false, {}, {}, {}) }
+        rule.onNodeWithText("সৌদি যেতে সরকারি খরচ কত?").performClick()
+        rule.waitForIdle(); check("23b-everyone-open")
+        shows("নমুনা প্রশ্ন: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়"); shows("১,৬৫,০০০"); shows("উত্তরের তারিখ"); shows("শুনুন")
+    }
+    @Test fun everyoneOffline() { draw("24-everyone-offline", Screen.EVERYONE) { EveryoneScreen(content, null, false, null, {}, {}) }; shows("একবার ইন্টারনেট লাগবে") }
+    @Test fun shareAQuestion() {
+        val sent = mutableListOf<String>()
+        draw("25-share", Screen.ASK) { androidx.compose.foundation.layout.Column { ShareQuestion("দালাল ০১৭ টাকা নিয়েছে", { "দালাল টাকা নিয়েছে" }, { sent += it; "জমা হয়েছে" }) } }
+        rule.onNodeWithText("সবার জন্য জমা দিন").performClick()
+        rule.waitForIdle(); shows("ঠিক এই লেখাটুকু জমা হবে"); shows("দালাল টাকা নিয়েছে"); check("25b-share-open")
+        assertTrue("nothing is sent before the worker agrees", sent.isEmpty())
+        rule.onNodeWithText("জমা দিন").performClick()
+        rule.waitForIdle(); assertEquals(listOf("দালাল টাকা নিয়েছে"), sent); shows("জমা হয়েছে")
+    }
+    @Test fun aWaitingChangeIsShownBesideTheFee() {
+        val changed = legalNow.copy(official = com.protishruti.app.data.OfficialNotes(com.protishruti.app.data.OfficialNote("২৫ ডিসেম্বর ২০২৬", changed = true, changeBn = "এই তথ্যে পরিবর্তন এসেছে")))
+        draw("26-fees-changed", Screen.FEES) { FeesScreen(content, changed, false, {}) {} }
+        shows("এই তথ্যে পরিবর্তন এসেছে"); shows("শুনুন")
+    }
+    @Test fun checkLinks() {
+        draw("27-rights-links", Screen.RIGHTS) { RightsScreen(content, legalNow, {}, {}) }
+        listOf("সৌদি আরব", "সংযুক্ত আরব আমিরাত", "কাতার", "সিঙ্গাপুর", "নম্বর শুধু ওই সরকারি পাতাতেই দেবেন").forEach(::shows)
+    }
 
     @Composable private fun ask(name: String?) =
         AskScreen(content, "", null, null, name?.let(::answer), topics, true, names, false, null, {}, {}, {}, {}, {}, {})

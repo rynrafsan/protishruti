@@ -11,7 +11,12 @@
   },
   "record_days": 30.0,
   "features": {
-    "complaint": true
+    "complaint": true,
+    "law_search": true,
+    "update_notice": true,
+    "read_aloud": true,
+    "check_links": true,
+    "public_qa": true
   },
   "whatsapp_number": null,
   "whatsapp_link": null

@@ -74,6 +74,15 @@ class ApiTest {
         Problem.entries.forEach { assertFalse(it.words(), it.words().contains(Regex("[A-Za-z]"))) }
     }
 
+    @Test fun anOlderServerSwitchesNothingNewOn() {
+        val f = Api.parse(PublicConfig.serializer(), """{"features":{"complaint":true}}""").features
+        assertTrue(f.readAloud); assertFalse(f.publicQa || f.updateNotice)
+        assertTrue(legal.checkLinks.isEmpty() && legal.official.fees == null)
+        val now = Api.parse(PublicConfig.serializer(), fixture("public_config")).features
+        assertTrue(now.readAloud && now.publicQa && now.updateNotice)
+        assertEquals(4, legalNow.checkLinks.size)
+    }
+
     @Test fun badRepliesAreNotCrashes() {
         reply("<html>sleeping</html>")
         assertEquals(Problem.SERVER, problem { api().config() })

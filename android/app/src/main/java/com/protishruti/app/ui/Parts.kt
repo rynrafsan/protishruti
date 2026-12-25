@@ -64,6 +64,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.protishruti.app.Message
+import com.protishruti.app.data.OfficialNote
 import com.protishruti.app.data.money
 
 // ---- leaving the app ---------------------------------------------------------------------------------
@@ -253,6 +254,20 @@ fun Working(title: String, text: String?, onCancel: (() -> Unit)?) {
         text?.let { Small(it) }
         onCancel?.let { Act(Icons.Close, "বাতিল করুন", it) }
     }
+}
+
+/** Date of the last official check; red while a change waits for a person, or when the check is old. */
+@Composable
+fun OfficialLine(note: OfficialNote?) {
+    if (note == null) return
+    listOfNotNull(note.changeBn.takeIf { note.changed }, note.staleBn.takeIf { note.stale }).forEach { MessageLine(Message(it, true)) }
+    note.checkedBn?.let { Small("সরকারি পাতা সর্বশেষ যাচাই: $it") }
+}
+
+/** Hidden when the phone has no Bangla voice ([onSpeak] is null). */
+@Composable
+fun Listen(speaking: Boolean, onSpeak: ((String) -> Unit)?, text: () -> String) {
+    if (onSpeak != null) Act(if (speaking) Icons.Stop else Icons.Speaker, if (speaking) "থামান" else "শুনুন", { onSpeak(text()) }, Modifier.fillMaxWidth())
 }
 
 // ---- amounts -------------------------------------------------------------------------------------------------

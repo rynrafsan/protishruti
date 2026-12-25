@@ -58,11 +58,21 @@ fun RightsScreen(content: Content, legal: Legal?, onFees: () -> Unit, onHelp: ()
                 val official = if (law.unit == "ধারা") legal?.laws?.get(law.number) else null
                 (official?.url ?: legal?.act?.url)?.let { WebLink("সরকারি আইনের পাতা", it) }
                 official?.checkedBn?.let { Small("সর্বশেষ যাচাই: $it") }
+                if (official?.changed == true) Title("এই ধারায় পরিবর্তন এসেছে, যাচাই চলছে।", Ink.red)
             }
         }
     }
     item { LinkRow(Icons.Money, "খরচের হিসাব", content.fees.title, onFees) }
     item { LinkRow(Icons.Help, "বের হওয়ার পথ", content.help.title, onHelp) }
+    legal?.checkLinks?.takeIf { it.isNotEmpty() }?.let { links ->
+        item {
+            Card {
+                Heading(content.checkLinks.title, small = true)
+                Body(content.checkLinks.text)
+                links.forEach { l -> Column { Title(l.countryBn); WebLink(l.titleBn, l.url); Small("${l.noteBn} আমরা খুলে দেখেছি: ${l.openedBn}") } }
+            }
+        }
+    }
     item {
         Card(border = Ink.gold) {
             Body(content.legalReview)
@@ -78,7 +88,7 @@ private val QUICK = listOf(1, 2, 3, 4, 6)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun FeesScreen(content: Content, legal: Legal?, onRetry: () -> Unit) {
+fun FeesScreen(content: Content, legal: Legal?, speaking: Boolean = false, onSpeak: ((String) -> Unit)? = null, onRetry: () -> Unit) {
     var country by rememberSaveable { mutableStateOf<String?>(null) }
     var amount by rememberSaveable { mutableStateOf("") }
     var choosing by rememberSaveable { mutableStateOf(false) }
@@ -141,6 +151,10 @@ fun FeesScreen(content: Content, legal: Legal?, onRetry: () -> Unit) {
                 Body(if (over) "বেশি টাকা নেওয়ার অভিযোগ বিএমইটি-তে করা যায়। রসিদ চান, প্রমাণ রাখুন, প্রবাসবন্ধু ১৬১৩৫-এ ফোন করুন।"
                     else "সীমার মধ্যে থাকলেও প্রতিটি টাকার রসিদ নিন।")
                 caps.special[code]?.let { Title(it, Ink.violet) }
+                Listen(speaking, onSpeak) {
+                    listOfNotNull("সরকারি সীমা ${money(cap)} টাকা।", if (over) "আপনার টাকা সীমার চেয়ে ${money(paid - cap)} টাকা বেশি। বেশি টাকা নেওয়ার অভিযোগ বিএমইটি-তে করা যায়। রসিদ চান, প্রমাণ রাখুন, প্রবাসবন্ধু ১৬১৩৫-এ ফোন করুন।"
+                        else "সীমার মধ্যে থাকলেও প্রতিটি টাকার রসিদ নিন।", form?.warnings?.get(method), if (receipt == "no") form?.warnings?.get("no_receipt") else null, caps.special[code]).joinToString("\n")
+                }
                 if (over) CallButton("16135", "১৬১৩৫", "প্রবাসবন্ধু (টোল ফ্রি)")
             }
         }
@@ -149,7 +163,8 @@ fun FeesScreen(content: Content, legal: Legal?, onRetry: () -> Unit) {
                 Small(listOfNotNull(asOfDate(caps.asOf)?.let { "তালিকার তারিখ: $it।" }, "আইনি দল চূড়ান্ত যাচাই করবে।").joinToString(" "))
                 caps.officialUrl?.let {
                     WebLink("বিএমইটির নোটিশ, ${caps.sourceDateBn.orEmpty()}", it)
-                    Small("সর্বশেষ যাচাই: ${caps.verifiedBn.orEmpty()}। সীমাটি পুরুষ কর্মীর জন্য। আইনজীবীর যাচাই বাকি।")
+                    OfficialLine(legal?.official?.fees?.takeIf { n -> n.changed || n.stale })
+                    Small("সর্বশেষ যাচাই: ${legal?.official?.fees?.checkedBn ?: caps.verifiedBn.orEmpty()}। সীমাটি পুরুষ কর্মীর জন্য। আইনজীবীর যাচাই বাকি।")
                 }
                 caps.sources["_list"]?.takeIf { it != caps.officialUrl }?.let { WebLink("সরকারি খরচের তালিকা", it) }
                 caps.sources["MY"]?.takeIf { it != caps.officialUrl }?.let { WebLink("মালয়েশিয়া: সংশোধিত সীমা", it) }
@@ -268,6 +283,7 @@ fun SafetyScreen(content: Content, config: PublicConfig?, server: ServerState, b
             Heading("পরিচিতি", small = true)
             Body(content.about.disclaimer)
             Small(content.about.team)
+            if (config?.features?.updateNotice == true) WebLink("সরকারি তথ্যের দৈনিক যাচাই", "$baseUrl/status")
             WebLink("Documentation for judges", "$baseUrl/docs")
             Small("সংস্করণ ${bn(version)}")
         }

@@ -22,6 +22,7 @@ import com.protishruti.app.ui.AskScreen
 import com.protishruti.app.ui.ChannelsScreen
 import com.protishruti.app.ui.CheckActions
 import com.protishruti.app.ui.CheckScreen
+import com.protishruti.app.ui.EveryoneScreen
 import com.protishruti.app.ui.FeesScreen
 import com.protishruti.app.ui.Frame
 import com.protishruti.app.ui.ComplaintScreen
@@ -91,7 +92,7 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
     val speech = remember { Speech(this) }
     val canSpeak by speech.available.collectAsStateWithLifecycle()
     val speaking by speech.speaking.collectAsStateWithLifecycle()
-    val onSpeak: ((String) -> Unit)? = if (canSpeak) speech::toggle else null
+    val onSpeak: ((String) -> Unit)? = if (canSpeak && config?.features?.readAloud != false) speech::toggle else null
     DisposableEffect(Unit) { onDispose { speech.close() } }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { app.connect() }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { speech.stop() }
@@ -119,9 +120,11 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
     }
     val complaint: (() -> Unit)? = if (legal?.complaint != null) ({ app.openComplaint(result.draftSource()) }) else null
 
+    val everyone: (() -> Unit)? = if (config?.features?.publicQa == true) ({ app.open(Screen.EVERYONE) }) else null
+
     Frame(screen, screens.size > 1, app::back, app::open) {
         when (screen) {
-            Screen.HOME -> HomeScreen(content, server, app::connect, app::open, lastResult, complaint)
+            Screen.HOME -> HomeScreen(content, server, app::connect, app::open, lastResult, complaint, everyone)
             Screen.CHECK -> {
                 val form by check.form.collectAsStateWithLifecycle()
                 val seconds by check.seconds.collectAsStateWithLifecycle()
@@ -152,10 +155,11 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
                 val answer by ask.answer.collectAsStateWithLifecycle()
                 val topics by app.topics.collectAsStateWithLifecycle()
                 AskScreen(content, question, asking, message, answer, topics?.topics.orEmpty(), config?.asrEnabled != false, names, speaking, onSpeak,
-                    ask::setQuestion, ask::ask, { afterConsent(ask::startRecording) }, ask::stopRecording, ask::microphoneRefused, ask::cancel, app::connect)
+                    ask::setQuestion, ask::ask, { afterConsent(ask::startRecording) }, ask::stopRecording, ask::microphoneRefused, ask::cancel, app::connect,
+                    everyone, app::previewQuestion, if (everyone != null) app::shareQuestion else null)
             }
             Screen.RIGHTS -> RightsScreen(content, legal, { app.open(Screen.FEES) }, { app.open(Screen.HELP) })
-            Screen.FEES -> FeesScreen(content, legal, app::connect)
+            Screen.FEES -> FeesScreen(content, legal, speaking, onSpeak, app::connect)
             Screen.HELP -> HelpScreen(content, complaint)
             Screen.CHANNELS -> ChannelsScreen(content, config)
             Screen.SAFETY -> SafetyScreen(content, config, server, BuildConfig.BASE_URL, BuildConfig.VERSION_NAME,
@@ -168,11 +172,15 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
             }
             Screen.COMPLAINT -> {
                 val from by app.draftFrom.collectAsStateWithLifecycle()
-                ComplaintScreen(legal, from, app::openDraft, { app.openDraft(emptyList()) }, app::deadline, { app.open(Screen.CHECK) })
+                ComplaintScreen(legal, from, app::openDraft, { app.openDraft(emptyList()) }, app::deadline, { app.open(Screen.CHECK) }, speaking, onSpeak)
             }
             Screen.DRAFT -> {
                 val fields by app.draft.collectAsStateWithLifecycle()
                 RecordScreen("complaint", BuildConfig.BASE_URL, "খসড়া তৈরি হচ্ছে…") { app.draftHtml(fields) }
+            }
+            Screen.EVERYONE -> {
+                val questions by app.questions.collectAsStateWithLifecycle()
+                EveryoneScreen(content, questions, speaking, onSpeak, { app.open(Screen.ASK) }, app::connect)
             }
             Screen.SHARED -> {
                 val inbox by app.inbox.collectAsStateWithLifecycle()

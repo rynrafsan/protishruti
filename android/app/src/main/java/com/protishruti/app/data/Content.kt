@@ -8,7 +8,7 @@ import kotlinx.serialization.json.Json
 @Serializable
 data class Content(
     val hero: Hero, val notice: String, val why: Why, val gap: Gap, val journey: Journey, val rights: Rights,
-    val legalReview: String, val fees: TitleText, val ask: AskText, val help: Help, val whatsapp: WhatsApp,
+    val legalReview: String, val fees: TitleText, val ask: AskText, val everyone: TitleText, val checkLinks: TitleText, val help: Help, val whatsapp: WhatsApp,
     val safety: Safety, val rulesDecide: TitleText, val about: About, val samples: List<Sample>,
 ) {
     @Serializable data class TitleText(val title: String, val text: String)

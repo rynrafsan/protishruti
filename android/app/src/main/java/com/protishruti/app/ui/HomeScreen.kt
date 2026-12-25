@@ -24,7 +24,7 @@ import com.protishruti.app.data.Content
 
 @Composable
 fun HomeScreen(content: Content, server: ServerState, onRetry: () -> Unit, open: (Screen) -> Unit, onLastResult: (() -> Unit)? = null,
-               onComplaint: (() -> Unit)? = null) = Page {
+               onComplaint: (() -> Unit)? = null, onEveryone: (() -> Unit)? = null) = Page {
     item {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.darkGreen).padding(20.dp), Arrangement.spacedBy(14.dp)) {
             Text(content.hero.title, Modifier.semantics { heading() }, Color.White, style = MaterialTheme.typography.displaySmall)
@@ -35,6 +35,7 @@ fun HomeScreen(content: Content, server: ServerState, onRetry: () -> Unit, open:
     item { ServerLine(server, onRetry) }
     onLastResult?.let { item { LinkRow(Icons.File, "শেষ ফলাফল দেখুন", "এইমাত্র করা যাচাইয়ের ফলাফল", it) } }
     item { LinkRow(Icons.Ask, "প্রশ্ন করুন", "নিজের ভাষায় লিখুন বা বলুন") { open(Screen.ASK) } }
+    onEveryone?.let { item { LinkRow(Icons.Chat, content.everyone.title, "অন্যদের প্রশ্ন, উত্তর আর সূত্র", it) } }
     item { LinkRow(Icons.Money, "খরচের হিসাব", content.fees.title) { open(Screen.FEES) } }
     item { LinkRow(Icons.Help, "বের হওয়ার পথ", "১৬১৩৫, ১৬৬৯৯, ৯৯৯ আর ধাপে ধাপে কী করবেন") { open(Screen.HELP) } }
     onComplaint?.let { item { LinkRow(Icons.Write, "অভিযোগের খসড়া", "নিজে জমা দেওয়ার জন্য বাংলা অভিযোগ বানান", it) } }

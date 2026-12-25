@@ -76,6 +76,14 @@ class Api(private val baseUrl: String, timeoutSeconds: Long = 240) {
     suspend fun deadline(received: String, ended: String): Deadline =
         parse(Deadline.serializer(), send(get("/api/deadline?received=$received&ended=$ended")))
 
+    suspend fun questionsJson(): String = send(get("/api/questions"))
+    /** The question with numbers and contacts taken out. The server saves nothing yet. */
+    suspend fun previewQuestion(question: String): String = question("/api/questions/preview", question).question
+    /** Hands in a question without a name. Returns the server's words for the worker. */
+    suspend fun shareQuestion(question: String): String = question("/api/questions", question).messageBn
+    private suspend fun question(path: String, text: String) =
+        parse(SharedQuestion.serializer(), send(post(path, FormBody.Builder().add("question", text).build())))
+
     suspend fun transcribe(audio: Upload, consent: String? = null): String {
         val body = form().addFormDataPart("audio", audio.name, audio.body())
         consent?.let { body.addFormDataPart("consent", it) }

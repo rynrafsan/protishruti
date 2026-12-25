@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
-enum class Screen { HOME, CHECK, ASK, RIGHTS, HELP, RESULT, RECORD, FEES, CHANNELS, HISTORY, SAFETY, SHARED, COMPLAINT, DRAFT;
+enum class Screen { HOME, CHECK, ASK, RIGHTS, HELP, RESULT, RECORD, FEES, CHANNELS, HISTORY, SAFETY, SHARED, COMPLAINT, DRAFT, EVERYONE;
     val isTab get() = ordinal <= HELP.ordinal
 }
 
@@ -115,6 +115,10 @@ class AppModel(app: Application, private val saved: SavedStateHandle) : AndroidV
                 val legal = api.legalJson()
                 val topics = api.topicsJson()
                 runCatching { store.saveLegal(legal); store.saveTopics(topics) } // a full disk must not stop the app
+                if (_config.value?.features?.publicQa == true) {
+                    val questions = api.questionsJson()
+                    runCatching { store.saveQuestions(questions) }
+                }
             } catch (e: ApiException) {
                 slow.cancel()
                 _server.value = if (_config.value == null) ServerState.UNREACHABLE else ServerState.READY
@@ -126,6 +130,7 @@ class AppModel(app: Application, private val saved: SavedStateHandle) : AndroidV
     val noticeSeen = store.noticeSeen.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val legal = store.legal.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val topics = store.topics.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    val questions = store.questions.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val history = store.history.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val consent = store.consent.stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -148,6 +153,9 @@ class AppModel(app: Application, private val saved: SavedStateHandle) : AndroidV
     fun acceptNotice() { viewModelScope.launch { store.acceptNotice() } }
     fun deleteHistory(id: String) { viewModelScope.launch { store.deleteHistory(id) } }
     fun clearHistory() { viewModelScope.launch { store.clearHistory() } }
+
+    suspend fun previewQuestion(text: String) = api.previewQuestion(text)
+    suspend fun shareQuestion(text: String) = api.shareQuestion(text)
 
     suspend fun recordHtml(id: String) = api.recordHtml(id)
 

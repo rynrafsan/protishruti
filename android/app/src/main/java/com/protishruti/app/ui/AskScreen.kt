@@ -62,7 +62,7 @@ fun AskScreen(
     content: Content, question: String, busy: Asking?, message: Message?, answer: Answer?, topics: List<Topic>, voiceOn: Boolean,
     countryNames: Map<String, String>, speaking: Boolean, onSpeak: ((String) -> Unit)?,
     onType: (String) -> Unit, onAsk: (String) -> Unit, onRecord: () -> Unit, onStop: () -> Unit, onRefused: () -> Unit, onCancel: () -> Unit,
-    onRetry: () -> Unit = {},
+    onRetry: () -> Unit = {}, onEveryone: (() -> Unit)? = null, preview: suspend (String) -> String = { it }, onShare: (suspend (String) -> String)? = null,
 ) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -101,17 +101,26 @@ fun AskScreen(
         }
         // the answer is item ANSWER, and its sources follow it one by one so that [n] can scroll to them
         answer?.let { a ->
-            item { AnswerCard(a, countryNames, speaking, onSpeak) { n ->
+            item { AnswerCard(a, countryNames, speaking, onSpeak, onShare?.let { send -> { ShareQuestion(a.question, preview, send) } }) { n ->
                 val at = a.sources.indexOfFirst { it.n == n }
                 if (at >= 0) { marked = n; scope.launch { list.animateScrollToItem(ANSWER + 2 + at) } }
             } }
             if (a.sources.isNotEmpty()) item { Heading("যে সূত্র থেকে উত্তর", small = true) }
             a.sources.forEach { s -> item { SourceCard(s, a.highlights[s.id].orEmpty(), marked == s.n) } }
+            val laws = if (a.mode == "law") a.law.drop(1) else a.law // the first one is already the answer
+            if (laws.isNotEmpty()) item {
+                Card {
+                    Heading("আইনের লেখা, হুবহু", small = true)
+                    laws.first().act?.let { Small(it) }
+                    laws.forEach { l -> Foldable("ধারা ${l.sectionBn}: ${l.title}") { Body(l.text); WebLink("সরকারি আইনের পাতা", l.url) } }
+                }
+            }
             if (a.related.isNotEmpty()) item {
                 Card { Heading("আরও জানতে", small = true); a.related.forEach { q -> QuestionChip(q) { ask(q) } } }
             }
             item { Card { Foldable("কীভাবে খুঁজে পাওয়া গেল") { Retrieval(a) } } }
         }
+        onEveryone?.let { item { LinkRow(Icons.Chat, content.everyone.title, "অন্যদের প্রশ্ন, উত্তর আর সূত্র", it) } }
         item {
             Card {
                 Heading("বিষয় বেছে নিন", small = true)
@@ -144,7 +153,8 @@ fun AskScreen(
 private const val ANSWER = 2
 
 @Composable
-private fun AnswerCard(a: Answer, names: Map<String, String>, speaking: Boolean, onSpeak: ((String) -> Unit)?, onCite: (Int) -> Unit) {
+private fun AnswerCard(a: Answer, names: Map<String, String>, speaking: Boolean, onSpeak: ((String) -> Unit)?,
+                       share: (@Composable () -> Unit)?, onCite: (Int) -> Unit) {
     val context = LocalContext.current
     val (label, level) = confidenceWords(a)
     val color = when (level) { "high" -> Ink.green; "medium" -> Ink.violet; else -> Ink.red }
@@ -170,6 +180,7 @@ private fun AnswerCard(a: Answer, names: Map<String, String>, speaking: Boolean,
         }
         Small(modeWords(a))
         a.note?.let { Small(it) }
+        OfficialLine(a.official)
         a.actions.forEach { action ->
             val text = listOfNotNull(action.label, action.note).joinToString(" · ")
             Act(if (action.href.startsWith("tel:")) Icons.Phone else Icons.Link, text, { context.follow(action.href) }, Modifier.fillMaxWidth(), Look.GOLD)
@@ -177,6 +188,7 @@ private fun AnswerCard(a: Answer, names: Map<String, String>, speaking: Boolean,
         onSpeak?.let { Act(if (speaking) Icons.Stop else Icons.Speaker, if (speaking) "থামান" else "উত্তরটি শুনুন", { it(a.answer) }, Modifier.fillMaxWidth()) }
         Act(Icons.Share, "পরিবারকে পাঠান", { context.shareText(answerShareText(a)) }, Modifier.fillMaxWidth())
         Act(Icons.Copy, "কপি করুন", { context.copy("উত্তর", answerShareText(a)) }, Modifier.fillMaxWidth())
+        share?.invoke()
     }
 }
 
@@ -215,7 +227,7 @@ fun highlighted(text: String, marks: List<String>): AnnotatedString = buildAnnot
 private fun SourceCard(s: AnswerSource, marks: List<String>, active: Boolean) = Card(if (active) Color(0xFFF3E6BE) else Ink.sheet, if (active) Ink.gold else Ink.line) {
     Row {
         Number(bn(s.n))
-        Column(Modifier.padding(start = 12.dp)) { Title(s.section.orEmpty()); s.title?.let { Small(it) } }
+        Column(Modifier.padding(start = 12.dp)) { Title(s.section.orEmpty()); s.title?.let { Small(it) }; s.label?.takeIf { it.isNotBlank() }?.let { Small(it, Ink.violet) } }
     }
     Text(highlighted(s.text, marks), style = MaterialTheme.typography.bodyMedium)
     s.source?.takeIf { it.isNotBlank() }?.let { WebLink("মূল সূত্র: ${host(it)}", it) }

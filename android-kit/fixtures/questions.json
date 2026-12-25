@@ -1,0 +1,291 @@
+{
+  "topics": [
+    {
+      "id": "fees",
+      "label": "খরচ ও টাকা",
+      "items": [
+        {
+          "id": "sample-01",
+          "question": "সৌদি যেতে সরকারি খরচ কত?",
+          "answer": "সৌদি আরব যেতে সরকার-নির্ধারিত সর্বোচ্চ খরচ ১,৬৫,০০০ টাকা [1]। এর মধ্যে বিমান ভাড়া, পাসপোর্ট ও কল্যাণ ফি ধরা থাকে [2]।\nবাস্তবে ২০১৫–১৮ সালে সৌদি আরব যেতে কর্মীরা গড়ে ৪.৩৬ লাখ টাকা দিয়েছেন, যা সীমার কয়েক গুণ [3]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+              "section": "দেশভিত্তিক সর্বোচ্চ খরচ (টাকা)",
+              "url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+              "label": ""
+            },
+            {
+              "n": 2,
+              "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+              "section": "সরকার খরচের সীমা ঠিক করে দেয়",
+              "url": "https://www.thedailystar.net/frontpage/saudi-job-tk-165-lakh-1278076",
+              "label": "সরকারি সূত্র নয়"
+            },
+            {
+              "n": 3,
+              "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+              "section": "বাস্তবে কর্মীরা কত দেন",
+              "url": "https://www.thedailystar.net/node/2959876",
+              "label": "সরকারি সূত্র নয়"
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": {
+            "topic": "fees",
+            "checked": "2026-12-25",
+            "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+            "stale": false,
+            "changed": false,
+            "demo": false,
+            "change_bn": null,
+            "stale_bn": null
+          }
+        },
+        {
+          "id": "sample-02",
+          "question": "কাতার যেতে ৪ লাখ টাকা দিয়েছি, বেশি হয়েছে?",
+          "answer": "কাতার যেতে সরকার-নির্ধারিত সর্বোচ্চ খরচ ১,০০,৭৮০ টাকা [1]। এর মধ্যে বিমান ভাড়া, পাসপোর্ট ও কল্যাণ ফি ধরা থাকে [2]।\nবাস্তবে ২০১৫–১৮ সালে কাতার যেতে কর্মীরা গড়ে ৪.০২ লাখ টাকা দিয়েছেন, যা সীমার কয়েক গুণ [3]।\nআপনি বলেছেন ৪,০০,০০০ টাকা দিয়েছেন: সীমার চেয়ে ২,৯৯,২২০ টাকা বেশি, সীমার প্রায় ৪ গুণ (আপনার বলা টাকা থেকে আমাদের হিসাব)।\nবেশি টাকা নেওয়ার অভিযোগ প্রমাণিত হলে ব্যবস্থা নেওয়ার কথা সরকার বলেছে [2]। বিএমইটি বা জেলা অফিসে (DEMO) অভিযোগ করে সালিশে ক্ষতিপূরণ চাওয়া যায় [4]।\n• প্রতিটি টাকার রসিদ, দালালের নাম ও নম্বর, তারিখ লিখে রাখুন।\n• প্রবাসবন্ধু ১৬১৩৫-এ ফোন করে অভিযোগের পথ জেনে নিন।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+              "section": "দেশভিত্তিক সর্বোচ্চ খরচ (টাকা)",
+              "url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+              "label": ""
+            },
+            {
+              "n": 2,
+              "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+              "section": "সরকার খরচের সীমা ঠিক করে দেয়",
+              "url": "https://www.thedailystar.net/frontpage/saudi-job-tk-165-lakh-1278076",
+              "label": "সরকারি সূত্র নয়"
+            },
+            {
+              "n": 3,
+              "title": "সরকার-নির্ধারিত অভিবাসন খরচ",
+              "section": "বাস্তবে কর্মীরা কত দেন",
+              "url": "https://www.thedailystar.net/node/2959876",
+              "label": "সরকারি সূত্র নয়"
+            },
+            {
+              "n": 4,
+              "title": "অভিযোগ, সালিশ ও ক্ষতিপূরণ",
+              "section": "বিএমইটি-তে অভিযোগ",
+              "url": "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416",
+              "label": "সরকারি সূত্র নয়"
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": {
+            "topic": "fees",
+            "checked": "2026-12-25",
+            "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+            "stale": false,
+            "changed": false,
+            "demo": false,
+            "change_bn": null,
+            "stale_bn": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "agencies",
+      "label": "দালাল ও এজেন্সি",
+      "items": [
+        {
+          "id": "sample-03",
+          "question": "এজেন্সির লাইসেন্স কীভাবে যাচাই করব?",
+          "answer": "টাকা দেওয়ার আগে সরকারি ওভারসিজ এমপ্লয়মেন্ট প্ল্যাটফর্মে (oep.gov.bd) এজেন্সির তালিকায় RL নম্বর বা নাম খুঁজুন [1]। এই লাইসেন্স নম্বরকে RL (recruiting licence) নম্বর বলে [2]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "রিক্রুটিং এজেন্সি ও লাইসেন্স যাচাই",
+              "section": "লাইসেন্স কীভাবে যাচাই করবেন",
+              "url": "https://blog.wego.com/bmet-verify-recruitment-agency/",
+              "label": "সরকারি সূত্র নয়"
+            },
+            {
+              "n": 2,
+              "title": "রিক্রুটিং এজেন্সি ও লাইসেন্স যাচাই",
+              "section": "RL লাইসেন্স কী",
+              "url": "https://blog.wego.com/bmet-verify-recruitment-agency/",
+              "label": "সরকারি সূত্র নয়"
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": {
+            "topic": "law",
+            "checked": "2026-12-25",
+            "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+            "stale": false,
+            "changed": false,
+            "demo": false,
+            "change_bn": null,
+            "stale_bn": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "complaints",
+      "label": "অভিযোগ ও টাকা ফেরত",
+      "items": [
+        {
+          "id": "sample-04",
+          "question": "জেলায় অভিযোগ করার অফিস কোনটা?",
+          "answer": "বিএমইটি-র সেবা জেলা পর্যায়েও আছে: জেলা কর্মসংস্থান ও জনশক্তি অফিস (District Employment and Manpower Office, DEMO) এবং মাইগ্র্যান্ট ওয়েলফেয়ার ডেস্ক [1]। ঢাকায় না গিয়েও নিজের জেলায় অভিযোগ করা যায় [1]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "অভিযোগ, সালিশ ও ক্ষতিপূরণ",
+              "section": "জেলা অফিসে (DEMO) অভিযোগ",
+              "url": "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416",
+              "label": "সরকারি সূত্র নয়"
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": null
+        }
+      ]
+    },
+    {
+      "id": "oema_2013",
+      "label": "আইন ও অধিকার",
+      "items": [
+        {
+          "id": "sample-05",
+          "question": "দালাল মিথ্যা প্রতিশ্রুতি দিলে শাস্তি কী?",
+          "answer": "মিথ্যা প্রতিশ্রুতি বা বেতন ও সুবিধার মিথ্যা আশ্বাস দিয়ে টাকা নেওয়া এই আইনের ধারা ৩১ অনুযায়ী শাস্তিযোগ্য অপরাধ [1]। শাস্তি পাঁচ বছর পর্যন্ত কারাদণ্ড ও কমপক্ষে এক লাখ টাকা জরিমানা [1]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩ (OEMA 2013)",
+              "section": "ধারা ৩১: মিথ্যা প্রতিশ্রুতি দিয়ে টাকা নেওয়া অপরাধ",
+              "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43321.html",
+              "label": ""
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": {
+            "topic": "law",
+            "checked": "2026-12-25",
+            "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+            "stale": false,
+            "changed": false,
+            "demo": false,
+            "change_bn": null,
+            "stale_bn": null
+          }
+        },
+        {
+          "id": "sample-06",
+          "question": "এজেন্সির দোষে দেশে ফিরতে হলে খরচ কে দেবে?",
+          "answer": "প্রবাসী কর্মীর দেশে ফেরার অধিকার আছে এবং এর জন্য দূতাবাসের সাহায্য চাওয়া যায় [1]। রিক্রুটিং এজেন্সির গাফিলতি বা অবৈধ কাজের কারণে ফিরতে হলে সেই খরচ এজেন্সিকে বহন করতে হয় [1]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩ (OEMA 2013)",
+              "section": "ধারা ২৯: দেশে ফেরার অধিকার",
+              "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43302.html",
+              "label": ""
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": {
+            "topic": "law",
+            "checked": "2026-12-25",
+            "checked_bn": "২৫ ডিসেম্বর ২০২৬",
+            "stale": false,
+            "changed": false,
+            "demo": false,
+            "change_bn": null,
+            "stale_bn": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "helplines",
+      "label": "বিদেশে বিপদে",
+      "items": [
+        {
+          "id": "sample-07",
+          "question": "উকিল কোথায় পাব বিনা টাকায়?",
+          "answer": "জাতীয় আইনগত সহায়তা সংস্থা (লিগ্যাল এইড) আর্থিকভাবে অসচ্ছল মানুষকে সরকারি খরচে আইনি সহায়তা দেয় [1]। টোল ফ্রি নতুন নম্বর ১৬৬৯৯ (আগের নম্বর ছিল ১৬৪৩০) [1]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "হেল্পলাইন ও সাহায্যের জায়গা",
+              "section": "বিনা খরচে আইনি সহায়তা: লিগ্যাল এইড ১৬৬৯৯",
+              "url": "https://www.bssnews.net/bangla/law-and-courts/263685",
+              "label": "সরকারি সূত্র নয়"
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": null
+        },
+        {
+          "id": "sample-08",
+          "question": "বিদেশে বেতন না দিলে কোথায় যাব?",
+          "answer": "বিদেশে বাংলাদেশ দূতাবাসের শ্রম কল্যাণ উইং প্রবাসী কর্মীদের সাহায্য করে [1]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "হেল্পলাইন ও সাহায্যের জায়গা",
+              "section": "দূতাবাসের শ্রম কল্যাণ উইং",
+              "url": "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416",
+              "label": "সরকারি সূত্র নয়"
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": null
+        }
+      ]
+    },
+    {
+      "id": "safe_migration",
+      "label": "যাওয়ার আগে",
+      "items": [
+        {
+          "id": "sample-09",
+          "question": "কোন কোন কাগজের কপি রাখব?",
+          "answer": "পাসপোর্ট, ভিসা, চুক্তি, রসিদ আর বেতনের স্লিপের ছবি নিজের ফোনে ও পরিবারের কাছে রাখুন [1]। প্রতারিত হলে অভিযোগ ও মামলায় এগুলোই প্রমাণ [1]। প্রতিশ্রুতি রেকর্ড তারিখ ও হ্যাশসহ প্রমাণ সংরক্ষণ করে [1]।",
+          "sources": [
+            {
+              "n": 1,
+              "title": "নিরাপদ অভিবাসনের প্রস্তুতি",
+              "section": "কাগজের কপি নিজের কাছে",
+              "url": "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416",
+              "label": "সরকারি সূত্র নয়"
+            }
+          ],
+          "answered_on": "2026-12-25",
+          "answered_bn": "২৫ ডিসেম্বর ২০২৬",
+          "sample": true,
+          "official": null
+        }
+      ]
+    }
+  ],
+  "sample_label": "নমুনা প্রশ্ন",
+  "disclaimer": "(আইনি তথ্য, আইনি পরামর্শ নয়।)"
+}

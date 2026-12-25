@@ -22,6 +22,7 @@ class Store(context: Context) {
     val noticeSeen: Flow<Boolean> = data.data.map { it[NOTICE] ?: false }.distinctUntilChanged()
     val legal: Flow<Legal?> = cached(LEGAL, Legal.serializer())
     val topics: Flow<Topics?> = cached(TOPICS, Topics.serializer())
+    val questions: Flow<PublicQuestions?> = cached(QUESTIONS, PublicQuestions.serializer())
     val history: Flow<List<HistoryEntry>> = data.data.map { read(it) }.distinctUntilChanged()
 
     /** The version of the consent text the worker agreed to, or null. */
@@ -31,6 +32,8 @@ class Store(context: Context) {
     suspend fun acceptNotice() { data.edit { it[NOTICE] = true } }
     suspend fun saveLegal(json: String) = saveIfValid(LEGAL, Legal.serializer(), json)
     suspend fun saveTopics(json: String) = saveIfValid(TOPICS, Topics.serializer(), json)
+
+    suspend fun saveQuestions(json: String) = saveIfValid(QUESTIONS, PublicQuestions.serializer(), json)
 
     suspend fun addHistory(entry: HistoryEntry) = editHistory { list -> (listOf(entry) + list.filter { it.id != entry.id }).take(100) }
     suspend fun deleteHistory(id: String) = editHistory { list -> list.filter { it.id != id } }
@@ -57,6 +60,7 @@ class Store(context: Context) {
         val NOTICE = booleanPreferencesKey("notice_seen")
         val LEGAL = stringPreferencesKey("legal")
         val CONSENT = stringPreferencesKey("consent")
+        val QUESTIONS = stringPreferencesKey("questions")
         val TOPICS = stringPreferencesKey("topics")
         val HISTORY = stringPreferencesKey("history")
         val LIST = ListSerializer(HistoryEntry.serializer())

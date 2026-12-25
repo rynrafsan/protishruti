@@ -35,6 +35,8 @@ def run() -> None:
     c = TestClient(main.app)
     write("legal", c.get("/api/legal").json())
     write("ask_topics", c.get("/api/ask/topics").json())
+    write("questions", c.get("/api/questions").json())
+    write("ask_law", {**c.post("/api/ask", data={"question": "ভিসা কেনাবেচা করলে কী শাস্তি?"}).json(), "ms": 12.0})
     write("deadline", c.get("/api/deadline", params={"received": "2026-12-27"}).json())
     old = read("public_config")  # keep the live server's own switches
     write("public_config", {**c.get("/api/public-config").json(), **{k: old[k] for k in ("llm_provider", "asr_enabled", "asr_backend")}})

@@ -71,7 +71,7 @@ private val FIELDS = listOf("amount", "date", "paid_to", "method", "receipt")
 @Composable
 fun ComplaintScreen(
     legal: Legal?, from: DraftSource, onDraft: (List<Pair<String, String>>) -> Unit, onSample: () -> Unit,
-    deadline: suspend (String, String) -> Deadline, onCheck: () -> Unit,
+    deadline: suspend (String, String) -> Deadline, onCheck: () -> Unit, speaking: Boolean = false, onSpeak: ((String) -> Unit)? = null,
 ) {
     val form = legal?.complaint
     var country by rememberSaveable(from) { mutableStateOf(from.country) }
@@ -141,13 +141,13 @@ fun ComplaintScreen(
                 Small("নাম, ফোন আর পরিচয় নম্বর এখানে চাই না। প্রিন্ট করার পর হাতে লিখবেন। এই ফর্মের কিছুই আমরা রাখি না।")
             }
         }
-        item { DeadlineCard(deadline) }
+        item { DeadlineCard(deadline, speaking, onSpeak) }
         item { Card(border = Ink.gold) { Body(form.filing); Small(form.disclaimer); HelpNumbers() } }
     }
 }
 
 @Composable
-private fun DeadlineCard(load: suspend (String, String) -> Deadline) {
+private fun DeadlineCard(load: suspend (String, String) -> Deadline, speaking: Boolean, onSpeak: ((String) -> Unit)?) {
     var received by rememberSaveable { mutableStateOf("") }
     var ended by rememberSaveable { mutableStateOf("") }
     var found by remember { mutableStateOf<Deadline?>(null) }
@@ -168,18 +168,22 @@ private fun DeadlineCard(load: suspend (String, String) -> Deadline) {
             }
         }, Modifier.fillMaxWidth(), Look.MAIN, received.isNotEmpty())
         problem?.let { Body(it, Ink.red) }
-        found?.let { DeadlineDays(it) { title, day -> context.addToCalendar(title, day) } }
+        found?.let { DeadlineDays(it, speaking, onSpeak) { title, day -> context.addToCalendar(title, day) } }
     }
 }
 
 @Composable
-fun DeadlineDays(d: Deadline, onCalendar: (String, String) -> Unit) =
+fun DeadlineDays(d: Deadline, speaking: Boolean = false, onSpeak: ((String) -> Unit)? = null, onCalendar: (String, String) -> Unit) =
     Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(10.dp)) {
         listOf(Triple("investigation", d.investigationLabel, d.investigationBy to d.investigationByBn),
             Triple("settlement", d.settleLabel, d.settleBy to d.settleByBn)).forEach { (key, label, day) ->
             Small(label)
             Heading(day.second + if (d.approximate) " (আনুমানিক)" else "", small = true, color = if (key in d.passed) Ink.red else Ink.green)
             Act(Icons.History, "ক্যালেন্ডারে রাখুন", { onCalendar(label, day.first) })
+        }
+        Listen(speaking, onSpeak) {
+            val about = if (d.approximate) " (আনুমানিক)" else ""
+            "${d.investigationLabel}: ${d.investigationByBn}$about।\n${d.settleLabel}: ${d.settleByBn}$about।\n${d.noteBn}\n${d.actionBn}"
         }
         Small(d.noteBn)
         d.law?.let { WebLink(it.label, it.url) }

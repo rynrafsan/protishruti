@@ -24,10 +24,48 @@ data class PublicConfig(
     val whatsappLink: String? = null,
     val consent: Consent? = null,
     val recordDays: Double? = null,
+    val features: Features = Features(),
 ) {
     /** In mock mode the server reads .json samples but not photos. */
     val readsPhotos get() = llmProvider != null && llmProvider != "mock"
 }
+
+/** What this server has switched on. An older server says nothing: no new parts, but listening works on the phone alone. */
+@Serializable
+data class Features(val readAloud: Boolean = true, val publicQa: Boolean = false, val updateNotice: Boolean = false)
+
+/** Beside a fee or law: the last good check of the official page, and a warning while a change waits. */
+@Serializable
+data class OfficialNote(val checkedBn: String? = null, val changed: Boolean = false, val stale: Boolean = false,
+                        val changeBn: String? = null, val staleBn: String? = null)
+
+@Serializable
+data class OfficialNotes(val fees: OfficialNote? = null, val law: OfficialNote? = null)
+
+/** One section of the Act, word for word. */
+@Serializable
+data class LawCard(val section: String = "", val sectionBn: String = "", val title: String = "", val text: String = "",
+                   val url: String = "", val act: String? = null)
+
+/** A foreign government's own page. Only a link: the app never asks for a visa number. */
+@Serializable
+data class CheckLink(val countryBn: String = "", val titleBn: String = "", val noteBn: String = "", val url: String = "", val openedBn: String = "")
+
+@Serializable
+data class PublicSource(val n: Int = 0, val title: String = "", val section: String = "", val url: String = "", val label: String = "")
+
+@Serializable
+data class PublicQuestion(val id: String = "", val question: String = "", val answer: String = "", val sources: List<PublicSource> = emptyList(),
+                          val answeredBn: String = "", val sample: Boolean = false, val official: OfficialNote? = null)
+
+@Serializable
+data class PublicTopic(val id: String = "", val label: String = "", val items: List<PublicQuestion> = emptyList())
+
+@Serializable
+data class PublicQuestions(val topics: List<PublicTopic> = emptyList(), val sampleLabel: String = "", val disclaimer: String = "")
+
+@Serializable
+data class SharedQuestion(val question: String = "", val messageBn: String = "")
 
 /** What the worker agrees to before the first voice note or paper leaves the phone. */
 @Serializable
@@ -86,7 +124,7 @@ data class Caps(
 data class LegalSource(val title: String = "", val url: String = "")
 
 @Serializable
-data class LawLink(val url: String = "", val title: String = "", val checkedBn: String? = null)
+data class LawLink(val url: String = "", val title: String = "", val checkedBn: String? = null, val changed: Boolean = false)
 
 @Serializable
 data class Option(val value: String = "", val label: String = "")
@@ -119,7 +157,8 @@ data class LawRef(val label: String = "", val url: String = "")
 
 @Serializable
 data class Legal(val caps: Caps = Caps(), val sources: List<LegalSource> = emptyList(), val laws: Map<String, LawLink> = emptyMap(),
-                 val act: LegalSource? = null, val complaint: DraftForm? = null)
+                 val act: LegalSource? = null, val complaint: DraftForm? = null, val official: OfficialNotes = OfficialNotes(),
+                 val checkLinks: List<CheckLink> = emptyList())
 
 @Serializable
 data class Topic(
@@ -141,6 +180,7 @@ data class AnswerSource(
     val section: String? = null,
     val text: String = "",
     val source: String? = null,
+    val label: String? = null,
     val score: Double? = null,
     val bm25: Double? = null,
     val cosine: Double? = null,
@@ -172,6 +212,8 @@ data class Answer(
     val actions: List<Action> = emptyList(),
     val related: List<String> = emptyList(),
     val understood: Understood = Understood(),
+    val law: List<LawCard> = emptyList(),
+    val official: OfficialNote? = null,
     val note: String? = null,
     val grounding: String? = null,
     val ms: Double? = null,

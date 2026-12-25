@@ -17,5 +17,6 @@ val deadline get() = Api.parse(com.protishruti.app.data.Deadline.serializer(), f
 val legal get() = Api.parse(Legal.serializer(), fixture("legal_first_version"))
 /** /api/legal today: 17 countries, law links and the complaint form. */
 val legalNow get() = Api.parse(Legal.serializer(), fixture("legal"))
+val questions get() = Api.parse(com.protishruti.app.data.PublicQuestions.serializer(), fixture("questions"))
 val topics get() = Api.parse(Topics.serializer(), fixture("ask_topics")).topics
 val content get() = Content.parse(File("src/main/assets/content.json").readText())
