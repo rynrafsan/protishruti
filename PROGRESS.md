@@ -60,4 +60,6 @@ If everything were approved the old benchmark would fall to 38/41 first hits (41
 - Read aloud is not on the printed record and complaint pages. WhatsApp cannot send a question for everyone.
 - Phase 8 found and fixed: English "Failed to fetch" and raw server errors shown to the worker, a result page 5 px too wide at 360 px, and an uncompressed 160 KB page (on a 400 kbit/s connection, all data now arrives in about 6 s instead of 12 s).
 - One test floods the server on purpose, and its count could block a later test in the same process. `tests/conftest.py` now empties the counter between tests; no expectation changed.
+- The top menu jumped to its end on load because hidden sections counted as "on screen"; fixed.
+- The shrunk APK was installed and opened on an Android 16 emulator (home, fees, rights, questions). No real phone was used.
 - The APK on the website is a shrunk "preview" build signed with this computer's debug key. A Play Store release needs the owner's own key.

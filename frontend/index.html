@@ -571,7 +571,7 @@ details.how td.n { font-variant-numeric: tabular-nums; }
 /* ---------- Safety + footer ---------- */
 .getapp { padding: 64px 0; background: var(--sheet); }
 .getapp .draft { margin-top: 22px; max-width: 760px; }
-.getapp ol { padding-left: 22px; margin: 0 0 18px; }
+.getapp ol { list-style: bengali; padding-left: 24px; margin: 0 0 18px; }
 .getapp .go { display: inline-block; text-decoration: none; }
 .getapp .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; overflow-wrap: anywhere; }
 .safety { padding: 72px 0; }
@@ -1949,7 +1949,7 @@ function render(d) {
     ticking = false;
     const line = bar.offsetHeight + 24;
     let i = -1;
-    targets.forEach((t, j) => { if (t && t.getBoundingClientRect().top <= line) i = j; });
+    targets.forEach((t, j) => { if (t && !t.hidden && t.getBoundingClientRect().top <= line) i = j; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = targets.length - 1;  // page end
     const a = links[i] || null;
     if (a === current) return;

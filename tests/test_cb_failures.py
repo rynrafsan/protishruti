@@ -37,3 +37,7 @@ def test_page_never_shows_a_raw_browser_or_server_error():
 def test_page_is_compressed_for_slow_phones():
     r = TestClient(main.app).get("/", headers={"Accept-Encoding": "gzip"})
     assert r.headers.get("content-encoding") == "gzip" and "প্রতিশ্রুতি" in r.text
+
+
+def test_a_hidden_section_is_never_marked_as_the_part_on_screen():
+    assert "t && !t.hidden && t.getBoundingClientRect" in PAGE  # a hidden section measures 0 and moved the menu to its end
