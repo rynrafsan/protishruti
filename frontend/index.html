@@ -510,6 +510,16 @@ a.tool { text-decoration: none; }
 .law-text .exact { white-space: pre-wrap; overflow-wrap: anywhere; }
 .official-note { margin: 12px 0; font-size: 14.5px; color: var(--muted); } .official-note p { margin: 4px 0; }
 .official-note.alert { background: #FBE9D0; border-left: 4px solid #B4541A; padding: 8px 12px; color: #4A2A0C; border-radius: 4px; } .official-note em { font-style: normal; font-weight: 600; border: 1px dashed #B4541A; padding: 0 6px; }
+.linkcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.linkcards a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--green); background: var(--sheet); color: inherit; text-decoration: none; }
+.linkcards a:hover, .linkcards a:focus-visible { border-color: var(--green); } .linkcards b { display: block; color: var(--green-900); } .linkcards span { display: block; font-size: 15px; } .linkcards small { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+.links-own { margin-top: 34px; } .links-own h3 { font: 400 24px/1.3 var(--display); color: var(--green-900); margin: 0 0 4px; } .links-own p { margin: 0; }
+.shareq { margin-top: 14px; padding: 14px; border: 1px solid var(--line); background: #FBF5E4; } .shareq p { margin: 0 0 8px; font-size: 15px; } .shareq textarea { width: 100%; box-sizing: border-box; min-height: 76px; font: 16px/1.6 var(--body); padding: 10px; border: 1px solid var(--line); }
+.shareq .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.everyone { padding: 80px 0; background: var(--sheet); } .everyone .find { display: block; width: 100%; max-width: 560px; box-sizing: border-box; font: 17px var(--body); padding: 12px 14px; border: 1.5px solid var(--green); border-radius: 4px; margin-top: 18px; }
+.everyone h3 { font: 400 22px/1.3 var(--display); color: var(--green-900); margin: 28px 0 4px; } .pq { border-top: 1px solid var(--line); } .pq summary { cursor: pointer; min-height: 48px; padding: 10px 0; font-weight: 600; font-size: 17px; color: var(--green-900); }
+.pq .in { padding: 0 0 16px; overflow-wrap: anywhere; } .pq .in p { margin: 0 0 8px; } .pq .by { font-size: 14px; color: var(--muted); } .pq ol { margin: 6px 0 10px; padding-left: 22px; font-size: 14.5px; }
+@media (max-width: 640px) { .linkcards { grid-template-columns: 1fr; } .everyone { padding: 56px 0; } }
 .annex mark { background: linear-gradient(transparent 40%, var(--gold-soft) 40%); color: inherit; padding: 0 1px; }
 .annex a { font-size: 13.5px; color: var(--green-600); }
 .related { margin-top: 18px; }
@@ -653,6 +663,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
       <li><a class="sec" href="#rights">আপনার অধিকার</a></li>
       <li><a class="sec" href="#fees">খরচের হিসাব</a></li>
       <li><a class="sec" href="#ask">প্রশ্ন করুন</a></li>
+      <li hidden><a class="sec" href="#everyone">সবার প্রশ্ন</a></li>
       <li><a class="sec" href="#wayout">বের হওয়ার পথ</a></li>
       <li><a class="sec" href="#complaint">অভিযোগের খসড়া</a></li>
       <li><a class="sec" href="#whatsapp">WhatsApp</a></li>
@@ -871,6 +882,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
               <h2 id="verdictTitle"></h2>
               <p id="verdictSub"></p>
               <div class="counts" id="counts"></div>
+              <button type="button" class="tool" data-say="result" hidden>শুনুন</button>
               <div class="stamp" id="verdictStamp" aria-hidden="true"><b></b><small></small></div>
             </div>
             <div class="res-body">
@@ -965,11 +977,18 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
         <div class="meter-wrap" aria-live="polite">
           <div class="meter"><div class="fill" id="feeFill"></div><div class="cap" id="feeCap"><span id="feeCapLabel"></span></div></div>
           <p class="calc-out" id="feeOut">টাকার পরিমাণ দিন</p>
+          <button type="button" class="tool" data-say="fee" hidden>শুনুন</button>
           <p class="calc-note" id="feeNote">সীমার মধ্যে থাকলেও প্রতিটি টাকার রসিদ নিন।</p>
           <p class="calc-special" id="feeSpecial" hidden></p>
           <div class="pay-warn" id="feeWarn" hidden></div>
           <p class="calc-note" id="feeSrc"></p>
         </div>
+      </div>
+
+      <div class="links-own" id="checkLinks" hidden>
+        <h3>বিদেশি সরকারের নিজের পাতা</h3>
+        <p>ভিসা বা কাজের কাগজ নিজে মিলিয়ে দেখতে পারেন। নম্বর শুধু ওই সরকারি পাতাতেই দেবেন, আমাদের দেবেন না। <span class="en">Links only. We never ask for or look up a visa number.</span></p>
+        <div class="linkcards" id="checkLinksList"></div>
       </div>
 
       <div class="review">
@@ -1024,6 +1043,19 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
           <p class="fine">৪১টি পরীক্ষা প্রশ্নে টিউন করা, তারপর ১৬টি নতুন প্রশ্নে যাচাই। নতুন প্রশ্নের ভুলগুলো ঠিক করার পর সবগুলোতে মূল তথ্য আসে, কিন্তু সৎ হিসাব প্রথম চেষ্টার ৭৫%। সব হিসাব: <code>tools/rag_eval.py</code>। আইনি তথ্য, আইনি পরামর্শ নয়।</p>
         </aside>
       </div>
+    </div>
+  </section>
+
+  <section class="everyone" id="everyone" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>সবার প্রশ্ন</h2>
+        <p>অন্যরা যা জানতে চেয়েছেন, উত্তর আর সূত্রসহ। প্রতিটি উত্তর একজন মানুষ দেখে অনুমোদন দেন। এখানে মন্তব্য বা যোগাযোগের সুযোগ নেই, যাতে দালালরা ব্যবহার করতে না পারে। <span class="en">Shared questions without names. A person approves each answer. No replies or contacts.</span></p>
+      </div>
+      <p>নিজের প্রশ্ন দিতে আগে <a href="#ask">প্রশ্ন করুন</a>, তারপর উত্তরের নিচে “সবার জন্য জমা দিন” চাপুন।</p>
+      <label class="sr" for="pqFind">প্রশ্ন খুঁজুন</label>
+      <input class="find" id="pqFind" type="search" autocomplete="off" placeholder="খুঁজুন, যেমন: লাইসেন্স">
+      <div id="pqList" aria-live="polite"></div>
     </div>
   </section>
 
@@ -1191,7 +1223,7 @@ function bars(el, n, h, cls) {
 bars($('heroWave'), 46, 20); bars($('waBars'), 30, 16);
 
 /* ---------- Server features ---------- */
-let voiceOn = true, consentVersion = null;
+let voiceOn = true, consentVersion = null, FEAT = {};
 const consentKept = () => { try { return localStorage.getItem('consent'); } catch { return null; } };
 /* Uploads need consent once. Returns the version to send, or null after pointing at the box. */
 function consentFor(tell) {
@@ -1207,6 +1239,8 @@ $('consent').addEventListener('change', e => {
 fetch('/api/public-config').then(r => r.ok ? r.json() : null).then(c => {
   if (!c) return;
   voiceOn = !!c.asr_enabled;
+  FEAT = c.features || {}; listenButtons();
+  if (FEAT.public_qa) loadEveryone();
   if (c.consent && c.consent.required) {
     consentVersion = c.consent.version;
     $('consentText').textContent = c.consent.text_bn;
@@ -1374,6 +1408,35 @@ f.addEventListener('submit', async (e) => {
   }
 });
 
+/* ---------- Read aloud, with the phone's own Bangla voice. No voice: no button. ---------- */
+const bnVoice = () => 'speechSynthesis' in window ? speechSynthesis.getVoices().find(v => /^bn/i.test(v.lang)) : null;
+const listenButtons = () => document.querySelectorAll('[data-say]').forEach(b => { b.hidden = !(FEAT.read_aloud && bnVoice()); });
+const SAY = {
+  result: () => [$('verdictTitle').textContent, $('verdictSub').textContent.split(/[A-Z]/)[0], $('explain').textContent, 'কিছু বিষয় যাচাই করা যায়নি। পাতার নিচের তালিকাটি দেখুন।'].join('। '),
+  fee: () => [$('feeCapLabel').textContent + ' টাকা', $('feeOut').textContent, $('feeNote').textContent, $('feeWarn').hidden ? '' : $('feeWarn').textContent].join('। '),
+  ask: () => askLast ? askLast.answer : '',
+  date: () => $('dateOut').innerText.replace(/ক্যালেন্ডারে রাখুন/, '')
+};
+let saying = null;
+function hush() { speechSynthesis.cancel(); if (saying) saying.textContent = saying.dataset.label; saying = null; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  const same = saying === b; hush(); if (same) return;
+  const [key, id] = b.dataset.say.split(':'), text = key === 'pq' ? (PQ.find(i => i.id === id) || {}).answer || '' : SAY[key]();
+  // short pieces: some browsers stop in the middle of a long one
+  const parts = text.replace(/\[\d\]/g, '').replace(DISC, '').split(/(?<=[।?!\n])/).map(s => s.trim()).filter(s => (s.match(/[\u0980-\u09ff]/g) || []).length > (s.match(/[A-Za-z]/g) || []).length);  // a Bangla voice cannot read an English line
+  if (!parts.length) return;
+  b.dataset.label = b.dataset.label || b.textContent; b.textContent = 'থামান'; saying = b;
+  parts.forEach((s, i) => {
+    const u = new SpeechSynthesisUtterance(s); u.lang = 'bn-BD'; u.voice = bnVoice() || null; u.rate = .95;
+    const over = () => { if (saying === b) hush(); };
+    if (i === parts.length - 1) u.onend = over;
+    u.onerror = ev => { if (ev.error !== 'canceled' && ev.error !== 'interrupted') over(); };
+    speechSynthesis.speak(u);
+  });
+});
+addEventListener('pagehide', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+
 /* ---------- Date of the last official check, and a warning while a change waits ---------- */
 const officialHtml = o => !o ? '' : `<div class="official-note${o.changed || o.stale ? ' alert' : ''}">
   ${o.changed ? `<p><b>${esc(o.change_bn)}</b>${o.demo ? ' <em>ডেমো: বানানো পরিবর্তন</em>' : ''}</p>` : ''}
@@ -1432,6 +1495,10 @@ fetch('/api/legal').then(r => r.ok ? r.json() : null).then(d => {
   const fo = (d.official || {}).fees;
   if (fo && (fo.changed || fo.stale)) $('feeSrc').insertAdjacentHTML('beforebegin', officialHtml(fo));
   if ((d.official || {}).law) $('statusLink').hidden = false;
+  if (d.check_links) {
+    $('checkLinks').hidden = false;
+    $('checkLinksList').innerHTML = d.check_links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.country_bn)}</b><span>${esc(l.title_bn)}</span><small>${esc(l.note_bn)} ${esc(host(l.url))} · আমরা খুলে দেখেছি: ${esc(l.opened_bn)}</small></a>`).join('');
+  }
   document.querySelectorAll('.statute').forEach(card => {
     const no = card.querySelector('.seal b').textContent, law = (d.laws || {})[card.querySelector('.seal span').firstChild.textContent === 'ধারা' ? no : ''];
     const url = law ? law.url : (d.act || {}).url; if (!url) return;
@@ -1524,7 +1591,6 @@ function askRender(d) {
   const terms = (u.added_terms || []).map(t => `<span class="term">${esc(t)}</span>`).join('') || '—';
   const rows = (d.sources || []).map(h => `<tr><td>${h.n}</td><td>${esc(h.id)}</td>
       <td class="n">${h.bm25 ?? 'সরাসরি'}</td><td class="n">${h.cosine ?? '—'}</td><td class="n">${h.coverage ?? '—'}</td><td class="n">${h.score ?? '—'}</td></tr>`).join('');
-  const canSpeak = 'speechSynthesis' in window && speechSynthesis.getVoices().some(v => /^bn/i.test(v.lang));
 
   slip.innerHTML = `
     <div class="stamp ${cls}"><b>${mark}</b><small>${small}</small></div>
@@ -1536,10 +1602,12 @@ function askRender(d) {
     ${officialHtml(d.official)}
     <div class="a-actions">${actions}</div>
     <div class="a-tools">
-      ${canSpeak ? '<button type="button" id="askSpeak">উত্তরটি শুনুন</button>' : ''}
+      <button type="button" id="askSpeak" data-say="ask" hidden>উত্তরটি শুনুন</button>
       <button type="button" id="askCopy">কপি করুন</button>
       <a href="https://wa.me/?text=${encodeURIComponent(askPlain(d))}" target="_blank" rel="noopener">পরিবারকে WhatsApp-এ পাঠান</a>
+      ${FEAT.public_qa ? '<button type="button" id="askShare">সবার জন্য জমা দিন</button>' : ''}
     </div>
+    <div id="shareBox"></div>
     ${sources ? `<section class="annex"><h4>যে সূত্র থেকে উত্তর</h4><ol>${sources}</ol></section>` : ''}
     ${laws ? `<section class="annex lawbox"><h4>আইনের লেখা, হুবহু</h4><p class="doc">${esc((d.law[0] || {}).act)}</p>${laws}</section>` : ''}
     ${(d.related || []).length ? `<section class="related"><h4>আরও জানতে</h4><div>${d.related.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></section>` : ''}
@@ -1552,6 +1620,8 @@ function askRender(d) {
       </dl>
       ${rows ? `<table><thead><tr><th>#</th><th>অংশ</th><th>BM25</th><th>cosine</th><th>শব্দ মিল</th><th>RRF</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
     </div></details>`;
+  if (saying && !saying.isConnected) hush();
+  listenButtons();
   const st = slip.querySelector('.stamp'); void st.offsetWidth; st.classList.add('go-anim');
 }
 
@@ -1569,12 +1639,9 @@ $('slip').addEventListener('click', e => {
   if (e.target.id === 'askCopy' && askLast) {
     navigator.clipboard.writeText(askPlain(askLast)).then(() => { e.target.textContent = 'কপি হয়েছে'; setTimeout(() => e.target.textContent = 'কপি করুন', 1500); });
   }
-  if (e.target.id === 'askSpeak' && askLast) {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(askLast.answer.replace(/\[\d\]/g, '').replace(DISC, ''));
-    u.lang = 'bn-BD'; u.voice = speechSynthesis.getVoices().find(v => /^bn/i.test(v.lang)) || null; u.rate = .95;
-    speechSynthesis.speak(u);
-  }
+  if (e.target.id === 'askShare' && askLast) shareOpen(askLast.question);
+  if (e.target.id === 'shareNo') $('shareBox').innerHTML = '';
+  if (e.target.id === 'shareYes') shareSend();
 });
 
 async function askQuestion(q) {
@@ -1608,6 +1675,56 @@ fetch('/api/ask/topics').then(r => r.ok ? r.json() : null).then(d => {
   askShowTopic(0, d.topics);
   $('kbList').innerHTML = d.topics.map(t => `<li><b>${esc(t.label)}</b><span>${bn(t.sections.length)}টি অংশ · ${bn(t.sources.length)}টি সূত্র: ${esc(t.sources.map(host).join(', '))}</span></li>`).join('');
 }).catch(() => {});
+
+/* ---------- সবার প্রশ্ন: approved questions, and giving one without a name ---------- */
+let PQ = [];
+async function sendForm(url, question) {
+  const fd = new FormData(); fd.append('question', question);
+  const r = await fetch(url, { method: 'POST', body: fd }), d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : '');
+  return d;
+}
+const shareFail = err => (err instanceof TypeError ? '' : err.message) || 'এখন জমা দেওয়া গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
+async function shareOpen(q) {
+  try {
+    const d = await sendForm('/api/questions/preview', q);
+    $('shareBox').innerHTML = `<div class="shareq"><p><b>ঠিক এই লেখাটুকু জমা হবে:</b></p>
+      <label class="sr" for="shareText">যে প্রশ্ন জমা হবে</label><textarea id="shareText" maxlength="300">${esc(d.question)}</textarea>
+      <p>আপনার নাম বা পরিচয় নেওয়া হয় না। কোনো মানুষ বা কোম্পানির নাম লিখবেন না। একজন মানুষ দেখে অনুমোদন দিলে তবেই সবাই দেখবে।</p>
+      <p>কে দিয়েছেন তা আমরা রাখি না, তাই জমা দেওয়ার পর আপনার প্রশ্ন আলাদা করে খুঁজে মুছতে পারব না।</p>
+      <div class="row"><button type="button" class="tool primary" id="shareYes">জমা দিন</button><button type="button" class="tool" id="shareNo">থাক</button></div><p id="shareMsg" role="status"></p></div>`;
+    $('shareText').focus();
+  } catch (err) { $('shareBox').innerHTML = `<p class="err">${esc(shareFail(err))}</p>`; }
+}
+async function shareSend() {
+  $('shareYes').disabled = true;
+  try { const d = await sendForm('/api/questions', $('shareText').value); $('shareBox').innerHTML = `<div class="shareq"><p role="status"><b>${esc(d.message_bn)}</b></p></div>`; }
+  catch (err) { $('shareMsg').innerHTML = `<span class="err">${esc(shareFail(err))}</span>`; $('shareYes').disabled = false; }
+}
+let everyone = null;
+function showEveryone() {
+  const q = $('pqFind').value.trim().normalize('NFC').toLowerCase(), hit = i => !q || (i.question + ' ' + i.answer).normalize('NFC').toLowerCase().includes(q);
+  const groups = everyone.topics.map(t => ({ ...t, items: t.items.filter(hit) })).filter(t => t.items.length);
+  hushIfGone();
+  $('pqList').innerHTML = groups.map(t => `<h3>${esc(t.label)}</h3>` + t.items.map(i => `<details class="pq"><summary>${esc(i.question)}</summary><div class="in">
+      ${i.sample ? `<p><span class="srclabel">${esc(everyone.sample_label)}: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়</span></p>` : ''}
+      ${i.answer.split('\n').filter(Boolean).map(l => `<p>${esc(l).replace(/\[(\d)\]/g, (m, n) => `[${bn(n)}]`)}</p>`).join('')}
+      <p class="by">${esc(everyone.disclaimer)} উত্তরের তারিখ: ${esc(i.answered_bn)}</p>
+      <b>সূত্র</b><ol>${i.sources.map(s => `<li value="${s.n}"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.section || s.title)} (${esc(host(s.url))})</a>${s.label ? ` <span class="srclabel">${esc(s.label)}</span>` : ''}</li>`).join('')}</ol>
+      ${officialHtml(i.official)}<button type="button" class="tool" data-say="pq:${esc(i.id)}" hidden>শুনুন</button></div></details>`).join('')).join('')
+    || '<p>এই শব্দে কোনো প্রশ্ন নেই। <a href="#ask">নিজে প্রশ্ন করুন</a>।</p>';
+  listenButtons();
+}
+const hushIfGone = () => { if (saying && saying.dataset.say.startsWith('pq:')) hush(); };
+function loadEveryone() {
+  fetch('/api/questions').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    everyone = d; PQ = d.topics.flatMap(t => t.items);
+    $('everyone').hidden = false; document.querySelector('.secbar [href="#everyone"]').closest('li').hidden = false;
+    showEveryone(); dispatchEvent(new Event('resize'));  // the section bar measures itself again
+  }).catch(() => {});
+}
+$('pqFind').addEventListener('input', () => everyone && showEveryone());
 
 /* Ask by voice: record, transcribe, let them correct, then ask */
 let askRec = null;
@@ -1683,7 +1800,9 @@ $('dateForm').addEventListener('submit', async e => {
       <dt>${esc(d.settle_label)}</dt><dd${late('settlement')}>${esc(d.settle_by_bn)}${about}</dd></dl>
       <a class="tool" href="/api/deadline.ics?${esc(q.toString())}">ক্যালেন্ডারে রাখুন</a>
       <p>${esc(d.note_bn)} <a href="${esc(d.law.url)}" target="_blank" rel="noopener">${esc(d.law.label)}</a></p>
+      <p><button type="button" class="tool" data-say="date" hidden>শুনুন</button></p>
       <p><b>${esc(d.action_bn)}</b></p><a class="call" href="tel:16135">১৬১৩৫</a> <a class="call" href="tel:16699">১৬৬৯৯</a>`;
+    listenButtons();
   } catch (err) { out.textContent = (err instanceof TypeError ? '' : err.message) || 'এখন হিসাব করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা ১৬১৩৫ নম্বরে ফোন করুন।'; }
 });
 
@@ -1706,7 +1825,7 @@ $('flags').addEventListener('click', e => {
   askQuestion(b.dataset.ask);
 });
 
-if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; }
+if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = listenButtons; }
 
 const SEV = { critical: 'গুরুতর', warning: 'সতর্কতা', info: 'তথ্য' };
 

@@ -23,6 +23,7 @@ A prototype that checks what a broker promised a Bangladeshi migrant worker agai
 - `app/passages.py` + `app/docsite/review.py` — approval queue at `/docs/admin/review`; only approved passages reach the assistant, with a label.
 - `app/freshness.py` — result of the daily official-page check (`tools/update_check.py`), `/status`, change warnings, the judges' demo.
 - `tools/law_eval.py` — the second benchmark (`data/eval/congress.jsonl`), beside `tools/rag_eval.py`.
+- `app/public_qa.py` — সবার প্রশ্ন: masked, nameless questions wait in `RECORDS_DIR/questions.json`; approved ones are in `data/public_questions.json`. No replies, likes or direct posting.
 - `app/docsite/` — live `/docs` (pitch deck + tech docs + live data) and `/docs/admin`; content in `data/docs/content.json`. Swagger is at `/api/docs`.
 - `android/` — the Android app (Kotlin, Compose); it only calls the API, with no rules, AI keys or flag logic.
 - `tools/synth/` — synthetic case generator + renderer; `tools/evaluate.py` — per-rule recall.

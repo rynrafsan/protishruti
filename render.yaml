@@ -46,5 +46,11 @@ services:
         value: "true"
       - key: FEATURE_DEMO_REPLAY
         value: "true"
+      - key: FEATURE_READ_ALOUD
+        value: "true"
+      - key: FEATURE_CHECK_LINKS
+        value: "true"
+      - key: FEATURE_PUBLIC_QA
+        value: "true"
       - key: OFFICIAL_STATUS_URL
         sync: false

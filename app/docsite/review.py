@@ -4,7 +4,9 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 
-from .. import config, freshness, passages
+from starlette.concurrency import run_in_threadpool
+
+from .. import config, freshness, passages, public_qa
 from . import auth, github, store
 from .routes import NOINDEX, PAGES, _sync
 
@@ -59,3 +61,34 @@ async def demo_switch(request: Request):
         resp.delete_cookie(freshness.DEMO_COOKIE, path="/")
     store.audit(who["name"], "demo change " + ("started" if on else "ended"))
     return resp
+
+
+@router.get("/api/docs/admin/questions")
+def question_queue(request: Request):
+    auth.require(request)
+    return JSONResponse({"on": config.FEATURE_PUBLIC_QA, "waiting": public_qa.waiting(), "public": public_qa.published()}, headers=NOINDEX)
+
+
+@router.post("/api/docs/admin/questions/{question_id}")
+async def question_decide(question_id: str, request: Request):
+    """draft: AI check and an answer from our sources. approve: public from now on. reject: the text is erased."""
+    who = auth.require(request)
+    body = await request.json()
+    action = body.get("action")
+    try:
+        if action == "draft":
+            return {"question": await run_in_threadpool(public_qa.draft, question_id)}
+        if action == "approve":
+            public_qa.approve(question_id, str(body.get("question") or ""), str(body.get("answer") or ""),
+                              [str(u) for u in body.get("sources") or []], who["name"])
+        elif action == "reject":
+            public_qa.reject(question_id)
+        elif action == "unpublish":
+            public_qa.unpublish(question_id)
+        else:
+            raise HTTPException(400, "unknown action")
+    except public_qa.QuestionError as e:
+        raise HTTPException(400, str(e))
+    store.audit(who["name"], f"public question {action}", question_id)
+    synced = None if action == "reject" else _sync(public_qa.PUBLIC_PATH, public_qa.published_text(), f"public question: {action} (by {who['name']})")
+    return {"ok": True, "github": synced}

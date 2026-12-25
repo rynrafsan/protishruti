@@ -42,7 +42,7 @@ const $ = s => document.querySelector(s), box = $('#rv');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nums = s => esc(s).replace(/(?<!&#)(?:[০-৯0-9][০-৯0-9,.]*[০-৯0-9]|[০-৯0-9])(?:\s*(?:\([^)]{1,10}\)\s*)?(?:লক্ষ|লাখ|হাজার|কোটি))?(?:\s*(?:বৎসর|বছর|মাস|কার্য ?দিবস|দিন|টাকা)[\u0980-\u09ff]*)?/g, '<mark>$&</mark>');
 const KIND = { official: 'Law, from the official text', foreign_official: 'Foreign government or ILO page', news: 'News, not official', secondary: 'Blog or guide, not official' };
-let D = null, tab = 'waiting', open = null;
+let D = null, Q = { on: true, waiting: [], public: [] }, tab = 'waiting', open = null;
 const api = async (url, body) => {
   const r = await fetch(url, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Docs-Admin': '1' }, body: JSON.stringify(body) });
   const d = await r.json().catch(() => ({}));
@@ -91,6 +91,17 @@ function changeCard(c) {
       : `<p class="note">A real change is approved by reading and merging the pull request that the daily check opened on GitHub. ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">Open the official page</a>` : ''}</p>`}</article>`;
 }
 
+function question(q) {
+  const ready = q.answer !== undefined;
+  return `<article class="card" data-q="${esc(q.id)}"><div class="acts">${(q.hints || []).map(h => `<span class="tag">${esc(h)}</span>`).join('')}<small>sent ${esc(q.asked_on)}</small></div>
+    ${ready ? `<label>Question<textarea class="qq" style="min-height:70px">${esc(q.question)}</textarea></label>
+      ${q.answer ? '' : '<p class="note">Our sources do not answer this. Write the answer yourself from an official page and give its link, or reject the question.</p>'}
+      <label>Answer<textarea class="qa">${esc(q.answer)}</textarea></label>
+      <label>Source links, one per line<textarea class="qs" style="min-height:80px">${esc([...new Set((q.sources || []).map(s => s.url))].join('\n'))}</textarea></label>`
+    : `<p class="bn">${esc(q.question)}</p>`}
+    <p class="err" role="alert"></p><div class="acts">${ready ? '<button class="go" data-qact="approve">Approve and publish</button>' : '<button class="go" data-qact="draft">Check and draft an answer</button>'}<button class="no" data-qact="reject">Reject and erase</button></div></article>`;
+}
+
 function render() {
   const n = s => D.passages.filter(p => p.state === s).length, rows = D.passages.filter(p => p.state === tab);
   box.innerHTML = `<h1>Approve texts and changes</h1>
@@ -103,6 +114,11 @@ function render() {
     ${D.changes.map(changeCard).join('') || '<p>No change is waiting.</p>'}
     ${D.demo.available ? `<div class="card demo"><p><b>Demo for judges.</b> Plays an invented fee change in this browser only, for 15 minutes: the warning appears beside fee answers, and the change appears above with old and new side by side.</p><div class="acts">
       <button data-demo="${D.demo.on ? 'off' : 'on'}">${D.demo.on ? 'End the demo' : 'Play a sample fee change'}</button>${D.demo.on ? '<a href="/#ask" target="_blank" rel="noopener">Open the site to see the warning</a>' : ''}</div></div>` : ''}
+    <h2>Questions for everyone (সবার প্রশ্ন)</h2>
+    ${Q.on ? '' : '<p class="note">FEATURE_PUBLIC_QA is off: nothing is shown or accepted.</p>'}
+    <p>Workers sent these without a name. Approving makes the text public. Rejecting erases it. Waiting questions are erased after 30 days, or when the free server restarts.</p>
+    ${Q.waiting.map(question).join('') || '<p>No question is waiting.</p>'}
+    <details><summary>Public now (${Q.public.length}, of which ${Q.public.filter(p => p.sample).length} samples)</summary>${Q.public.map(p => `<div class="card" data-q="${esc(p.id)}"><p class="bn"><b>${esc(p.question)}</b></p><small>${p.sample ? 'Sample, written by us; no person approved it one by one' : 'Approved by ' + esc(p.approved_by)}, ${esc(p.answered_on)}</small><p class="bn">${nums(p.answer)}</p><p class="err" role="alert"></p><div class="acts"><button class="no" data-qact="unpublish">Take it down</button></div></div>`).join('')}</details>
     <h2>Passages</h2>
     <div class="acts">${['waiting', 'approved', 'rejected'].map(s => `<button class="tab" data-tab="${s}" aria-pressed="${s === tab}">${s[0].toUpperCase() + s.slice(1)} (${n(s)})</button>`).join('')}</div>
     ${rows.map(passage).join('') || '<p>Nothing here.</p>'}`;
@@ -112,6 +128,16 @@ box.addEventListener('click', async e => {
   const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; open = null; return render(); }
   const dm = e.target.closest('[data-demo]');
   if (dm) { try { await api('/api/docs/admin/demo', { on: dm.dataset.demo === 'on' }); await load(); scrollTo(0, 0); } catch (x) { alert(x.message); } return; }
+  const qb = e.target.closest('[data-qact]');
+  if (qb) {
+    const c = qb.closest('[data-q]'), v = s => c.querySelector(s)?.value; qb.disabled = true;
+    try {
+      const r = await api('/api/docs/admin/questions/' + encodeURIComponent(c.dataset.q), { action: qb.dataset.qact, question: v('.qq'), answer: v('.qa'), sources: (v('.qs') || '').split('\n') });
+      if (r.github && !r.github.ok) alert('Saved here, but GitHub did not take it: ' + r.github.error);
+      const y = scrollY; await load(); scrollTo(0, y);
+    } catch (x) { if (x.status === 401) return login(x.message); c.querySelector('[role=alert]').textContent = x.message; qb.disabled = false; }
+    return;
+  }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const card = b.closest('.card'), id = card.dataset.id, p = D.passages.find(x => x.id === id), act = b.dataset.act;
   if (act === 'edit' || act === 'cancel') { open = act === 'edit' ? id : null; render(); document.querySelector(`[data-id="${CSS.escape(id)}"]`).scrollIntoView(); return; }
@@ -123,7 +149,7 @@ box.addEventListener('click', async e => {
     open = null; const y = scrollY; await load(); scrollTo(0, y);
   } catch (x) { if (x.status === 401) return login(x.message); card.querySelector('[role=alert]').textContent = x.message; b.disabled = false; }
 });
-async function load() { try { D = await api('/api/docs/admin/review'); render(); } catch (e) { e.status === 401 ? login() : box.innerHTML = `<p class="err">${esc(e.message)}</p>`; } }
+async function load() { try { [D, Q] = await Promise.all([api('/api/docs/admin/review'), api('/api/docs/admin/questions')]); render(); } catch (e) { e.status === 401 ? login() : box.innerHTML = `<p class="err">${esc(e.message)}</p>`; } }
 load();
 </script>
 </body>

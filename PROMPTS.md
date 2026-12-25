@@ -41,6 +41,9 @@ Here is the chunk we want to situate within the whole document:
 Give one short sentence (max 30 words) that situates this chunk within the document to improve search retrieval: what it is about and its key terms, in Bangla with English keywords. Answer only with the sentence.
 ```
 
+## Public question check (`PUBLIC_QUESTION_REVIEW_V1`, 25 Dec 2026)
+Runs only when an admin asks for a draft at `/docs/admin/review`. It answers three yes/no points about one question a worker chose to share: does it name someone, accuse someone, or promote something. It never publishes, rejects or edits; a person decides. The question was masked before it was saved, and is sent as data between tags.
+
 ## Design rules for every prompt
 1. The model reads and explains; it never decides a flag (flags come from `app/rules.py`).
 2. Never guess: unknown → `null` or `unreadable_fields`.

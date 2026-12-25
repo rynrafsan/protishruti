@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
 from .redact import redact, redact_promise
-from . import asr, complaint, config, docreader, explain, extract, freshness, privacy, record, rules, whatsapp
+from . import asr, complaint, config, docreader, explain, extract, freshness, privacy, public_qa, record, rules, whatsapp
 from .docsite import live as docs_live, review as docs_review, routes as docs_routes
 from .schema import CheckResult, Promise
 
@@ -120,7 +120,8 @@ def public_config():
             "asr_backend": config.ASR_BACKEND, "chain_valid": record.verify_chain(),
             "consent": privacy.public_consent(), "record_days": config.RECORD_TTL_DAYS if config.RECORD_VAULT else None,
             "features": {"complaint": config.FEATURE_COMPLAINT, "law_search": config.FEATURE_LAW_SEARCH,
-                         "update_notice": config.FEATURE_UPDATE_NOTICE},
+                         "update_notice": config.FEATURE_UPDATE_NOTICE, "read_aloud": config.FEATURE_READ_ALOUD,
+                         "check_links": config.FEATURE_CHECK_LINKS, "public_qa": config.FEATURE_PUBLIC_QA},
             "whatsapp_number": f"+{n}" if n else None,
             "whatsapp_link": f"https://wa.me/{n}?text=%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF" if n else None}
 
@@ -141,6 +142,7 @@ def legal_info():
     return {"caps": caps, "sources": [{"title": t, "url": u} for t, u in legal.LEGAL_SOURCES],
             "complaint": complaint.form_options() if config.FEATURE_COMPLAINT else None,
             "official": {"fees": freshness.note("fees"), "law": freshness.note("law")},
+            "check_links": official.check_links() if config.FEATURE_CHECK_LINKS else None,
             "laws": laws, "act": {"title": official.ACT_BN, "url": official.ACT_URL}}
 
 
@@ -180,6 +182,37 @@ def ask_topics():
     idx = rag.get_index()
     return {"topics": rag.topics(), "passages": len(idx.chunks),
             "contextual": rag.CONTEXTS_FILE.exists(), "generate": config.RAG_GENERATE and config.LLM_PROVIDER != "mock"}
+
+
+# ---------------------------------------------------------------- সবার প্রশ্ন
+def _public_qa_on() -> None:
+    if not config.FEATURE_PUBLIC_QA:
+        raise HTTPException(404, "এই সুবিধাটি এখন বন্ধ আছে।")
+
+
+@app.get("/api/questions")
+def public_questions():
+    """Questions a person approved, by topic, and our labelled samples."""
+    _public_qa_on()
+    return JSONResponse(public_qa.public_list(), headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/questions/preview")
+def preview_question(question: str = Form(..., max_length=500)):
+    """The question as it would be saved, with numbers and contacts taken out. Saves nothing."""
+    _public_qa_on()
+    return {"question": public_qa.scrub(question)}
+
+
+@app.post("/api/questions")
+def submit_question(question: str = Form(..., max_length=500)):
+    """Save a question for review, without anything about the sender. It is never public before a person approves it."""
+    _public_qa_on()
+    try:
+        return {"question": public_qa.submit(question),
+                "message_bn": "প্রশ্নটি জমা হয়েছে। একজন মানুষ দেখে অনুমোদন দিলে নাম ছাড়া সবার জন্য দেখানো হবে।"}
+    except public_qa.QuestionError as e:
+        raise HTTPException(400, str(e))
 
 
 @app.post("/api/transcribe")

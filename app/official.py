@@ -44,3 +44,9 @@ def law_links() -> dict[str, dict]:
     """Bangla section number -> official link, title and the date it was last read, for the law cards."""
     return {s["section_bn"]: {"url": s["url"], "title": s["title"], "checked": s["fetched_at"][:10],
                               "checked_bn": date_bn(s["fetched_at"])} for s in sections().values()}
+
+
+def check_links() -> list[dict]:
+    """Foreign governments' own pages, opened once by us. Only links: we never ask for or send a visa number."""
+    d = json.loads((OFFICIAL / "check_links.json").read_text(encoding="utf-8"))
+    return [{**x, "opened_bn": date_bn(d["opened_on"])} for x in d["links"]]
