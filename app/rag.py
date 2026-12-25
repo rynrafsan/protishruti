@@ -38,6 +38,7 @@ from pathlib import Path
 import numpy as np
 
 KB_DIR = Path(__file__).resolve().parent.parent / "data" / "knowledge"
+SYNONYMS_FILE = KB_DIR / "synonyms.json"
 CONTEXTS_FILE = KB_DIR / "contexts.json"
 MAX_CHUNK = 900  # characters
 
@@ -117,6 +118,14 @@ BANGLISH = {
     "document": "কাগজ", "passport": "পাসপোর্ট", "job": "কাজ", "kaj": "কাজ", "singapore": "সিঙ্গাপুর", "japan": "জাপান",
     "migrant": "অভিবাসী", "migrants": "অভিবাসী", "migration": "অভিবাসন", "worker": "কর্মী", "workers": "কর্মী",
     "protect": "রক্ষা", "protects": "রক্ষা", "protection": "রক্ষা", "act": "আইন", "bangladesh": "বাংলাদেশ",
+    "registration": "নিবন্ধন", "registered": "নিবন্ধন", "unregistered": "নিবন্ধন", "nibondhon": "নিবন্ধন",
+    "jamin": "জামিন", "bail": "জামিন", "bailable": "জামিন", "jorimana": "জরিমানা", "fine": "জরিমানা", "todonto": "তদন্ত",
+    "investigate": "তদন্ত", "investigation": "তদন্ত", "biggapon": "বিজ্ঞাপন", "advertisement": "বিজ্ঞাপন", "onumoti": "অনুমতি",
+    "permission": "অনুমতি", "dayitto": "দায়িত্ব", "duty": "দায়িত্ব", "duties": "দায়িত্ব", "bichar": "বিচার", "trial": "বিচার",
+    "uddhar": "উদ্ধার", "recover": "উদ্ধার", "sorkar": "সরকার", "government": "সরকার", "shima": "সীমা", "oporadh": "অপরাধ",
+    "offence": "অপরাধ", "offences": "অপরাধ", "charpotro": "ছাড়পত্র", "chharpotro": "ছাড়পত্র", "clearance": "ছাড়পত্র",
+    "batil": "বাতিল", "cancelled": "বাতিল", "suspend": "স্থগিত", "odhikar": "অধিকার", "right": "অধিকার", "atke": "আটকে",
+    "stranded": "আটকে", "visas": "ভিসা", "punished": "শাস্তি", "oboidho": "অবৈধ", "illegal": "অবৈধ", "illegally": "অবৈধ",
     "offer": "অফার", "crime": "অপরাধ", "nalish": "নালিশ", "cambodia": "কম্বোডিয়া",
 }
 
@@ -166,6 +175,7 @@ class Chunk:
     source: str
     context: str = ""
     keywords: str = ""  # English search terms: indexed, never shown
+    label: str = ""  # "সরকারি সূত্র নয়" and the like, shown beside the source
 
     @property
     def indexed_text(self) -> str:
@@ -294,6 +304,16 @@ def banglish_terms(q: str) -> list[str]:
     return out
 
 
+@lru_cache(maxsize=1)
+def _groups() -> list[tuple[re.Pattern, list[str]]]:
+    """More word groups from data/knowledge/synonyms.json. Latin words must match whole words."""
+    out = []
+    for g in json.loads(SYNONYMS_FILE.read_text(encoding="utf-8"))["groups"] if SYNONYMS_FILE.exists() else []:
+        alts = [rf"\b{re.escape(normalize(m))}\b" if m.isascii() else re.escape(normalize(m)) for m in g["match"]]
+        out.append((re.compile("|".join(alts)), g["add"].split()))
+    return out
+
+
 def rewrite_terms(q: str) -> list[str]:
     """Query rewriting: Banglish -> Bangla, then synonym expansion (colloquial -> legal terms)."""
     extra = banglish_terms(q)
@@ -304,6 +324,10 @@ def rewrite_terms(q: str) -> list[str]:
     for term, syns in SYNONYMS.items():
         if normalize(term) in nq:
             extra += [x for x in syns if x not in extra]
+    asked = normalize(q)
+    for pat, terms in _groups():
+        if pat.search(asked):
+            extra += [x for x in terms if x not in extra]
     return extra
 
 
@@ -322,7 +346,16 @@ def get_index() -> Index:
         for c in chunks:
             if ctx.get(c.id):
                 c.context = f"{c.doc_title} > {c.section}. {ctx[c.id]}"
-    return Index.build(chunks)
+    return Index.build(chunks + approved_chunks())
+
+
+def approved_chunks() -> list[Chunk]:
+    """Passages a person approved on /docs/admin/review. Added after the old ones, always labelled."""
+    from . import passages
+    if not passages.enabled():
+        return []
+    return [Chunk(d["id"], d["document"], d["section"], d["text"], d["source"],
+                  context=f"{d['document']} > {d['section']}", label=d["label"]) for d in passages.live()]
 
 
 def search(query: str, k: int = 4, rrf_k: int = 60) -> list[dict]:
@@ -345,7 +378,7 @@ def search(query: str, k: int = 4, rrf_k: int = 60) -> list[dict]:
     for i in order:
         c = idx.chunks[i]
         out.append({"id": c.id, "title": c.doc_title, "section": c.section, "text": c.text,
-                    "source": c.source, "score": round(float(fused[i]), 4), "coverage": coverage(query, i),
+                    "source": c.source, "label": c.label, "score": round(float(fused[i]), 4), "coverage": coverage(query, i),
                     "bm25": round(float(s_bm[i]), 3), "cosine": round(float(s_vec[i]), 3)})
     return out
 
@@ -373,6 +406,18 @@ DOMAIN = ("চাকরি", "অফার", "বিদেশ", "ভিসা", 
           "কর্মী", "মালিক", "কোম্পানি", "দূতাবাস", "টাকা", "চুক্তি", "অভিযোগ", "আইন")
 
 
+# Subjects we hold nothing about. Phrases, not single words: "জমি বিক্রি করে টাকা দিয়েছি" is a migration story.
+OUTSIDE = re.compile(unicodedata.normalize("NFC", "|".join([
+    r"ড্রাইভিং লাইসেন্স", r"driving licen[cs]e", r"জমির (দলিল|মামলা|খতিয়ান|নামজারি)", r"land (deed|dispute|record)", r"তালাক", r"divorce",
+    r"দেনমোহর", r"আয়কর", r"income tax", r"capital gains?", r"ভ্যাট", r"\bvat\b", r"ট্রাফিক", r"traffic", r"(student|tourist|visit) visa", r"স্টুডেন্ট ভিসা",
+    r"(টুরিস্ট|পর্যটক) ভিসা", r"citizenship", r"নাগরিকত্ব", r"ব্যাংকে? .{0,12}(সুদ|মুনাফা)", r"(interest|dollar|exchange) rate", r"ডলারের (দাম|রেট)",
+    r"ডেঙ্গু", r"ওষুধ", r"medicine", r"স্কুলে ভর্তি", r"পরীক্ষার (ফল|রুটিন)", r"আইফোন", r"iphone", r"smartphone", r"নির্বাচন(ে|ের)? (জিত|ফল|প্রার্থী)", r"election"])))
+
+
+def outside(query: str) -> bool:
+    return bool(re.search(OUTSIDE, normalize(query)))
+
+
 def is_relevant(hits: list[dict], query: str = "") -> bool:
     """Refuse instead of guessing when nothing in the knowledge base matches.
 
@@ -380,7 +425,7 @@ def is_relevant(hits: list[dict], query: str = "") -> bool:
     or matches on keywords AND contains at least half of the question's own words, so one
     shared common word ("নিয়ম", "কবে") is not enough.
     """
-    if not hits:
+    if not hits or outside(query):
         return False
     h = hits[0]
     b, c, cov = h["bm25"] or 0, h["cosine"] or 0, h.get("coverage", 1.0)
@@ -460,8 +505,9 @@ def paid_amount(question: str) -> float | None:
 
 
 # ---------------------------------------------------------------- the exact fee answers
-COST_WORDS = ("খরচ", "ফি", "সীমা", "fee", "cost", "charge", "khoroch", "khorch", "khoros")
+COST_WORDS = ("খরচ", "সীমা", "fee", "cost", "charge", "khoroch", "khorch", "khoros")
 PAID_WORDS = ("দিয়েছি", "দিলাম", "দিছি", "দিয়ে", "নিয়েছে", "নিছে", "নিল", "চাইছে", "চেয়েছে", "paid", "dilam", "diyechi", "nise", "niyeche")
+FEE_WORD = re.compile(r"(?<![\u0980-\u09FF])ফি(?:র|স|টা|-|(?![\u0980-\u09FF]))")  # not the "ফি" inside কফিল or সার্টিফিকেট
 HOW_MUCH = ("কত", "koto", "how much")  # "how much ... Oman" also counts as a fee question
 MONEY = ("টাকা", "taka", "tk", "লাগে", "লাগবে", "lage", "lagbe")
 NOT_FEE = ("বেতন", "salary", "beton", "ফ্রি ভিসা", "free visa", "ফেরত", "ferot", "refund", "ক্ষতিপূরণ")
@@ -502,8 +548,8 @@ def fee_answer(question: str) -> dict | None:
     country = detect_country(question)
     paid = paid_amount(question)
     has = lambda ws: any(w in t for w in ws)  # noqa: E731
-    asks_fee = has(COST_WORDS) or (has(HOW_MUCH) and has(MONEY)) or (paid is not None and has(PAID_WORDS))
-    if not asks_fee or (has(NOT_FEE) and not has(COST_WORDS) and not (paid and has(PAID_WORDS))):
+    asks_fee = has(COST_WORDS) or bool(FEE_WORD.search(t)) or (has(HOW_MUCH) and has(MONEY)) or (paid is not None and has(PAID_WORDS))
+    if not asks_fee or (has(NOT_FEE) and not has(COST_WORDS) and not FEE_WORD.search(t) and not (paid and has(PAID_WORDS))):
         return None
     data = _caps()
     caps, names = data["caps_bdt"], data["names_bn"]
@@ -652,7 +698,7 @@ def grounding_problems(text: str, hits: list[dict], question: str = "") -> list[
 
 # ---------------------------------------------------------------- confidence, actions, related
 def confidence(mode: str, hits: list[dict]) -> str:
-    if mode == "fact":
+    if mode in ("fact", "law"):
         return "high"
     if mode == "no_match" or not hits:
         return "none"
@@ -735,6 +781,54 @@ def topics() -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- the exact law beside an answer
+def _section_of(url: str) -> str | None:
+    from . import official
+    return next((n for n, s in official.sections().items() if s["url"] == url), None)
+
+
+def _law_answer(question: str, hits: list[dict]) -> dict | None:
+    """The section word for word, when the question names one or when no passage answers a legal question."""
+    from . import config, law_search
+    if not config.FEATURE_LAW_SEARCH:
+        return None
+    no = law_search.named_section(question)
+    if no and hits and _section_of(hits[0]["source"]) == no:
+        return None  # a passage explains this section in plain words; the exact text is shown under it
+    if not no:
+        if is_relevant(hits, question):
+            return None
+        no = next(iter(law_search.find(question)), None)
+    if not no:
+        return None
+    c = law_search.card(no)
+    src = {"id": f"law#{no}", "title": c["act"], "section": f"ধারা {c['section_bn']}: {c['title']}", "text": c["text"], "source": c["url"],
+           "label": "", "score": None, "bm25": None, "cosine": None, "n": 1}
+    return {"answer": f"{law_search.answer_text(no)}\n{DISCLAIMER}", "sources": [src], "mode": "law"}
+
+
+def official_note(res: dict) -> dict | None:
+    """Last official check, and a warning when a change waits or the check is old."""
+    from . import freshness
+    if res["mode"] == "fact" and any(h["id"].startswith("fees#1") for h in res["sources"]):
+        return freshness.note("fees")
+    nos = [c["section"] for c in res["law"]]
+    return freshness.note("law", nos) if nos else None
+
+
+def law_cards(question: str, res: dict) -> list[dict]:
+    """Sections to show under an answer: those its cited passages come from, then the closest ones."""
+    from . import config, law_search
+    if not config.FEATURE_LAW_SEARCH or res["mode"] == "no_match":
+        return []
+    if res["mode"] == "fact":
+        nos = ["43", "41"] if (res.get("compare") or {}).get("over_bdt") else ["21"]
+    else:
+        nos = [n for h in res["sources"] if f"[{h.get('n')}]" in res["answer"] and (n := _section_of(h["source"]))]
+        nos += law_search.find(question)
+    return [law_search.card(n) for n in list(dict.fromkeys(nos))[:3]]
+
+
 # ---------------------------------------------------------------- the main entry point
 def answer(question: str, k: int = 4, generate: bool | None = None) -> dict:
     """generate=False forces the offline answer (no AI call); None follows LLM_PROVIDER and RAG_GENERATE."""
@@ -752,6 +846,11 @@ def answer(question: str, k: int = 4, generate: bool | None = None) -> dict:
         res["actions"] = actions_for(used, question)
         res["related"] = related(question, hits_for_related)
         res["understood"] = understood
+        res["law"] = law_cards(question, res)
+        res["official"] = official_note(res)
+        labels = sorted({h["label"] for h in res["sources"] if h.get("label") and f"[{h.get('n')}]" in res["answer"]})
+        if labels:
+            res["answer"] = res["answer"].replace(DISCLAIMER, "").rstrip() + f"\n(সূত্রের ধরন: {'; '.join(labels)}।)\n{DISCLAIMER}"
         res["ms"] = round((time.perf_counter() - t0) * 1000)
         return res
 
@@ -761,6 +860,9 @@ def answer(question: str, k: int = 4, generate: bool | None = None) -> dict:
         fact["highlights"] = {h["id"]: [s for s in sentences(h["text"]) if any(ch.isdigit() for ch in normalize(s))][:2]
                               for h in fact["sources"]}
         return done(fact, hits)
+    law = _law_answer(question, hits)
+    if law:
+        return done(law, [])
     if not is_relevant(hits, question):
         return done({"answer": NO_MATCH, "sources": [], "mode": "no_match"}, [])
     for n, h in enumerate(hits, 1):

@@ -19,6 +19,10 @@ A prototype that checks what a broker promised a Bangladeshi migrant worker agai
 - `app/explain.py` — flags → Bangla text (LLM or template).
 - `app/record.py` — SHA-256 hash-chained records + HTML view.
 - `app/main.py` — FastAPI: `/api/check`, `/api/records/{id}`, `/health`; `app/chat.py` — the channel-neutral conversation; `app/whatsapp.py` — webhook, a thin adapter over it.
+- `app/law_search.py` — exact sections of the 2013 Act (`/api/law/{section}`); `app/numbers_check.py` — every number in a draft must be in the official text.
+- `app/passages.py` + `app/docsite/review.py` — approval queue at `/docs/admin/review`; only approved passages reach the assistant, with a label.
+- `app/freshness.py` — result of the daily official-page check (`tools/update_check.py`), `/status`, change warnings, the judges' demo.
+- `tools/law_eval.py` — the second benchmark (`data/eval/congress.jsonl`), beside `tools/rag_eval.py`.
 - `app/docsite/` — live `/docs` (pitch deck + tech docs + live data) and `/docs/admin`; content in `data/docs/content.json`. Swagger is at `/api/docs`.
 - `android/` — the Android app (Kotlin, Compose); it only calls the API, with no rules, AI keys or flag logic.
 - `tools/synth/` — synthetic case generator + renderer; `tools/evaluate.py` — per-rule recall.

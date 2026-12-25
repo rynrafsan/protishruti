@@ -1,0 +1,30 @@
+# Reads the official law and fee pages once a day. It never merges anything: a person approves.
+name: Daily check of official pages
+on:
+  schedule:
+    - cron: "17 1 * * *"   # 07:17 in Bangladesh
+  workflow_dispatch: {}
+permissions:
+  contents: write        # the branches "status" and "official-update"
+  pull-requests: write   # one pull request with old and new text side by side
+  issues: write          # one issue when a page cannot be read for 3 days
+concurrency: daily-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install httpx beautifulsoup4 certifi pydantic python-dotenv numpy
+      - name: Last status
+        run: |
+          if git fetch --depth 1 origin status; then git show FETCH_HEAD:status.json > data/official/status.json; fi
+      - name: Read the official pages
+        run: python tools/update_check.py
+      - name: Tell the site, and propose changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/publish_status.py

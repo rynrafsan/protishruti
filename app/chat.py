@@ -45,6 +45,13 @@ def format_answer(res: dict) -> str:
     parts = [res["answer"]]
     if res.get("table"):
         parts.append("\n".join(f"• {r['country']}: {bn_money(r['cap_bdt'])} টাকা" for r in res["table"]))
+    o = res.get("official")
+    if o:
+        parts += [t for t in (o["change_bn"], o["stale_bn"]) if t]
+        if o["checked_bn"]:
+            parts.append(f"সর্বশেষ যাচাই: {o['checked_bn']}")
+    if res.get("law") and res["mode"] != "law":
+        parts.append("আইন:\n" + "\n".join(f"ধারা {c['section_bn']}: {c['title']}\n{c['url']}" for c in res["law"][:2]))
     calls = [f"{a['label']} ({a['note']})" for a in res.get("actions", []) if a["href"].startswith("tel:")]
     if calls:
         parts.append("📞 " + " · ".join(calls))

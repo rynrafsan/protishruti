@@ -66,5 +66,10 @@ MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "30") or 30)        # per request
 WEBHOOK_SIGNATURE = True  # not an environment setting on purpose: the webhook must never accept unsigned posts
 # Congress features. "false" hides one of them on the website and in the app, and closes its address.
 FEATURE_COMPLAINT = _flag("FEATURE_COMPLAINT", True)  # complaint draft, deadline tracker, sample complaint
+FEATURE_LAW_SEARCH = _flag("FEATURE_LAW_SEARCH", True)  # exact section text beside legal answers
+FEATURE_UPDATE_NOTICE = _flag("FEATURE_UPDATE_NOTICE", True)  # last check, change warning, status page
+FEATURE_DEMO_REPLAY = _flag("FEATURE_DEMO_REPLAY", True)  # admin button: a sample fee change, marked as a demo
+OFFICIAL_STATUS_URL = os.getenv("OFFICIAL_STATUS_URL", "").split(" #")[0].strip()  # status.json of the daily check
+FEATURE_REVIEWED_PASSAGES = _flag("FEATURE_REVIEWED_PASSAGES", True)  # approved passages (none until a person approves)
 # The WhatsApp number shown on the website (digits with country code, e.g. 8801XXXXXXXXX). Empty = pilot.
 WA_DISPLAY_NUMBER = "".join(ch for ch in os.getenv("WA_DISPLAY_NUMBER", "").split("#")[0] if ch.isdigit())

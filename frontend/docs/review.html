@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Protishruti — approve law and fee texts</title>
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0A3A2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=0.2.0">
+<link rel="stylesheet" href="/docs/assets/admin.css?v=0.2.0">
+<style>
+.rv { max-width: 1100px; margin: 0 auto; padding: 24px 16px 80px; display: grid; gap: 18px; }
+.rv h1, .rv h2 { margin: 0; } .rv p { margin: 0; line-height: 1.65; }
+.rv .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rv .card { background: #fff; border: 1px solid #d9d3c3; border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.rv .card.approved { border-left: 5px solid #1f7a54; } .rv .card.rejected { border-left: 5px solid #9b2c2c; opacity: .8; } .rv .card.demo { border: 2px dashed #b7791f; }
+.rv .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } @media (max-width: 760px) { .rv .two { grid-template-columns: 1fr; } }
+.rv .two > div { min-width: 0; } .rv .bn { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.75; }
+.rv .off { max-height: 340px; overflow: auto; background: #f7f4ea; padding: 10px; border-radius: 8px; }
+.rv mark { background: #ffe08a; padding: 0 2px; border-radius: 3px; } .rv small { color: #5d6660; }
+.rv textarea { width: 100%; min-height: 170px; font: inherit; font-size: 16px; line-height: 1.7; padding: 10px; border: 1px solid #b9b29d; border-radius: 8px; box-sizing: border-box; }
+.rv button, .rv .tab { min-height: 42px; padding: 8px 16px; border-radius: 8px; border: 1px solid #0a3a2e; background: #fff; color: #0a3a2e; font: inherit; font-weight: 600; cursor: pointer; }
+.rv button.go { background: #0a3a2e; color: #fff; } .rv button.no { border-color: #9b2c2c; color: #9b2c2c; } .rv .tab[aria-pressed="true"] { background: #0a3a2e; color: #fff; }
+.rv .tag { font-size: 13px; padding: 3px 9px; border-radius: 99px; background: #eee6cf; } .rv .err { color: #9b2c2c; font-weight: 600; } .rv .note { background: #fdf3d7; padding: 10px 12px; border-radius: 8px; }
+@media (max-width: 560px) { .topbar { flex-wrap: wrap; height: auto; } .topbar .grow { display: none; } }
+</style>
+</head>
+<body class="admin">
+<header class="topbar">
+  <a class="brand" href="/docs/admin"><img src="/brand/icon.svg" alt="" width="30" height="30"><b>প্রতিশ্রুতি</b><span>approvals</span></a>
+  <div class="grow"></div>
+  <a class="tb-btn" href="/docs/admin">Docs admin</a>
+  <a class="tb-btn" href="/status" target="_blank" rel="noopener">Public status page</a>
+</header>
+<main class="rv" id="rv"><p>Loading…</p></main>
+<script>
+const $ = s => document.querySelector(s), box = $('#rv');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nums = s => esc(s).replace(/(?<!&#)(?:[০-৯0-9][০-৯0-9,.]*[০-৯0-9]|[০-৯0-9])(?:\s*(?:\([^)]{1,10}\)\s*)?(?:লক্ষ|লাখ|হাজার|কোটি))?(?:\s*(?:বৎসর|বছর|মাস|কার্য ?দিবস|দিন|টাকা)[\u0980-\u09ff]*)?/g, '<mark>$&</mark>');
+const KIND = { official: 'Law, from the official text', foreign_official: 'Foreign government or ILO page', news: 'News, not official', secondary: 'Blog or guide, not official' };
+let D = null, tab = 'waiting', open = null;
+const api = async (url, body) => {
+  const r = await fetch(url, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Docs-Admin': '1' }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(typeof d.detail === 'string' ? d.detail : 'The server did not answer. Try again.'), { status: r.status });
+  return d;
+};
+
+function login(msg) {
+  box.innerHTML = `<form class="card" id="login" style="max-width:420px"><h1>Sign in to approve</h1>
+    <p>Same password as the docs admin. Your name is saved with every decision.</p>
+    <label>Your name<br><input name="name" required maxlength="40" autocomplete="name" style="width:100%;min-height:42px;font:inherit;box-sizing:border-box"></label>
+    <label>Password<br><input name="password" type="password" required autocomplete="current-password" style="width:100%;min-height:42px;font:inherit;box-sizing:border-box"></label>
+    <p class="err" role="alert">${esc(msg || '')}</p><button class="go">Sign in</button></form>`;
+  $('#login').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    try { await api('/api/docs/admin/login', { name: f.get('name'), password: f.get('password') }); load(); } catch (x) { login(x.message); }
+  };
+}
+
+const when = d => d ? `${esc(d.by)}, ${esc(d.at.slice(0, 16).replace('T', ' '))}${d.edited ? ', edited' : ''}` : '';
+function passage(p) {
+  const text = p.decision && p.state === 'approved' ? p.decision.text : p.text;
+  const right = open === p.id ? `<textarea id="edit" aria-label="Text for workers">${esc(text)}</textarea>` : `<p class="bn">${nums(text)}</p>`;
+  const buttons = p.state !== 'waiting' ? `<button data-act="undo">Move back to waiting</button>`
+    : open === p.id ? `<button class="go" data-act="approve">Approve this text</button><button data-act="cancel">Cancel edit</button>`
+      : `<button class="go" data-act="approve" ${p.problems.length ? 'disabled' : ''}>Approve</button><button data-act="edit">Edit</button><button class="no" data-act="reject">Reject</button>`;
+  return `<article class="card ${p.state}" data-id="${esc(p.id)}">
+    <div class="acts"><span class="tag">${KIND[p.kind]}</span><span class="tag">Shown to workers as: ${esc(p.label)}</span><small>${esc(p.id)} · as of ${esc(p.as_of)}</small></div>
+    <h2>${esc(p.section)}</h2>
+    ${p.changed_since ? '<p class="note">The draft changed after it was decided, so it waits again.</p>' : ''}
+    ${p.ages_fast ? '<p class="note">This is news about whether a country or visa is open. It goes out of date in days. The project plan says not to show such a status.</p>' : ''}
+    ${p.problems.length ? `<p class="err">Number check: ${esc(p.problems.join('; '))}</p>` : p.kind === 'official' ? '<small>Number check passed: every number, duration and section is in the official text.</small>' : '<p class="note">There is no official text here to check the numbers against. Open the source and compare each figure yourself.</p>'}
+    <div class="two"><div><small>${p.official_text ? 'Official text (bdlaws)' : 'Source'}</small>
+      ${p.official_text ? `<div class="bn off">${nums(p.official_text)}</div>` : ''}<p><a href="${esc(p.source)}" target="_blank" rel="noopener">Open the source page</a></p></div>
+      <div><small>${p.state === 'approved' ? 'Approved text' : 'Draft in plain Bangla'}</small>${right}</div></div>
+    ${p.decision ? `<small>${p.state === 'approved' ? 'Approved' : 'Rejected'} by ${when(p.decision)}</small>` : ''}
+    <p class="err" role="alert"></p><div class="acts">${buttons}</div></article>`;
+}
+function changeCard(c) {
+  return `<article class="card ${c.demo ? 'demo' : ''}"><div class="acts">${c.demo ? '<span class="tag"><b>DEMO, invented numbers</b></span>' : ''}<span class="tag">${c.kind === 'new_notice' ? 'New notice' : 'Changed page'}</span><small>found ${esc((c.detected_at || '').slice(0, 16).replace('T', ' '))}</small></div>
+    <h2>${esc(c.title)}</h2>
+    ${c.kind === 'new_notice' ? '' : `<div class="two"><div><small>Approved copy</small><p class="bn off">${nums(c.old) || '—'}</p></div><div><small>Page now</small><p class="bn off">${nums(c.new) || '—'}</p></div></div>`}
+    ${(c.figures || []).length ? `<p><b>Figures that differ:</b> ${esc(c.figures.join(' · '))}</p>` : ''}
+    ${(c.uses || []).length ? `<p><b>Used in:</b> ${esc(c.uses.join('; '))}</p>` : ''}
+    ${c.demo ? '<div class="acts"><button class="go" data-demo="off">Approve (demo)</button><button class="no" data-demo="off">Reject (demo)</button></div><small>Both only end the demo. No real figure changes.</small>'
+      : `<p class="note">A real change is approved by reading and merging the pull request that the daily check opened on GitHub. ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">Open the official page</a>` : ''}</p>`}</article>`;
+}
+
+function render() {
+  const n = s => D.passages.filter(p => p.state === s).length, rows = D.passages.filter(p => p.state === tab);
+  box.innerHTML = `<h1>Approve texts and changes</h1>
+    <p>Workers see a plain-Bangla text only after you approve it here. Read the official text first, then compare every highlighted number.</p>
+    ${D.github.enabled ? `<p><small>Decisions are committed to ${esc(D.github.repo)} (${esc(D.github.branch)}).</small></p>`
+      : '<p class="note"><b>Decisions are saved only on this computer or server.</b> On your own computer: approve, then commit <code>data/official/approvals.json</code>. On the live server they are lost at the next restart unless DOCS_GITHUB_REPO and DOCS_GITHUB_TOKEN are set.</p>'}
+    ${D.live ? '' : '<p class="note">FEATURE_REVIEWED_PASSAGES is off: approved texts are saved but not shown.</p>'}
+    <h2>Changes on official pages</h2>
+    <p><small>Last daily check: ${esc((D.checked_at || 'never').slice(0, 16).replace('T', ' '))}</small></p>
+    ${D.changes.map(changeCard).join('') || '<p>No change is waiting.</p>'}
+    ${D.demo.available ? `<div class="card demo"><p><b>Demo for judges.</b> Plays an invented fee change in this browser only, for 15 minutes: the warning appears beside fee answers, and the change appears above with old and new side by side.</p><div class="acts">
+      <button data-demo="${D.demo.on ? 'off' : 'on'}">${D.demo.on ? 'End the demo' : 'Play a sample fee change'}</button>${D.demo.on ? '<a href="/#ask" target="_blank" rel="noopener">Open the site to see the warning</a>' : ''}</div></div>` : ''}
+    <h2>Passages</h2>
+    <div class="acts">${['waiting', 'approved', 'rejected'].map(s => `<button class="tab" data-tab="${s}" aria-pressed="${s === tab}">${s[0].toUpperCase() + s.slice(1)} (${n(s)})</button>`).join('')}</div>
+    ${rows.map(passage).join('') || '<p>Nothing here.</p>'}`;
+}
+
+box.addEventListener('click', async e => {
+  const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; open = null; return render(); }
+  const dm = e.target.closest('[data-demo]');
+  if (dm) { try { await api('/api/docs/admin/demo', { on: dm.dataset.demo === 'on' }); await load(); scrollTo(0, 0); } catch (x) { alert(x.message); } return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const card = b.closest('.card'), id = card.dataset.id, p = D.passages.find(x => x.id === id), act = b.dataset.act;
+  if (act === 'edit' || act === 'cancel') { open = act === 'edit' ? id : null; render(); document.querySelector(`[data-id="${CSS.escape(id)}"]`).scrollIntoView(); return; }
+  b.disabled = true;
+  try {
+    const edited = card.querySelector('#edit');
+    const r = await api('/api/docs/admin/review/' + encodeURIComponent(id), { action: act, draft_hash: p.draft_hash, ...(edited ? { text: edited.value } : {}) });
+    if (r.github && !r.github.ok) alert('Saved here, but GitHub did not take it: ' + r.github.error);
+    open = null; const y = scrollY; await load(); scrollTo(0, y);
+  } catch (x) { if (x.status === 401) return login(x.message); card.querySelector('[role=alert]').textContent = x.message; b.disabled = false; }
+});
+async function load() { try { D = await api('/api/docs/admin/review'); render(); } catch (e) { e.status === 401 ? login() : box.innerHTML = `<p class="err">${esc(e.message)}</p>`; } }
+load();
+</script>
+</body>
+</html>

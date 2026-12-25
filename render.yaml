@@ -38,3 +38,13 @@ services:
         generateValue: true
       - key: FEATURE_COMPLAINT
         value: "true"
+      - key: FEATURE_LAW_SEARCH
+        value: "true"
+      - key: FEATURE_REVIEWED_PASSAGES
+        value: "true"
+      - key: FEATURE_UPDATE_NOTICE
+        value: "true"
+      - key: FEATURE_DEMO_REPLAY
+        value: "true"
+      - key: OFFICIAL_STATUS_URL
+        sync: false

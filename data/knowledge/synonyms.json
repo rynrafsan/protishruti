@@ -1,0 +1,251 @@
+{
+ "note": "Everyday and Banglish words -> words the passages use. Search only, never shown. From the congress pack.",
+ "groups": [
+  {
+   "match": [
+    "manpower card",
+    "ম্যানপাওয়ার কার্ড",
+    "bmet card",
+    "clearance card",
+    "smart card",
+    "কার্ড করা"
+   ],
+   "add": "স্মার্ট কার্ড বহির্গমন ছাড়পত্র"
+  },
+  {
+   "match": [
+    "pdo",
+    "orientation",
+    "training",
+    "ট্রেনিং"
+   ],
+   "add": "পিডিও প্রাক-বহির্গমন ওরিয়েন্টেশন প্রশিক্ষণ"
+  },
+  {
+   "match": [
+    "fingerprint",
+    "finger",
+    "ফিঙ্গার",
+    "biometric",
+    "বায়োমেট্রিক"
+   ],
+   "add": "আঙুলের ছাপ বায়োমেট্রিক"
+  },
+  {
+   "match": [
+    "registration",
+    "রেজিস্ট্রেশন",
+    "nibondhon"
+   ],
+   "add": "বিএমইটি নিবন্ধন"
+  },
+  {
+   "match": [
+    "gamca",
+    "gamka",
+    "গামকা",
+    "wafid",
+    "medical",
+    "মেডিকেল",
+    "fit",
+    "unfit",
+    "আনফিট"
+   ],
+   "add": "ওয়াফিদ গামকা মেডিকেল সনদ"
+  },
+  {
+   "match": [
+    "takamol",
+    "takamul",
+    "তাকামুল",
+    "svp",
+    "skill test",
+    "skill certificate",
+    "স্কিল টেস্ট"
+   ],
+   "add": "তাকামল দক্ষতা সনদ"
+  },
+  {
+   "match": [
+    "iqama",
+    "akama",
+    "আকামা"
+   ],
+   "add": "ইকামা রেসিডেন্স পারমিট"
+  },
+  {
+   "match": [
+    "kofil",
+    "kafil",
+    "কফিল",
+    "sponsor",
+    "স্পনসর",
+    "kafala"
+   ],
+   "add": "নিয়োগকর্তা কফিল কাফালা"
+  },
+  {
+   "match": [
+    "noc",
+    "release",
+    "রিলিজ",
+    "company change",
+    "কোম্পানি বদল"
+   ],
+   "add": "এনওসি চাকরি বদল নোটিশ"
+  },
+  {
+   "match": [
+    "exit permit",
+    "khuruj",
+    "খুরুজ",
+    "exit visa"
+   ],
+   "add": "এক্সিট পারমিট"
+  },
+  {
+   "match": [
+    "dubai",
+    "দুবাই",
+    "abu dhabi",
+    "আবুধাবি",
+    "uae",
+    "emirates"
+   ],
+   "add": "সংযুক্ত আরব আমিরাত"
+  },
+  {
+   "match": [
+    "korea",
+    "কোরিয়া",
+    "eps",
+    "lottery",
+    "লটারি"
+   ],
+   "add": "দক্ষিণ কোরিয়া ইপিএস বোয়েসেল"
+  },
+  {
+   "match": [
+    "japan",
+    "জাপান",
+    "ssw",
+    "titp",
+    "n4"
+   ],
+   "add": "জাপান আইএম জাপান জাপানি ভাষা"
+  },
+  {
+   "match": [
+    "ipa",
+    "in principle approval"
+   ],
+   "add": "IPA চিঠি সিঙ্গাপুর"
+  },
+  {
+   "match": [
+    "loan",
+    "লোন",
+    "rin",
+    "dhar"
+   ],
+   "add": "অভিবাসন ঋণ প্রবাসী কল্যাণ ব্যাংক"
+  },
+  {
+   "match": [
+    "bima",
+    "insurance",
+    "ইন্স্যুরেন্স"
+   ],
+   "add": "প্রবাসী কর্মী বীমা প্রিমিয়াম"
+  },
+  {
+   "match": [
+    "lash",
+    "dead body",
+    "মরদেহ",
+    "mara gese",
+    "মারা গেছে"
+   ],
+   "add": "লাশ মৃত্যু অনুদান কল্যাণ বোর্ড"
+  },
+  {
+   "match": [
+    "welfare fee",
+    "kollyan fee",
+    "কল্যাণ ফি"
+   ],
+   "add": "কল্যাণ ফি"
+  },
+  {
+   "match": [
+    "receipt",
+    "রিসিট",
+    "money receipt",
+    "roshid"
+   ],
+   "add": "রসিদ ব্যাংক"
+  },
+  {
+   "match": [
+    "sub agent",
+    "sub-agent",
+    "subagent",
+    "middleman",
+    "dalal"
+   ],
+   "add": "সাব-এজেন্ট দালাল নিবন্ধন"
+  },
+  {
+   "match": [
+    "licence status",
+    "license status",
+    "suspended",
+    "cancelled",
+    "expired",
+    "active"
+   ],
+   "add": "লাইসেন্সের অবস্থা"
+  },
+  {
+   "match": [
+    "jamin",
+    "bail"
+   ],
+   "add": "জামিন-অযোগ্য"
+  },
+  {
+   "match": [
+    "online complaint",
+    "অনলাইন অভিযোগ",
+    "online obhijog"
+   ],
+   "add": "অনলাইনে অভিযোগ বিএমইটি"
+  },
+  {
+   "match": [
+    "contract",
+    "কন্ট্রাক্ট",
+    "agreement",
+    "chukti"
+   ],
+   "add": "চুক্তিপত্র ধারা ২২"
+  },
+  {
+   "match": [
+    "trafficking",
+    "পাচার",
+    "pachar",
+    "smuggling"
+   ],
+   "add": "মানব পাচার অভিবাসী চোরাচালান"
+  },
+  {
+   "match": [
+    "minimum wage",
+    "সর্বনিম্ন বেতন",
+    "basic salary"
+   ],
+   "add": "ন্যূনতম বেতন"
+  }
+ ]
+}

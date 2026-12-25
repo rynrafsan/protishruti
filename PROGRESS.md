@@ -10,6 +10,22 @@ Read this and `CLAUDE.md` first if your context was cleared. Plan: `MASTER_PROMP
 | 1 Correct the facts | done: 17 caps from one file (`tools/build_fees.py`), ধারা ২২/২৬, record wording, sources and dates |
 | 2 Privacy | done: signature, limits, clean logs, masking, vault, consent, `মুছুন`. Settings are in `.env.example` |
 | 3 Complaint draft, fee warnings, deadlines | done on the website and in the Android app; the app also got consent, erase and law links |
+| 4 Law search and approvals | done on the website; 19 law drafts and 51 pack passages wait for a person, **0 approved** |
+| 5 Daily check | done and run once for real; the GitHub job and the `status` branch start only after you push |
+
+## Scores (25 Dec 2026)
+
+| Test | Before | Now |
+|---|---|---|
+| Old benchmark, 41 questions | hit@1 41, key fact 40, refusals 5/5 | the same |
+| Old held-out, 16 | hit@1 15, hit@3 16, fact 16 | the same |
+| New: right law section shown | 66% tune, 79% held-out | 95% tune (55/58), 93% held-out (13/14) |
+| New: right section is the first card | not kept | 69% tune, 57% held-out |
+| New: refuses what it does not know | 6/12 tune, 3/3 held-out | 11/12, 3/3 |
+| New: pack questions, nothing approved yet | | 19% / 18%: the texts are not live |
+| New: pack questions, if all were approved | 84% / 91% | 93% / 91% |
+
+If everything were approved the old benchmark would fall to 38/41 first hits (41/41 in the first three), so approve in small steps and rerun `tools/rag_eval.py`.
 
 ## Decisions
 
@@ -29,3 +45,8 @@ Read this and `CLAUDE.md` first if your context was cleared. Plan: `MASTER_PROMP
 - Complaint draft: nothing is stored on the server. It shows 16135 and 16699 only, because no official online complaint channel could be confirmed (`employee.oep.gov.bd` is a login page).
 - The rule "pay by cheque, draft or pay order" is only in the image attached to the 2017 notice, so it carries "আইনজীবীর যাচাই বাকি". `data/holidays.json` is empty until someone copies the official list; until then deadlines are marked "আনুমানিক".
 - Two old Android test lines had to follow the plan: law cards 6 → 7 (section 26 added) and the help page's "শিগগির আসছে" → "অভিযোগের খসড়া বানান" (the feature now exists). The old 15-country check still runs unchanged, on the server answer it was written for (`legal_first_version.json`).
+- Daily check: `status.json` goes to its own branch `status`, so a daily commit never triggers a deploy. A changed page becomes a pull request; merging it is the approval. No program merges.
+- The first approved copies (`data/official/approved.json`) were made from pages saved on 24 and 25 Dec 2026. No person has compared them with the site yet.
+- The agency licence list is not read: no official export was found, permission is needed first.
+- The judges' demo of a fee change is an admin button. It shows only in that browser (cookie, 15 minutes) and says "ডেমো: বানানো পরিবর্তন", so no real worker can see an invented change.
+- 4 pack passages say whether a country or visa is open. They are flagged in the queue: the plan says not to show such a status.

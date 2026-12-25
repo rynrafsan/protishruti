@@ -505,6 +505,11 @@ a.tool { text-decoration: none; }
 .annex b { display: block; color: var(--green-900); font-size: 15.5px; }
 .annex .doc { font-size: 13px; color: var(--muted); }
 .annex p { margin: 6px 0; font-size: 15px; line-height: 1.7; }
+.srclabel { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 99px; background: #F3E3C3; color: #6B4410; font-size: 13px; }
+.law-text { border-top: 1px dashed var(--line); } .law-text summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--green-900); font-weight: 600; font-size: 15.5px; }
+.law-text .exact { white-space: pre-wrap; overflow-wrap: anywhere; }
+.official-note { margin: 12px 0; font-size: 14.5px; color: var(--muted); } .official-note p { margin: 4px 0; }
+.official-note.alert { background: #FBE9D0; border-left: 4px solid #B4541A; padding: 8px 12px; color: #4A2A0C; border-radius: 4px; } .official-note em { font-style: normal; font-weight: 600; border: 1px dashed #B4541A; padding: 0 6px; }
 .annex mark { background: linear-gradient(transparent 40%, var(--gold-soft) 40%); color: inherit; padding: 0 1px; }
 .annex a { font-size: 13.5px; color: var(--green-600); }
 .related { margin-top: 18px; }
@@ -1165,6 +1170,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
   <div class="wrap">
     <img class="flogo" src="/brand/logo-light.svg" width="264" height="72" alt="প্রতিশ্রুতি Protishruti">
     <p>এটি আইনি তথ্য, আইনি পরামর্শ নয়। প্রতিশ্রুতি কোনো সরকারি সেবা নয়।<br>Prototype by Team Singularity, Daffodil International University. International AI Builders Congress 2026. <a href="/docs" style="color:inherit">Documentation for judges</a>.</p>
+    <p id="statusLink" hidden><a href="/status" style="color:inherit">সরকারি তথ্যের দৈনিক যাচাই</a></p>
     <p class="chain"><i id="chainDot"></i><span id="chainText">রেকর্ড চেইন যাচাই হচ্ছে…</span></p>
   </div>
 </footer>
@@ -1368,6 +1374,12 @@ f.addEventListener('submit', async (e) => {
   }
 });
 
+/* ---------- Date of the last official check, and a warning while a change waits ---------- */
+const officialHtml = o => !o ? '' : `<div class="official-note${o.changed || o.stale ? ' alert' : ''}">
+  ${o.changed ? `<p><b>${esc(o.change_bn)}</b>${o.demo ? ' <em>ডেমো: বানানো পরিবর্তন</em>' : ''}</p>` : ''}
+  ${o.stale ? `<p>${esc(o.stale_bn)}</p>` : ''}
+  <p>${o.checked_bn ? `সর্বশেষ যাচাই: ${esc(o.checked_bn)}। ` : ''}<a href="/status">দৈনিক যাচাই দেখুন</a></p></div>`;
+
 /* ---------- Rights: fee calculator + sources ---------- */
 const bnMoney = n => bn(Math.round(n).toLocaleString('en-IN'));
 const toNum = v => Number(String(v).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^\d.]/g, '')) || 0;
@@ -1416,11 +1428,14 @@ fetch('/api/legal').then(r => r.ok ? r.json() : null).then(d => {
   draftSetup(d);
   $('feeCountry').innerHTML = Object.keys(CAPS.caps_bdt).map(c =>
     `<option value="${c}">${esc(CAPS.names_bn[c] || c)}: সীমা ${bnMoney(CAPS.caps_bdt[c])} টাকা</option>`).join('');
-  $('feeSrc').innerHTML = `সূত্র: <a href="${esc(CAPS.official_url)}" target="_blank" rel="noopener">বিএমইটির নোটিশ, ${esc(CAPS.source_date_bn)}</a>। সর্বশেষ যাচাই: ${esc(CAPS.verified_bn)}। সীমাটি পুরুষ কর্মীর জন্য। আইনজীবীর যাচাই বাকি।`;
+  $('feeSrc').innerHTML = `সূত্র: <a href="${esc(CAPS.official_url)}" target="_blank" rel="noopener">বিএমইটির নোটিশ, ${esc(CAPS.source_date_bn)}</a>। সর্বশেষ যাচাই: ${esc(((d.official || {}).fees || {}).checked_bn || CAPS.verified_bn)}। সীমাটি পুরুষ কর্মীর জন্য। আইনজীবীর যাচাই বাকি।`;
+  const fo = (d.official || {}).fees;
+  if (fo && (fo.changed || fo.stale)) $('feeSrc').insertAdjacentHTML('beforebegin', officialHtml(fo));
+  if ((d.official || {}).law) $('statusLink').hidden = false;
   document.querySelectorAll('.statute').forEach(card => {
     const no = card.querySelector('.seal b').textContent, law = (d.laws || {})[card.querySelector('.seal span').firstChild.textContent === 'ধারা' ? no : ''];
     const url = law ? law.url : (d.act || {}).url; if (!url) return;
-    card.querySelector('.uses').insertAdjacentHTML('afterend', `<p class="official"><a href="${esc(url)}" target="_blank" rel="noopener">সরকারি আইনের পাতা</a>${law ? ` · সর্বশেষ যাচাই: ${esc(law.checked_bn)}` : ''}</p>`);
+    card.querySelector('.uses').insertAdjacentHTML('afterend', `<p class="official"><a href="${esc(url)}" target="_blank" rel="noopener">সরকারি আইনের পাতা</a>${law ? ` · সর্বশেষ যাচাই: ${esc(law.checked_bn)}` : ''}${law && law.changed ? '<br><b>এই ধারায় পরিবর্তন এসেছে, যাচাই চলছে।</b>' : ''}</p>`);
   });
   $('legalSources').innerHTML = d.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('');
   feeUpdate();
@@ -1439,6 +1454,7 @@ const MODE_TXT = {
   fact: 'সংখ্যাগুলো সরকারি খরচের তালিকা থেকে সরাসরি নেওয়া।',
   generated: 'AI উত্তরটি লিখেছে শুধু নিচের সূত্রগুলো থেকে, আর প্রতিটি সংখ্যা সূত্রের সাথে মিলিয়ে দেখা হয়েছে।',
   extractive: 'নিচের সূত্রগুলোর সবচেয়ে মিল থাকা বাক্যগুলো হুবহু দেখানো হলো।',
+  law: 'আইনের লেখা সরকারি ওয়েবসাইট থেকে হুবহু দেখানো হলো।',
   no_match: 'যাচাই করা তথ্যভান্ডারে মিল পাওয়া যায়নি, তাই অনুমান করা হয়নি।'
 };
 const CONF_TXT = { high: 'মিল জোরালো', medium: 'মিল মাঝারি', low: 'মিল কম, ফোন করে নিশ্চিত হোন', none: '' };
@@ -1499,9 +1515,12 @@ function askRender(d) {
     ? `<a class="callbtn" href="${esc(a.href)}">${PHONE_SVG}<span><b>${esc(a.label)}</b><small>${esc(a.note)}</small></span></a>`
     : `<a class="callbtn web" href="${esc(a.href)}" target="_blank" rel="noopener">${LINK_SVG}<span><b>${esc(a.label)}</b><small>${esc(a.note)}</small></span></a>`).join('');
   const sources = (d.sources || []).map(h => `<li id="src-${h.n}"><span class="num">${bn(h.n)}</span><div>
-      <b>${esc(h.section)}</b><span class="doc">${esc(h.title)}</span>
+      <b>${esc(h.section)}</b><span class="doc">${esc(h.title)}</span>${h.label ? `<span class="srclabel">${esc(h.label)}</span>` : ''}
       <p>${askMarked(h, (d.highlights || {})[h.id])}</p>
       ${h.source ? `<a href="${esc(h.source)}" target="_blank" rel="noopener">মূল সূত্র: ${esc(host(h.source))}</a>` : ''}</div></li>`).join('');
+  const shown = d.mode === 'law' ? (d.law || []).slice(1) : (d.law || []);  // the first one is already the answer
+  const laws = shown.map(l => `<details class="law-text"><summary>ধারা ${esc(l.section_bn)}: ${esc(l.title)}</summary>
+      <p class="exact">${esc(l.text)}</p><p><a href="${esc(l.url)}" target="_blank" rel="noopener">সরকারি আইনের পাতা</a></p></details>`).join('');
   const terms = (u.added_terms || []).map(t => `<span class="term">${esc(t)}</span>`).join('') || '—';
   const rows = (d.sources || []).map(h => `<tr><td>${h.n}</td><td>${esc(h.id)}</td>
       <td class="n">${h.bm25 ?? 'সরাসরি'}</td><td class="n">${h.cosine ?? '—'}</td><td class="n">${h.coverage ?? '—'}</td><td class="n">${h.score ?? '—'}</td></tr>`).join('');
@@ -1514,6 +1533,7 @@ function askRender(d) {
     <div class="a-body">${askAnswerHtml(d.answer)}</div>
     ${extra}
     <p class="a-mode">${MODE_TXT[d.mode] || ''}${d.compare ? ' বেশি দেওয়ার হিসাবটি আপনার বলা টাকা থেকে।' : ''}${d.note ? ' ' + esc(d.note) : ''}</p>
+    ${officialHtml(d.official)}
     <div class="a-actions">${actions}</div>
     <div class="a-tools">
       ${canSpeak ? '<button type="button" id="askSpeak">উত্তরটি শুনুন</button>' : ''}
@@ -1521,6 +1541,7 @@ function askRender(d) {
       <a href="https://wa.me/?text=${encodeURIComponent(askPlain(d))}" target="_blank" rel="noopener">পরিবারকে WhatsApp-এ পাঠান</a>
     </div>
     ${sources ? `<section class="annex"><h4>যে সূত্র থেকে উত্তর</h4><ol>${sources}</ol></section>` : ''}
+    ${laws ? `<section class="annex lawbox"><h4>আইনের লেখা, হুবহু</h4><p class="doc">${esc((d.law[0] || {}).act)}</p>${laws}</section>` : ''}
     ${(d.related || []).length ? `<section class="related"><h4>আরও জানতে</h4><div>${d.related.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></section>` : ''}
     <details class="how"><summary>কীভাবে খুঁজে পাওয়া গেল <span class="en">Retrieval details for reviewers</span></summary><div class="in">
       <dl>

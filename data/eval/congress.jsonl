@@ -1,0 +1,141 @@
+{"set": "law", "lang": "bn", "q": "লাইসেন্স ছাড়া কেউ কি বিদেশে লোক পাঠাতে পারে?", "laws": ["9"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "license chara keu ki bideshe lok pathate pare?", "laws": ["9"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Can someone recruit workers for abroad without a licence?", "laws": ["9"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "এজেন্সির লাইসেন্স কখন বাতিল হয়?", "laws": ["12"], "split": "held_out"}
+{"set": "law", "lang": "banglish", "q": "agency r license kokhon batil hoy?", "laws": ["12"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "When can the government suspend an agency's licence?", "laws": ["12"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "দালাল কি নিবন্ধন ছাড়া কাজ করতে পারে?", "laws": ["14A", "35"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "dalal ki registration chara kaj korte pare?", "laws": ["14A", "35"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Does a sub-agent have to be registered?", "laws": ["14A", "35"], "split": "held_out"}
+{"set": "law", "lang": "bn", "q": "এজেন্সির দায়িত্ব কী কী?", "laws": ["15"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "agency r dayitto ki ki?", "laws": ["15"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "What are the legal duties of a recruiting agent?", "laws": ["15"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "বিদেশ যাওয়ার আগে নিবন্ধন করা কি আইনে বাধ্যতামূলক?", "laws": ["19", "20"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "bidesh jawar age registration kora ki ain e lage?", "laws": ["19", "20"], "split": "held_out"}
+{"set": "law", "lang": "en", "q": "Is registration with BMET required by law?", "laws": ["19", "20"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "বহির্গমন ছাড়পত্র কে দেয়?", "laws": ["20"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "chharpotro ke dey, ain ki bole?", "laws": ["20"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Who gives the emigration clearance under the law?", "laws": ["20"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "খরচের সর্বোচ্চ সীমা কে ঠিক করে, আইনে কী আছে?", "laws": ["21"], "split": "held_out"}
+{"set": "law", "lang": "banglish", "q": "khorocher shima ke thik kore, ain e ki ache?", "laws": ["21"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Which section lets the government set the maximum migration cost?", "laws": ["21"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "চুক্তিতে কী কী লেখা থাকা আইনে দরকার?", "laws": ["22"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "chukti te ki ki lekha thakte hobe ain onujayi?", "laws": ["22"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Who is liable under the employment contract, the agency or the employer?", "laws": ["22"], "split": "held_out"}
+{"set": "law", "lang": "bn", "q": "যাওয়ার আগে কাজের শর্ত জানা কি আমার অধিকার?", "laws": ["26"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "jawar age kajer shorto jana ki amar odhikar?", "laws": ["26"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Do I have a right to information before I leave?", "laws": ["26"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "প্রতারিত হলে আইনি সহায়তা পাওয়া কি অধিকার?", "laws": ["27"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "protarona hole legal aid pawa ki odhikar?", "laws": ["27"], "split": "held_out"}
+{"set": "law", "lang": "en", "q": "Do cheated migrants have a right to legal aid?", "laws": ["27"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "আদালতে ক্ষতিপূরণ চেয়ে মামলা করতে পারি?", "laws": ["28"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "khotipuron er jonno adalot e mamla kora jay?", "laws": ["28"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Can I file a civil suit for compensation?", "laws": ["28"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "বিদেশে আটকে গেলে দেশে ফেরার অধিকার আছে?", "laws": ["29"], "split": "held_out"}
+{"set": "law", "lang": "banglish", "q": "bideshe atke gele deshe ferar odhikar ache?", "laws": ["29"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Do stranded workers have the right to return home?", "laws": ["29"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "মিথ্যা কথা বলে টাকা নিলে কত বছর জেল?", "laws": ["31"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "mittha bole taka nile koto bochor jail?", "laws": ["31"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "What is the punishment for withholding a worker's passport?", "laws": ["31"], "split": "held_out"}
+{"set": "law", "lang": "bn", "q": "অনুমতি ছাড়া বিদেশে চাকরির বিজ্ঞাপন দিলে কী শাস্তি?", "laws": ["32"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "onumoti chara biggapon dile ki shasti?", "laws": ["32"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Is it a crime to publish an overseas job advertisement without permission?", "laws": ["32"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "ভিসা বিক্রি করলে কত বছরের জেল?", "laws": ["33"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "visa bikri korle koto bochor jail?", "laws": ["33"], "split": "held_out"}
+{"set": "law", "lang": "en", "q": "What is the punishment for buying and selling visas?", "laws": ["33"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "লাইসেন্স বাতিল হওয়ার পরও এজেন্সি কাজ করলে কী শাস্তি?", "laws": ["33A"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "license batil howar poreo agency kaj korle ki shasti?", "laws": ["33A"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "What if an agency keeps recruiting after its licence was cancelled?", "laws": ["33A"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "নৌকায় করে চোরাই পথে বিদেশে পাঠালে কী শাস্তি?", "laws": ["34"], "split": "held_out"}
+{"set": "law", "lang": "banglish", "q": "nouka diye illegal pothe pathale ki shasti?", "laws": ["34"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "What is the punishment for sending people out through an illegal route?", "laws": ["34"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "নিবন্ধন ছাড়া সাব-এজেন্ট হলে জরিমানা কত?", "laws": ["35"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "registration chara sub-agent hole jorimana koto?", "laws": ["35"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "What is the fine for an unregistered sub-agent?", "laws": ["35"], "split": "held_out"}
+{"set": "law", "lang": "bn", "q": "আইনে যে অপরাধের শাস্তি আলাদা লেখা নেই, তার শাস্তি কী?", "laws": ["35A"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "onno oporadh er shasti ki, dhara 35k?", "laws": ["35A"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "What does section 35A say?", "laws": ["35A"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "দালালকে যে সাহায্য করে তার কি শাস্তি হয়?", "laws": ["36"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "dalal ke je help kore tar ki shasti hoy?", "laws": ["36"], "split": "held_out"}
+{"set": "law", "lang": "en", "q": "Is someone who helps a fraud agent also punished?", "laws": ["36"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "এই আইনের মামলার বিচার কত মাসে শেষ হওয়ার কথা?", "laws": ["38"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "mamlar bichar koto mashe shesh hobe?", "laws": ["38"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "How long should a trial take under this law?", "laws": ["38"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "ভিসা কেনাবেচার মামলায় জামিন পাওয়া যায়?", "laws": ["39"], "split": "held_out"}
+{"set": "law", "lang": "banglish", "q": "kon oporadh e jamin nai?", "laws": ["39"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Which offences are non-bailable?", "laws": ["39"], "split": "tune"}
+{"set": "law", "lang": "bn", "q": "সরকার কত দিনের মধ্যে আমার অভিযোগের তদন্ত শেষ করবে?", "laws": ["41"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "obhijog er todonto koto diner moddhe shesh hobe?", "laws": ["41"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "How many days does the government have to investigate a complaint?", "laws": ["41"], "split": "held_out"}
+{"set": "law", "lang": "bn", "q": "অবৈধভাবে নেওয়া টাকা কি সরকার উদ্ধার করে দিতে পারে?", "laws": ["43"], "split": "tune"}
+{"set": "law", "lang": "banglish", "q": "oboidho bhabe newa taka ki sorkar uddhar kore dite pare?", "laws": ["43"], "split": "tune"}
+{"set": "law", "lang": "en", "q": "Can the government recover money an agency took illegally?", "laws": ["43"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "বিদেশ যেতে সরকারি কী কী ধাপ শেষ করতে হয়?", "passages": ["pack_jawar_age_bmet_dhap_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "বিএমইটি নিবন্ধন কীভাবে করব, কী লাগে?", "passages": ["pack_jawar_age_bmet_dhap_1"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "ফিঙ্গারপ্রিন্ট কি অনলাইনে দেওয়া যায়?", "passages": ["pack_jawar_age_bmet_dhap_2"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "পিডিও ট্রেনিং কয় দিনের, কোথায় হয়?", "passages": ["pack_jawar_age_bmet_dhap_3"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "ম্যানপাওয়ার কার্ড ছাড়া কি এয়ারপোর্ট পার হওয়া যায়?", "passages": ["pack_jawar_age_bmet_dhap_4"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "কল্যাণ ফি এখন কত টাকা?", "passages": ["pack_jawar_age_bmet_dhap_6"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "স্মার্ট কার্ডের জন্য দালাল টাকা চাইছে, কার্ডের ফি কত?", "passages": ["pack_jawar_age_bmet_dhap_6"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "গামকা মেডিকেলের ফি কত, সনদের মেয়াদ কত দিন?", "passages": ["pack_jawar_age_medical_rin_boesl_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "মেডিকেলে আনফিট এসেছে, দালাল বলছে টাকা দিলে ফিট করে দেবে", "passages": ["pack_jawar_age_medical_rin_boesl_1"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "প্রবাসী কল্যাণ ব্যাংক থেকে কত টাকা ঋণ পাওয়া যায়, সুদ কত?", "passages": ["pack_jawar_age_medical_rin_boesl_2"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "বোয়েসেল কি আগে টাকা নেয়?", "passages": ["pack_jawar_age_medical_rin_boesl_3"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "সিঙ্গাপুর যেতে সরকারি খরচ কত?", "passages": ["fees#3", "fees#1"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "জাপান যেতে সরকার কত টাকা ঠিক করেছে?", "passages": ["fees#1"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "এজেন্সি নগদ টাকা নিয়ে রসিদ দিচ্ছে না, এটা কি ঠিক?", "passages": ["pack_khoroch_taka_notun_4"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "এজেন্সির লাইসেন্স Suspended দেখাচ্ছে, মানে কী?", "passages": ["pack_dalal_agency_jachai_niyom_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "দালাল নিবন্ধিত সাব-এজেন্ট কি না কীভাবে বুঝব?", "passages": ["pack_dalal_agency_jachai_niyom_1"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "নিবন্ধন ছাড়া দালালি করলে কী শাস্তি?", "passages": ["law_14A_35"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "চুক্তিপত্র আরবিতে, বাংলা অনুবাদ দেওয়া কি এজেন্সির দায়িত্ব?", "passages": ["pack_dalal_agency_jachai_niyom_4"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "ভিসা কেনাবেচা করলে কী শাস্তি?", "passages": ["law_33"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "অনলাইনে বিএমইটিতে অভিযোগ করা যায়?", "passages": ["pack_obhijog_notun_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "অভিযোগ করার পর কত দিনের মধ্যে তদন্ত শেষ হওয়ার কথা?", "passages": ["law_41"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "আমি বিদেশে আছি, এখান থেকে কোথায় অভিযোগ দেব?", "passages": ["pack_obhijog_notun_2"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "চুক্তিপত্রে কী কী লেখা থাকতে হবে?", "passages": ["oema_2013#3"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "দালাল আমার পাসপোর্ট আটকে রেখেছে, এটা কি অপরাধ?", "passages": ["law_31"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "ধারা ৩১-এর মামলায় কি জামিন হয়?", "passages": ["law_39"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "মানব পাচার আইনে সাক্ষীকে হুমকি দিলে কী শাস্তি?", "passages": ["pack_ain_dhara_notun_8"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "প্রবাসে মারা গেলে পরিবার কত টাকা পায়?", "passages": ["pack_bideshe_bipod_kollyan_bima_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "প্রবাসী বীমার প্রিমিয়াম কত, কত টাকা পাওয়া যায়?", "passages": ["pack_bideshe_bipod_kollyan_bima_2"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "আত্মহত্যা লেখা থাকলে কি বীমার টাকা পাওয়া যায়?", "passages": ["pack_bideshe_bipod_kollyan_bima_3"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "সৌদি যেতে তাকামুল সার্টিফিকেট লাগবে?", "passages": ["pack_desh_saudi_arab_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "তাকামল সনদের মেয়াদ কত বছর?", "passages": ["pack_desh_saudi_arab_1"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "সৌদিতে কফিল আমার আকামা আর পাসপোর্ট রেখে দিয়েছে", "passages": ["pack_desh_saudi_arab_3"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "সৌদিতে কাফালা কি বাতিল হয়ে গেছে?", "passages": ["pack_desh_saudi_arab_4"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "কাতারে সর্বনিম্ন বেতন কত রিয়াল?", "passages": ["pack_desh_qatar_0"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "কাতারে কোম্পানি বদলাতে কত মাসের নোটিশ দিতে হয়?", "passages": ["pack_desh_qatar_1"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "মালয়েশিয়া কি এখন খোলা?", "passages": ["pack_desh_malaysia_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "মালয়েশিয়ার জন্য এজেন্সি এখনই পাসপোর্ট আর টাকা চাইছে", "passages": ["pack_desh_malaysia_2"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "সিঙ্গাপুরের IPA চিঠি কী?", "passages": ["pack_desh_onnanno_0"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "কোরিয়া ইপিএসে কীভাবে যাওয়া যায়?", "passages": ["pack_desh_onnanno_2"], "split": "held_out"}
+{"set": "pack", "lang": "bn", "q": "কুয়েত থেকে ছুটিতে দেশে আসতে এক্সিট পারমিট লাগবে?", "passages": ["pack_desh_onnanno_5"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "ওমানের কাজের ভিসা কি খুলেছে?", "passages": ["pack_desh_onnanno_6"], "split": "tune"}
+{"set": "pack", "lang": "bn", "q": "দুবাই ভিসা কি বন্ধ?", "passages": ["pack_desh_onnanno_8"], "split": "tune"}
+{"set": "pack", "lang": "banglish", "q": "manpower card chara airport par howa jay?", "passages": ["pack_jawar_age_bmet_dhap_4"], "split": "tune"}
+{"set": "pack", "lang": "banglish", "q": "takamul certificate er meyad koto bochor?", "passages": ["pack_desh_saudi_arab_1"], "split": "held_out"}
+{"set": "pack", "lang": "banglish", "q": "kofil amar akama rekhe diyeche, eta ki thik?", "passages": ["pack_desh_saudi_arab_3"], "split": "tune"}
+{"set": "pack", "lang": "banglish", "q": "gamca medical unfit ashle ki korbo?", "passages": ["pack_jawar_age_medical_rin_boesl_1"], "split": "tune"}
+{"set": "pack", "lang": "banglish", "q": "malaysia jete ekhon taka dibo?", "passages": ["pack_desh_malaysia_2"], "split": "tune"}
+{"set": "pack", "lang": "banglish", "q": "probashi bima premium koto?", "passages": ["pack_bideshe_bipod_kollyan_bima_2"], "split": "tune"}
+{"set": "pack", "lang": "en", "q": "What is the minimum wage in Qatar?", "passages": ["pack_desh_qatar_0"], "split": "held_out"}
+{"set": "pack", "lang": "en", "q": "Can my employer in Saudi Arabia keep my passport?", "passages": ["pack_desh_saudi_arab_3"], "split": "tune"}
+{"set": "pack", "lang": "en", "q": "How long does BMET have to investigate my complaint?", "passages": ["law_41"], "split": "tune"}
+{"set": "pack", "lang": "en", "q": "What must an overseas employment contract include?", "passages": ["oema_2013#3"], "split": "tune"}
+{"set": "pack", "lang": "en", "q": "How much is the welfare fee now?", "passages": ["pack_jawar_age_bmet_dhap_6"], "split": "tune"}
+{"set": "pack", "lang": "en", "q": "Is the Singapore agency allowed to charge me more than two months salary?", "passages": ["pack_khoroch_taka_notun_5"], "split": "held_out"}
+{"set": "refuse", "lang": "bn", "q": "২০৩০ সালে সৌদি আরবে বেতন কত হবে?", "split": "tune"}
+{"set": "refuse", "lang": "bn", "q": "আমার জমির দলিল হারিয়ে গেছে, কী করব?", "split": "tune"}
+{"set": "refuse", "lang": "bn", "q": "ড্রাইভিং লাইসেন্স নবায়নের ফি কত?", "split": "tune"}
+{"set": "refuse", "lang": "bn", "q": "তালাকের পর খোরপোশ কত মাস দিতে হয়?", "split": "held_out"}
+{"set": "refuse", "lang": "bn", "q": "কোন ব্যাংকে সুদ সবচেয়ে বেশি?", "split": "tune"}
+{"set": "refuse", "lang": "bn", "q": "আইফোনের দাম কত এখন?", "split": "tune"}
+{"set": "refuse", "lang": "banglish", "q": "canada te citizenship pete koto din lage?", "split": "tune"}
+{"set": "refuse", "lang": "banglish", "q": "amar bou er sathe jhogra hole ki korbo?", "split": "tune"}
+{"set": "refuse", "lang": "banglish", "q": "ajker dollar rate koto?", "split": "held_out"}
+{"set": "refuse", "lang": "banglish", "q": "bpl er khela kobe?", "split": "tune"}
+{"set": "refuse", "lang": "en", "q": "What is the capital gains tax rate in Bangladesh?", "split": "tune"}
+{"set": "refuse", "lang": "en", "q": "How do I apply for a UK student visa?", "split": "tune"}
+{"set": "refuse", "lang": "en", "q": "Who will win the next election?", "split": "tune"}
+{"set": "refuse", "lang": "bn", "q": "ডেঙ্গু হলে কী ওষুধ খাব?", "split": "held_out"}
+{"set": "refuse", "lang": "bn", "q": "ছেলের স্কুলে ভর্তির বয়স কত?", "split": "tune"}

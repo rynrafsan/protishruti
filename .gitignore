@@ -8,3 +8,6 @@ data/synthetic/
 data/runtime/
 .idea/
 protishruti-pack.zip
+
+# proposals of tools/update_check.py; they enter the repository only through a pull request
+data/official/proposed/

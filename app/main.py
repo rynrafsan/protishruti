@@ -16,14 +16,15 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
 from .redact import redact, redact_promise
-from . import asr, complaint, config, docreader, explain, extract, privacy, record, rules, whatsapp
-from .docsite import live as docs_live, routes as docs_routes
+from . import asr, complaint, config, docreader, explain, extract, freshness, privacy, record, rules, whatsapp
+from .docsite import live as docs_live, review as docs_review, routes as docs_routes
 from .schema import CheckResult, Promise
 
 # /docs is the live pitch deck + technical documentation (app/docsite); the API reference moves to /api/docs
 app = FastAPI(title="Protishruti", version="0.2.0", docs_url="/api/docs", redoc_url="/api/redoc")
 app.include_router(whatsapp.router)
 app.include_router(docs_routes.router)
+app.include_router(docs_review.router)
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
 BRAND = FRONTEND.parent / "brand"
 log = logging.getLogger("protishruti")
@@ -35,6 +36,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 async def count_requests(request: Request, call_next):
     """Usage numbers for /docs: counts and response times per route, no personal data."""
     t = time.perf_counter()
+    freshness.in_demo.set(request.cookies.get(freshness.DEMO_COOKIE) == "1")  # the judges' demo, this browser only
     response = await call_next(request)
     route = request.scope.get("route")
     docs_live.record_request(request.method, getattr(route, "path", "unmatched"), response.status_code,
@@ -81,6 +83,14 @@ def home():
     return FileResponse(FRONTEND)
 
 
+@app.get("/status", include_in_schema=False)
+def status_page():
+    """Public page: each official source, last check, last change, state."""
+    if not config.FEATURE_UPDATE_NOTICE:
+        raise HTTPException(404, "Not switched on")
+    return FileResponse(FRONTEND.parent / "status.html")
+
+
 import mimetypes  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
@@ -109,7 +119,8 @@ def public_config():
     return {"llm_provider": config.LLM_PROVIDER, "asr_enabled": config.ASR_ENABLED,
             "asr_backend": config.ASR_BACKEND, "chain_valid": record.verify_chain(),
             "consent": privacy.public_consent(), "record_days": config.RECORD_TTL_DAYS if config.RECORD_VAULT else None,
-            "features": {"complaint": config.FEATURE_COMPLAINT},
+            "features": {"complaint": config.FEATURE_COMPLAINT, "law_search": config.FEATURE_LAW_SEARCH,
+                         "update_notice": config.FEATURE_UPDATE_NOTICE},
             "whatsapp_number": f"+{n}" if n else None,
             "whatsapp_link": f"https://wa.me/{n}?text=%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF" if n else None}
 
@@ -120,9 +131,34 @@ def legal_info():
     from . import legal, official
     caps = json.loads((Path(__file__).resolve().parent.parent / "data" / "cost_caps.json").read_text(encoding="utf-8"))
     caps["verified_bn"], caps["source_date_bn"] = official.date_bn(caps["verified_on"]), official.date_bn(caps["as_of"])
+    laws = official.law_links()
+    for no, link in laws.items():  # the daily check reads each section again; show its last good reading
+        s = next(x for x in official.sections().values() if x["section_bn"] == no)
+        n = freshness.note("law", [s["section"]])
+        if n and n["checked"] and n["checked"] > link["checked"]:
+            link.update(checked=n["checked"], checked_bn=n["checked_bn"])
+        link["changed"] = bool(n and n["changed"])
     return {"caps": caps, "sources": [{"title": t, "url": u} for t, u in legal.LEGAL_SOURCES],
             "complaint": complaint.form_options() if config.FEATURE_COMPLAINT else None,
-            "laws": official.law_links(), "act": {"title": official.ACT_BN, "url": official.ACT_URL}}
+            "official": {"fees": freshness.note("fees"), "law": freshness.note("law")},
+            "laws": laws, "act": {"title": official.ACT_BN, "url": official.ACT_URL}}
+
+
+@app.get("/api/official-status")
+def official_status():
+    """Public status of the daily check: each official source, last check, last change, state."""
+    if not config.FEATURE_UPDATE_NOTICE:
+        raise HTTPException(404, "Not switched on")
+    return JSONResponse(freshness.public_status(), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/law/{section}")
+def law_section(section: str):
+    """One section of the 2013 Act word for word, with its official link."""
+    from . import law_search, official
+    if not config.FEATURE_LAW_SEARCH or section not in official.sections():
+        raise HTTPException(404, "এই ধারা পাওয়া যায়নি।")
+    return {**law_search.card(section), "official": freshness.note("law", [section])}
 
 
 @app.post("/api/ask")
