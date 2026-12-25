@@ -14,7 +14,7 @@ import os
 import time
 from collections import defaultdict
 
-from . import asr, docreader, explain, extract, privacy, record, rules
+from . import asr, calm, docreader, explain, extract, privacy, record, rules
 from .redact import redact
 from .schema import CheckResult
 
@@ -96,6 +96,9 @@ def on_text(user: str, text: str) -> str:
         return format_answer(rag.answer(redact(q)))
     if not may_upload(user):
         return CONSENT
+    reply = calm.only_insult(text)
+    if reply:
+        return reply  # not kept as part of the promise
     session(user)["transcripts"].append(redact(text))
     return "লিখে রাখা হলো। কাগজের ছবি পাঠান, তারপর 'check' লিখুন।"
 
@@ -131,6 +134,10 @@ def run_check(user: str) -> str:
     if not s["transcripts"]:
         return "আগে দালাল কী বলেছে তা পাঠান।"
     promise = extract.extract_promise("\n".join(s["transcripts"]), from_voice=s["from_voice"])
+    empty = calm.nothing_to_check("\n".join(s["transcripts"]), promise) if not s["docs"] else None
+    if empty:
+        SESSIONS.pop(user, None)
+        return empty[1]
     docs = [d for d in s["docs"] if d.source != "payslip"]
     slips = [d for d in s["docs"] if d.source == "payslip"]
     flags = rules.run_rules(promise, docs, slips)

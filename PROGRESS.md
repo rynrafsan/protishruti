@@ -64,3 +64,4 @@ If everything were approved the old benchmark would fall to 38/41 first hits (41
 - The top menu jumped to its end on load because hidden sections counted as "on screen"; fixed.
 - The shrunk APK was installed and opened on an Android 16 emulator (home, fees, rights, questions). No real phone was used.
 - The APK on the website is a shrunk "preview" build signed with this computer's debug key. A Play Store release needs the owner's own key.
+- Calm reply (`app/calm.py`, `FEATURE_CALM_REPLY`): a text with no fact, no work-related word and no paper is not checked or saved. The word list only chooses the reply; it never blocks a message with facts. Old tests run with it off, like the privacy settings: one sends only "দালাল করিম" to test the logs.

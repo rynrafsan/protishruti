@@ -14,6 +14,7 @@ State on 25 December 2026, branch `congress-build`. Nothing is pushed or deploye
 | 12 fixed rules: job, visa type, employer, salary, fee cap, licence, contract, risky route, visa expiry, underpayment, deductions, late pay | Both, WhatsApp |
 | Each mismatch with what was promised, what was found, the law and the next step | Both |
 | A list of what could not be checked | Both |
+| A calm reply to insults or random text, without a check or a record; angry messages with real facts are checked | Both, WhatsApp |
 | Printable record that shows if it was changed | Both |
 
 ### Money, law and complaint

@@ -74,6 +74,12 @@ class ApiTest {
         Problem.entries.forEach { assertFalse(it.words(), it.words().contains(Regex("[A-Za-z]"))) }
     }
 
+    @Test fun textWithNothingToCheckGetsACalmAnswer() {
+        assertEquals(Problem.NO_FACTS, problemFor(422, """{"detail":"x","code":"no_facts"}"""))
+        assertEquals(Problem.UPSET, problemFor(422, """{"detail":"x","code":"no_facts_upset"}"""))
+        assertTrue("১৬১৩৫" in Problem.UPSET.words())
+    }
+
     @Test fun anOlderServerSwitchesNothingNewOn() {
         val f = Api.parse(PublicConfig.serializer(), """{"features":{"complaint":true}}""").features
         assertTrue(f.readAloud); assertFalse(f.publicQa || f.updateNotice)

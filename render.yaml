@@ -50,6 +50,8 @@ services:
         value: "true"
       - key: FEATURE_CHECK_LINKS
         value: "true"
+      - key: FEATURE_CALM_REPLY
+        value: "true"
       - key: FEATURE_PUBLIC_QA
         value: "true"
       - key: OFFICIAL_STATUS_URL

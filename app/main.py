@@ -18,7 +18,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.concurrency import run_in_threadpool
 
 from .redact import redact, redact_promise
-from . import asr, complaint, config, docreader, explain, extract, freshness, privacy, public_qa, record, rules, whatsapp
+from . import asr, calm, complaint, config, docreader, explain, extract, freshness, privacy, public_qa, record, rules, whatsapp
 from .docsite import live as docs_live, review as docs_review, routes as docs_routes
 from .schema import CheckResult, Promise
 
@@ -301,6 +301,9 @@ async def check(
             raise HTTPException(400, f"promise_json is not valid: {e}"[:300])
     elif transcript:
         promise = await _step("Reading the promise", extract.extract_promise, transcript, from_voice=from_voice)
+        empty = calm.nothing_to_check(transcript, promise) if not (documents or payslips) else None
+        if empty:  # nothing is checked and nothing is saved
+            return JSONResponse(status_code=422, content={"detail": empty[1], "code": empty[0]})
     else:
         raise HTTPException(400, "Send audio, a transcript, or promise_json.")
 

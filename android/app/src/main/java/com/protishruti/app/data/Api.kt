@@ -24,7 +24,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 /** What went wrong, in terms a worker can act on. The server's own message is never shown. */
-enum class Problem { OFFLINE, TIMEOUT, VOICE_OFF, VOICE_FAILED, TOO_LARGE, BAD_INPUT, NOT_FOUND, SERVER }
+enum class Problem { OFFLINE, TIMEOUT, VOICE_OFF, VOICE_FAILED, TOO_LARGE, NO_FACTS, UPSET, BAD_INPUT, NOT_FOUND, SERVER }
 
 class ApiException(val problem: Problem, cause: Throwable? = null) : IOException(problem.name, cause)
 
@@ -37,9 +37,17 @@ fun errorDetail(body: String): String? = runCatching {
     }
 }.getOrNull()
 
+/** A short machine word beside `detail`, for answers the app has its own text for. */
+private fun errorCode(body: String): String? = runCatching {
+    ((ApiJson.parseToJsonElement(body) as? JsonObject)?.get("code") as? JsonPrimitive)?.contentOrNull
+}.getOrNull()
+
 fun problemFor(status: Int, body: String): Problem {
     val detail = errorDetail(body).orEmpty()
+    val code = errorCode(body)
     return when {
+        code == "no_facts" -> Problem.NO_FACTS
+        code == "no_facts_upset" -> Problem.UPSET
         "ASR is disabled" in detail -> Problem.VOICE_OFF
         status == 413 || "larger than 25 MB" in detail -> Problem.TOO_LARGE
         "Speech-to-text" in detail || "ASR_BACKEND" in detail -> Problem.VOICE_FAILED

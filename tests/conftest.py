@@ -1,8 +1,8 @@
-"""Old tests describe the app without the congress-build privacy settings, so they run with those off.
+"""Old tests describe the app without the congress-build privacy settings and the calm reply, so they run with those off.
 New tests (test_cb_*.py) run with the real defaults."""
 import pytest
 
-SETTINGS = ("CONSENT_REQUIRED", "IMAGE_MASKING", "RECORD_VAULT", "RATE_LIMITS", "WEBHOOK_SIGNATURE")
+SETTINGS = ("CONSENT_REQUIRED", "IMAGE_MASKING", "RECORD_VAULT", "RATE_LIMITS", "WEBHOOK_SIGNATURE", "FEATURE_CALM_REPLY")
 
 
 @pytest.fixture(autouse=True)

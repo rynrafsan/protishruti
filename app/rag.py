@@ -833,7 +833,7 @@ def law_cards(question: str, res: dict) -> list[dict]:
 def answer(question: str, k: int = 4, generate: bool | None = None) -> dict:
     """generate=False forces the offline answer (no AI call); None follows LLM_PROVIDER and RAG_GENERATE."""
     import time
-    from . import config, llm  # local import keeps rag usable without the app config
+    from . import calm, config, llm  # local import keeps rag usable without the app config
 
     t0 = time.perf_counter()
     terms = rewrite_terms(question)
@@ -854,6 +854,9 @@ def answer(question: str, k: int = 4, generate: bool | None = None) -> dict:
         res["ms"] = round((time.perf_counter() - t0) * 1000)
         return res
 
+    reply = calm.only_insult(question)
+    if reply:
+        return done({"answer": reply, "sources": [], "mode": "no_match"}, [])
     hits = search(question, k=k)
     fact = fee_answer(question)
     if fact:
