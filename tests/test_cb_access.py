@@ -145,3 +145,32 @@ def test_samples_are_labelled_and_would_pass_the_same_checks():
 def test_there_is_no_reply_or_like_route():
     paths = {r.path for r in app.routes if "/api/questions" in getattr(r, "path", "")}
     assert paths == {"/api/questions", "/api/questions/preview"}
+
+
+# ---------------------------------------------------------------- the Android app on the website
+def test_app_button_needs_an_apk_or_a_link(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from app import config, main
+    c = TestClient(main.app)
+    monkeypatch.setattr(config, "APP_DOWNLOAD_URL", "")
+    monkeypatch.setattr(main, "APK", tmp_path / "a.apk")
+    monkeypatch.setattr(main, "APK_INFO", tmp_path / "app.json")
+    assert c.get("/api/public-config").json()["app"] is None and c.get("/download/protishruti.apk").status_code == 404
+    (tmp_path / "a.apk").write_bytes(b"PK" + b"\0" * 5000)
+    (tmp_path / "app.json").write_text('{"version": "0.1.0", "android": "7", "size_mb": 3.1, "sha256": "ab"}', encoding="utf-8")
+    assert c.get("/api/public-config").json()["app"]["url"] == "/download/protishruti.apk"
+    r = c.get("/download/protishruti.apk", headers={"Accept-Encoding": "gzip"})
+    assert r.headers["content-type"] == "application/vnd.android.package-archive" and r.headers["content-length"] == "5002"
+    monkeypatch.setattr(config, "APP_DOWNLOAD_URL", "https://play.google.com/store/apps/details?id=com.protishruti.app")
+    assert c.get("/api/public-config").json()["app"]["url"].startswith("https://play.google.com/")
+    monkeypatch.setattr(config, "FEATURE_APP_DOWNLOAD", False)
+    assert c.get("/api/public-config").json()["app"] is None
+
+
+def test_offered_apk_is_the_file_that_was_described():
+    import hashlib, json
+    from app import main
+    if not main.APK.exists():
+        pytest.skip("no APK in this copy")
+    info = json.loads(main.APK_INFO.read_text(encoding="utf-8"))
+    assert hashlib.sha256(main.APK.read_bytes()).hexdigest() == info["sha256"]

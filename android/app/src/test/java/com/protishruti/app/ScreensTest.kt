@@ -176,7 +176,7 @@ class ScreensTest(private val font: Float) {
         draw("23-everyone", Screen.EVERYONE) { EveryoneScreen(content, questions, false, {}, {}, {}) }
         rule.onNodeWithText("সৌদি যেতে সরকারি খরচ কত?").performClick()
         rule.waitForIdle(); check("23b-everyone-open")
-        shows("নমুনা প্রশ্ন: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়"); shows("১,৬৫,০০০"); shows("উত্তরের তারিখ"); shows("শুনুন")
+        shows("নমুনা প্রশ্ন: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়; মানুষের অনুমোদন এখনো বাকি"); shows("১,৬৫,০০০"); shows("উত্তরের তারিখ"); shows("শুনুন")
     }
     @Test fun everyoneOffline() { draw("24-everyone-offline", Screen.EVERYONE) { EveryoneScreen(content, null, false, null, {}, {}) }; shows("একবার ইন্টারনেট লাগবে") }
     @Test fun shareAQuestion() {

@@ -18,6 +18,19 @@ Written on 25 December 2026, at the start of the congress build. Baseline commit
 | `GET /api/records/{id}` | Printable record |
 | `GET/POST /whatsapp/webhook` | WhatsApp Cloud API |
 
+## Routes added by the congress build
+
+| Route | What it is |
+|---|---|
+| `GET /complaint/demo`, `POST /api/complaint` | Sample complaint; a draft from a record and the form |
+| `GET /api/deadline`, `/api/deadline.ics` | Section 41 dates, calendar file |
+| `GET /api/law/{section}` | One section of the Act, word for word |
+| `GET /status`, `/api/official-status` | Public status of the daily check |
+| `GET/POST /api/questions`, `POST /api/questions/preview` | Questions for everyone |
+| `DELETE /api/records/{id}` | Erase a record |
+| `GET /docs/admin/review`, `/api/docs/admin/*` | Approvals and the judges' demo (sign-in needed) |
+| `GET /download/protishruti.apk` | The Android app |
+
 ## WhatsApp flow
 
 `app/whatsapp.py` receives and sends; `app/chat.py` holds the conversation: text or voice = the promise, photo = a paper, `check`/`যাচাই` = run, `help`/`সাহায্য` = help, `প্রশ্ন …` or `? …` = a rights question.

@@ -12,3 +12,14 @@ def privacy_settings(request, monkeypatch):
     from app import config
     for name in SETTINGS:
         monkeypatch.setattr(config, name, False, raising=False)
+
+
+@pytest.fixture(autouse=True)
+def fresh_request_limits():
+    """Each test starts with an empty request counter, so a flood in one test cannot block the next."""
+    from app import main
+    layer = main.app.middleware_stack
+    while layer is not None:
+        if hasattr(layer, "limiter"):
+            layer.limiter._hits.clear()
+        layer = getattr(layer, "app", None)

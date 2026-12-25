@@ -56,7 +56,7 @@ private fun plain(s: String) = Normalizer.normalize(s.trim(), Normalizer.Form.NF
 
 @Composable
 private fun PublicAnswer(q: PublicQuestion, all: PublicQuestions, speaking: Boolean, onSpeak: ((String) -> Unit)?) {
-    if (q.sample) Small("${all.sampleLabel}: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়", Ink.violet)
+    if (q.sample) Small("${all.sampleLabel}: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়; মানুষের অনুমোদন এখনো বাকি", Ink.violet)
     Body(bn(q.answer))
     Small("${all.disclaimer} উত্তরের তারিখ: ${q.answeredBn}")
     q.sources.forEach { s ->

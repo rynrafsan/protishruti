@@ -569,6 +569,11 @@ details.how td.n { font-variant-numeric: tabular-nums; }
 }
 
 /* ---------- Safety + footer ---------- */
+.getapp { padding: 64px 0; background: var(--sheet); }
+.getapp .draft { margin-top: 22px; max-width: 760px; }
+.getapp ol { padding-left: 22px; margin: 0 0 18px; }
+.getapp .go { display: inline-block; text-decoration: none; }
+.getapp .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; overflow-wrap: anywhere; }
 .safety { padding: 72px 0; }
 .safety-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; margin-top: 26px; }
 .safety-grid div { padding: 18px 0; border-top: 1px solid var(--line); }
@@ -586,7 +591,7 @@ footer .chain i.on { background: #2E9E6B; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; padding: 36px 0 56px; }
   .specimen { height: 330px; max-width: 520px; }
-  .desk { grid-template-columns: 1fr; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
   aside.side { position: static; grid-template-columns: 1fr 1fr; }
   .wa-grid { grid-template-columns: 1fr; gap: 40px; }
   .wa-grid .phone { order: 2; }
@@ -667,6 +672,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
       <li><a class="sec" href="#wayout">বের হওয়ার পথ</a></li>
       <li><a class="sec" href="#complaint">অভিযোগের খসড়া</a></li>
       <li><a class="sec" href="#whatsapp">WhatsApp</a></li>
+      <li hidden><a class="sec" href="#getapp">অ্যাপ নামান</a></li>
       <li><a class="sec" href="#safety">নিরাপত্তা</a></li>
     </ul>
   </div>
@@ -682,6 +688,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
         <div class="cta">
           <a class="btn btn-gold" href="#check">এখনই যাচাই করুন</a>
           <a class="btn btn-line" href="#rights">আপনার অধিকার জানুন</a>
+          <a class="btn btn-line" data-app hidden>অ্যান্ড্রয়েড অ্যাপ নামান</a>
         </div>
       </div>
 
@@ -1180,6 +1187,25 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
     </div>
   </section>
 
+  <section class="getapp" id="getapp" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>অ্যান্ড্রয়েড অ্যাপ</h2>
+        <p>ওয়েবসাইটের সব সুবিধা ফোনের অ্যাপেও আছে। খরচের সীমা আর হেল্পলাইন একবার খুললে ইন্টারনেট ছাড়াও দেখা যায়। The Android app, with the same features.</p>
+      </div>
+      <div class="draft">
+        <ol>
+          <li>নিচের বোতাম চাপুন, ফাইলটি নামবে।</li>
+          <li>ফাইলটি খুলুন। ফোন জিজ্ঞেস করলে এই ব্রাউজার থেকে অ্যাপ ইনস্টলের অনুমতি দিন।</li>
+          <li>ইনস্টল হলে সেই অনুমতি আবার বন্ধ করে দিন।</li>
+        </ol>
+        <a class="go" data-app>অ্যাপ নামান<small id="appSize">Android</small></a>
+        <p class="fine">এটি পরীক্ষামূলক সংস্করণ, Play Store-এ এখনো নেই। অ্যাপটি শুধু এই ওয়েবসাইট থেকে নামান। কেউ WhatsApp বা মেসেজে ফাইল পাঠালে ইনস্টল করবেন না।</p>
+        <p class="fine" id="appHash"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="safety" id="safety">
     <div class="wrap">
       <div class="section-head">
@@ -1224,6 +1250,18 @@ bars($('heroWave'), 46, 20); bars($('waBars'), 30, 16);
 
 /* ---------- Server features ---------- */
 let voiceOn = true, consentVersion = null, FEAT = {};
+/* What to tell the worker when a request fails: never a blank page or an English browser error */
+const FAIL_NET = 'ইন্টারনেট বা সার্ভারে সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন। জরুরি হলে ১৬১৩৫ নম্বরে ফোন করুন।';
+const FAIL_SERVER = 'সার্ভারে সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন। জরুরি হলে ১৬১৩৫ নম্বরে ফোন করুন।';
+const FAIL_VOICE = 'এখন ভয়েস শুনে লেখা যাচ্ছে না। কথাটা লিখে দিন, বা একটু পরে আবার চেষ্টা করুন।';
+const FAIL_BIG = 'ভয়েস নোটটি ২৫ মেগাবাইটের বেশি বড়। ছোট করে আবার রেকর্ড করুন, বা কথাটা লিখে দিন।';
+const failText = err => err instanceof TypeError ? FAIL_NET : err.message || FAIL_SERVER;
+async function readJson(res) {
+  let d; try { d = JSON.parse(await res.text()); } catch (err) { throw err instanceof SyntaxError ? new Error(FAIL_SERVER) : err; }
+  const why = typeof d.detail === 'string' ? d.detail : '';
+  if (!res.ok) throw new Error(/larger than 25 MB/.test(why) ? FAIL_BIG : /Speech-to-text|ASR/.test(why) ? FAIL_VOICE : /[ক-হ]/.test(why) ? why : FAIL_SERVER);
+  return d;
+}
 const consentKept = () => { try { return localStorage.getItem('consent'); } catch { return null; } };
 /* Uploads need consent once. Returns the version to send, or null after pointing at the box. */
 function consentFor(tell) {
@@ -1241,6 +1279,12 @@ fetch('/api/public-config').then(r => r.ok ? r.json() : null).then(c => {
   voiceOn = !!c.asr_enabled;
   FEAT = c.features || {}; listenButtons();
   if (FEAT.public_qa) loadEveryone();
+  if (c.app) {
+    document.querySelectorAll('[data-app]').forEach(a => { a.href = c.app.url; a.hidden = false; });
+    $('getapp').hidden = false; document.querySelector('.sec[href="#getapp"]').closest('li').hidden = false;
+    if (c.app.size_mb) $('appSize').textContent = `Android ${bn(c.app.android)}+ · ${bn(c.app.size_mb)} MB · v${c.app.version}`;
+    if (c.app.sha256) $('appHash').textContent = 'SHA-256: ' + c.app.sha256;
+  }
   if (c.consent && c.consent.required) {
     consentVersion = c.consent.version;
     $('consentText').textContent = c.consent.text_bn;
@@ -1328,14 +1372,12 @@ $('tx').addEventListener('click', async () => {
   say('শুনে লেখা হচ্ছে…');
   try {
     const res = await fetch('/api/transcribe', { method: 'POST', body: fd });
-    const raw = await res.text();
-    let d; try { d = JSON.parse(raw); } catch { throw new Error(`Server error ${res.status}: ${raw.slice(0, 200)}`); }
-    if (!res.ok) throw new Error(d.detail || res.statusText);
+    const d = await readJson(res);
     $('transcript').value = d.text;
     fromVoice = true;
     $('transcript').focus();
     say('লেখা হয়েছে। পড়ে দেখুন, ভুল শব্দ বা সংখ্যা ঠিক করুন, তারপর যাচাই চাপুন।');
-  } catch (err) { say(err.message, true); }
+  } catch (err) { say(failText(err), true); }
   finally { $('tx').disabled = !audioInput.files[0] || !voiceOn; }
 });
 
@@ -1393,14 +1435,11 @@ f.addEventListener('submit', async (e) => {
   const stop = setTimeout(() => ctrl.abort(), 240000);
   try {
     const res = await fetch('/api/check', { method: 'POST', body: fd, signal: ctrl.signal });
-    const raw = await res.text();
-    let data;
-    try { data = JSON.parse(raw); } catch { throw new Error(`Server error ${res.status}: ${raw.slice(0, 200)} (see the terminal running uvicorn)`); }
-    if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail));
+    const data = await readJson(res);
     $('working').classList.remove('show');  // hide it before render() scrolls, so the result doesn't jump up
     render(data);
   } catch (err) {
-    say(err.name === 'AbortError' ? '৪ মিনিটেও উত্তর আসেনি। uvicorn চলা টার্মিনালে দেখুন কোন ধাপ আটকে আছে। No answer after 4 minutes.' : err.message, true);
+    say(err.name === 'AbortError' ? '৪ মিনিটেও উত্তর আসেনি। একটু পরে আবার চেষ্টা করুন। জরুরি হলে ১৬১৩৫ নম্বরে ফোন করুন।' : failText(err), true);
   } finally {
     clearInterval(tick); clearTimeout(stop);
     $('working').classList.remove('show'); $('elapsed').textContent = '০';
@@ -1652,13 +1691,11 @@ async function askQuestion(q) {
   $('askGo').disabled = true; $('askStatus').textContent = 'যাচাই করা সূত্র খোঁজা হচ্ছে…';
   try {
     const res = await fetch('/api/ask', { method: 'POST', body: fd });
-    const raw = await res.text();
-    let d; try { d = JSON.parse(raw); } catch { throw new Error(`সার্ভারে সমস্যা (${res.status})। একটু পরে আবার চেষ্টা করুন।`); }
-    if (!res.ok) throw new Error(typeof d.detail === 'string' ? d.detail : 'প্রশ্নটি পাঠানো যায়নি।');
+    const d = await readJson(res);
     $('askStatus').textContent = '';
     askRender(d);
     if ($('slip').getBoundingClientRect().top > innerHeight * .6) $('slip').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } catch (err) { $('askStatus').innerHTML = '<span class="err">' + esc(err.message) + '</span>'; }
+  } catch (err) { $('askStatus').innerHTML = '<span class="err">' + esc(failText(err)) + '</span>'; }
   finally { $('askGo').disabled = false; }
 }
 $('askForm').addEventListener('submit', e => { e.preventDefault(); askQuestion(); });
@@ -1707,7 +1744,7 @@ function showEveryone() {
   const groups = everyone.topics.map(t => ({ ...t, items: t.items.filter(hit) })).filter(t => t.items.length);
   hushIfGone();
   $('pqList').innerHTML = groups.map(t => `<h3>${esc(t.label)}</h3>` + t.items.map(i => `<details class="pq"><summary>${esc(i.question)}</summary><div class="in">
-      ${i.sample ? `<p><span class="srclabel">${esc(everyone.sample_label)}: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়</span></p>` : ''}
+      ${i.sample ? `<p><span class="srclabel">${esc(everyone.sample_label)}: আমাদের বানানো, কোনো কর্মীর পাঠানো নয়; মানুষের অনুমোদন এখনো বাকি</span></p>` : ''}
       ${i.answer.split('\n').filter(Boolean).map(l => `<p>${esc(l).replace(/\[(\d)\]/g, (m, n) => `[${bn(n)}]`)}</p>`).join('')}
       <p class="by">${esc(everyone.disclaimer)} উত্তরের তারিখ: ${esc(i.answered_bn)}</p>
       <b>সূত্র</b><ol>${i.sources.map(s => `<li value="${s.n}"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.section || s.title)} (${esc(host(s.url))})</a>${s.label ? ` <span class="srclabel">${esc(s.label)}</span>` : ''}</li>`).join('')}</ol>
@@ -1745,11 +1782,10 @@ $('askMic').addEventListener('click', async () => {
       $('askStatus').textContent = 'শুনে লেখা হচ্ছে…';
       try {
         const res = await fetch('/api/transcribe', { method: 'POST', body: fd });
-        const d = await res.json();
-        if (!res.ok) throw new Error(d.detail || 'শুনে লেখা যায়নি।');
+        const d = await readJson(res);
         $('askQ').value = d.text; $('askQ').focus();
         $('askStatus').textContent = 'লেখা হয়েছে। দেখে নিন, ভুল থাকলে ঠিক করুন, তারপর “জিজ্ঞেস করুন” চাপুন।';
-      } catch (err) { $('askStatus').innerHTML = '<span class="err">' + esc(err.message) + '</span>'; }
+      } catch (err) { $('askStatus').innerHTML = '<span class="err">' + esc(failText(err)) + '</span>'; }
     };
     askRec.start(); $('askMic').classList.add('on');
     $('askStatus').textContent = 'বলুন… শেষ হলে আবার মাইকে চাপুন।';

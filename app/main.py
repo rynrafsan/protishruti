@@ -11,8 +11,10 @@ import time
 from pathlib import Path
 from typing import Optional
 
+import httpx
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.concurrency import run_in_threadpool
 
 from .redact import redact, redact_promise
@@ -27,6 +29,7 @@ app.include_router(docs_routes.router)
 app.include_router(docs_review.router)
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
 BRAND = FRONTEND.parent / "brand"
+APK, APK_INFO = FRONTEND.parent / "download" / "protishruti.apk", FRONTEND.parent / "download" / "app.json"
 log = logging.getLogger("protishruti")
 privacy.install_log_scrubber()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -44,6 +47,7 @@ async def count_requests(request: Request, call_next):
     return response
 
 
+app.add_middleware(GZipMiddleware, minimum_size=1000)  # the page is 160 KB: matters on a slow phone
 app.add_middleware(privacy.BodyCap)
 app.add_middleware(privacy.Guard)  # outermost: limits, security headers
 
@@ -104,6 +108,27 @@ def favicon():
     return FileResponse(BRAND / "favicon-32.png", media_type="image/png")
 
 
+def app_download() -> dict | None:
+    """The Android app the page offers: a link from the settings, or the APK that tools/publish_apk.py put here."""
+    if not config.FEATURE_APP_DOWNLOAD:
+        return None
+    if config.APP_DOWNLOAD_URL.startswith("https://"):
+        return {"url": config.APP_DOWNLOAD_URL}
+    if not (APK.exists() and APK_INFO.exists()):
+        return None
+    return {"url": "/download/protishruti.apk", **json.loads(APK_INFO.read_text(encoding="utf-8"))}
+
+
+@app.get("/download/protishruti.apk")
+def download_app():
+    """The Android app, for phones that install it from this site."""
+    if app_download() is None or not APK.exists():
+        raise HTTPException(404, "অ্যাপটি এখন নামানো যাচ্ছে না।")
+    # "identity": an APK is already compressed, and the phone needs the size to show progress
+    return FileResponse(APK, media_type="application/vnd.android.package-archive", filename="protishruti.apk",
+                        headers={"Content-Encoding": "identity", "Cache-Control": "no-cache"})
+
+
 @app.get("/health")
 def health():
     """Liveness check for the host; also reports whether the record hash chain is intact."""
@@ -122,6 +147,7 @@ def public_config():
             "features": {"complaint": config.FEATURE_COMPLAINT, "law_search": config.FEATURE_LAW_SEARCH,
                          "update_notice": config.FEATURE_UPDATE_NOTICE, "read_aloud": config.FEATURE_READ_ALOUD,
                          "check_links": config.FEATURE_CHECK_LINKS, "public_qa": config.FEATURE_PUBLIC_QA},
+            "app": app_download(),
             "whatsapp_number": f"+{n}" if n else None,
             "whatsapp_link": f"https://wa.me/{n}?text=%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF" if n else None}
 
@@ -215,6 +241,10 @@ def submit_question(question: str = Form(..., max_length=500)):
         raise HTTPException(400, str(e))
 
 
+# "Speech-to-text" stays in the text: the Android app reads it to know that only the voice step failed.
+VOICE_DOWN = "এখন ভয়েস শুনে লেখা যাচ্ছে না। কথাটা লিখে দিন, বা একটু পরে আবার চেষ্টা করুন। (Speech-to-text is not reachable.)"
+
+
 @app.post("/api/transcribe")
 async def transcribe(audio: UploadFile = File(...), consent: Optional[str] = Form(None)):
     """Speech-to-text only, so the worker can read and correct the text before the check."""
@@ -225,6 +255,9 @@ async def transcribe(audio: UploadFile = File(...), consent: Optional[str] = For
                              suffix=Path(audio.filename or "").suffix or ".ogg"))["text"]
     except RuntimeError as e:
         raise HTTPException(400, str(e))
+    except httpx.HTTPError as e:
+        log.warning("Speech-to-text is not reachable: %s", type(e).__name__)
+        raise HTTPException(503, VOICE_DOWN)
     log.info("Heard %d characters", len(heard))  # never the words: they can hold names and numbers
     return {"text": redact(heard)}
 
@@ -258,6 +291,9 @@ async def check(
         except RuntimeError as e:
             if not transcript:
                 raise HTTPException(400, str(e))
+        except httpx.HTTPError as e:
+            log.warning("Speech-to-text is not reachable: %s", type(e).__name__)
+            raise HTTPException(503, VOICE_DOWN)
     if promise_json:
         try:
             promise = redact_promise(Promise.model_validate(json.loads(promise_json)))

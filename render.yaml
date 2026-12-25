@@ -54,3 +54,5 @@ services:
         value: "true"
       - key: OFFICIAL_STATUS_URL
         sync: false
+      - key: FEATURE_APP_DOWNLOAD
+        value: "true"

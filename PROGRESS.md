@@ -10,8 +10,12 @@ Read this and `CLAUDE.md` first if your context was cleared. Plan: `MASTER_PROMP
 | 1 Correct the facts | done: 17 caps from one file (`tools/build_fees.py`), ধারা ২২/২৬, record wording, sources and dates |
 | 2 Privacy | done: signature, limits, clean logs, masking, vault, consent, `মুছুন`. Settings are in `.env.example` |
 | 3 Complaint draft, fee warnings, deadlines | done on the website and in the Android app; the app also got consent, erase and law links |
-| 4 Law search and approvals | done on the website; 19 law drafts and 51 pack passages wait for a person, **0 approved** |
+| 4 Law search and approvals | done on the website and in the app; 19 law drafts and 51 pack passages wait for a person, **0 approved** |
 | 5 Daily check | done and run once for real; the GitHub job and the `status` branch start only after you push |
+| 6 Read aloud, official check links | done on the website and in the app |
+| 7 Questions for everyone | done on the website and in the app, with 9 samples |
+| 8 Freeze and rehearse | done: `DEMO.md`, `JUDGE_QA.md`, `DEPLOY.md`, `FEATURES.md` |
+| Added on request | "অ্যান্ড্রয়েড অ্যাপ নামান" on the website (`tools/publish_apk.py`, `/download/protishruti.apk`) |
 
 ## Scores (25 Dec 2026)
 
@@ -50,3 +54,10 @@ If everything were approved the old benchmark would fall to 38/41 first hits (41
 - The agency licence list is not read: no official export was found, permission is needed first.
 - The judges' demo of a fee change is an admin button. It shows only in that browser (cookie, 15 minutes) and says "ডেমো: বানানো পরিবর্তন", so no real worker can see an invented change.
 - 4 pack passages say whether a country or visa is open. They are flagged in the queue: the plan says not to show such a status.
+- Check links: the Saudi, Qatari and Singaporean pages opened in a browser. The UAE page answered a plain request with its full text but timed out in the test browser; its link is kept.
+- The 9 sample questions are our own and were not approved one by one by a person. Their label says both things.
+- Questions waiting for approval are a file on the server: lost at a restart on Render's free plan. Approving with `DOCS_GITHUB_*` set makes a commit, which starts a deploy.
+- Read aloud is not on the printed record and complaint pages. WhatsApp cannot send a question for everyone.
+- Phase 8 found and fixed: English "Failed to fetch" and raw server errors shown to the worker, a result page 5 px too wide at 360 px, and an uncompressed 160 KB page (on a 400 kbit/s connection, all data now arrives in about 6 s instead of 12 s).
+- One test floods the server on purpose, and its count could block a later test in the same process. `tests/conftest.py` now empties the counter between tests; no expectation changed.
+- The APK on the website is a shrunk "preview" build signed with this computer's debug key. A Play Store release needs the owner's own key.

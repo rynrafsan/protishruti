@@ -13,6 +13,8 @@ This repository already runs end to end in **mock mode** (no API keys, no GPU). 
 
 ---
 
+> **Start here:** `FEATURES.md` (what is built and what to do next), `DEPLOY.md`, `DEMO.md`, `JUDGE_QA.md`.
+
 ## 0. How it works
 
 ```
@@ -59,7 +61,7 @@ question ─▶ redact (phone/passport/NID) ─▶ understand: Banglish → Bang
 - **Answer modes:** `fact` (fee table, exact), `generated` (AI from passages, passed the grounding check), `extractive` (best sentences word for word), `no_match` (refuses and gives 16135). Each answer also returns confidence, call buttons (16135, 16699, 999, OEP), highlighted source sentences, follow-up questions and retrieval scores.
 - **Where it is used:** `POST /api/ask` and `GET /api/ask/topics` (website "অধিকার নিয়ে প্রশ্ন করুন", with voice questions), WhatsApp messages starting with `প্রশ্ন` or `?`, every flag's `refs`, and the "এ নিয়ে প্রশ্ন করুন" link under each warning.
 - **Settings:** `RAG_GENERATE=true` lets the AI write answers (Groq: about 500 tokens each; on the free tier's per-minute limit it falls back at once instead of waiting). `false` = offline sentences only.
-- **Evaluation:** `python tools/rag_eval.py` (offline, no AI calls). 41 tuning questions in Bangla, Banglish and English: hit@3 100%, key fact in the answer 41/41, 5/5 off-topic refused. 16 held-out questions written after tuning, **first run**: hit@1 88%, hit@3 100%, MRR 0.94, key fact 12/16 (75%); the four misses were general gaps that are now fixed (16/16), so that set is no longer unseen.
+- **Evaluation:** `python tools/rag_eval.py` (offline, no AI calls). 41 tuning questions in Bangla, Banglish and English: hit@3 100%, key fact in the answer 40/41, 5/5 off-topic refused. 16 held-out questions written after tuning, **first run**: hit@1 88%, hit@3 100%, MRR 0.94, key fact 12/16 (75%); the four misses were general gaps that are now fixed (16/16), so that set is no longer unseen.
 
 ### 0.2 Live docs (`/docs`)
 
@@ -166,7 +168,7 @@ python tools/synth/render.py --dir data/synthetic --noise
 **Data safety rules (keep these until legal review):**
 - Only SPECIMEN or synthetic documents go to external APIs. Free tiers may use your inputs to improve the provider's products.
 - `ALLOW_REAL_DATA=false` stays false.
-- Text is masked by `app/redact.py`. Image masking (blurring ID numbers on photos with a local OCR model before any API call) is still to be built. It must be done before real documents are allowed.
+- Text is masked by `app/redact.py`. ID numbers on photos are covered on the server (`app/photo_mask.py`, Tesseract) before any API call. It was measured only on drawn specimens, so real documents still wait for tests on real photos and legal review.
 
 **Open-model option:** serve `Qwen/Qwen3-VL-8B-Instruct` with vLLM or Ollama and point `OPENAI_BASE_URL` at it (the `openai` provider speaks any OpenAI-compatible API). Benchmark Gemini, Claude and Qwen on your rendered synthetic set, plus a KITAB-Bench subset, and keep the best.
 
@@ -228,7 +230,7 @@ The webhook replies at once and does the work in a background task, because Meta
 - [ ] **Database:** Postgres for sessions and records; object storage for attachments; keep the hash chain.
 - [ ] **Legal knowledge search:** load laws into Postgres + pgvector (BGE-M3 embeddings), and cite sections in explanations.
 - [ ] **Queue:** Redis + RQ/Celery workers for speech and document jobs.
-- [ ] **Image masking:** local OCR to blur ID numbers before any API call; then legal review → `ALLOW_REAL_DATA=true`.
+- [ ] **Image masking:** built; test it on real phone photos, then legal review → `ALLOW_REAL_DATA=true`.
 - [ ] **Hosting:** sensitive data on servers in Bangladesh or the region (Personal Data Protection Ordinance 2025: confirm current duties with a lawyer).
 - [ ] **Mentor console** with login, audit log and least-privilege access.
 - [ ] **Licences:** MMS-TTS Bengali is non-commercial (CC-BY-NC-4.0); replace it before any commercial use.
