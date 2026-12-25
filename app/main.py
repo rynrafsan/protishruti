@@ -11,12 +11,12 @@ import time
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
 from .redact import redact, redact_promise
-from . import asr, config, docreader, explain, extract, privacy, record, rules, whatsapp
+from . import asr, complaint, config, docreader, explain, extract, privacy, record, rules, whatsapp
 from .docsite import live as docs_live, routes as docs_routes
 from .schema import CheckResult, Promise
 
@@ -109,6 +109,7 @@ def public_config():
     return {"llm_provider": config.LLM_PROVIDER, "asr_enabled": config.ASR_ENABLED,
             "asr_backend": config.ASR_BACKEND, "chain_valid": record.verify_chain(),
             "consent": privacy.public_consent(), "record_days": config.RECORD_TTL_DAYS if config.RECORD_VAULT else None,
+            "features": {"complaint": config.FEATURE_COMPLAINT},
             "whatsapp_number": f"+{n}" if n else None,
             "whatsapp_link": f"https://wa.me/{n}?text=%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF" if n else None}
 
@@ -120,6 +121,7 @@ def legal_info():
     caps = json.loads((Path(__file__).resolve().parent.parent / "data" / "cost_caps.json").read_text(encoding="utf-8"))
     caps["verified_bn"], caps["source_date_bn"] = official.date_bn(caps["verified_on"]), official.date_bn(caps["as_of"])
     return {"caps": caps, "sources": [{"title": t, "url": u} for t, u in legal.LEGAL_SOURCES],
+            "complaint": complaint.form_options() if config.FEATURE_COMPLAINT else None,
             "laws": official.law_links(), "act": {"title": official.ACT_BN, "url": official.ACT_URL}}
 
 
@@ -239,3 +241,55 @@ def delete_record(record_id: str):
     if record.exists(record_id):  # an old plain record: erasing it would break the chain
         raise HTTPException(409, "এটি পুরনো ধরনের রেকর্ড, তাই এখান থেকে মোছা যায় না।")
     raise HTTPException(404, "Record not found")
+
+
+# ---------------------------------------------------------------- complaint draft and deadlines
+def _complaint_on() -> None:
+    if not config.FEATURE_COMPLAINT:
+        raise HTTPException(404, "এই সুবিধাটি এখন বন্ধ আছে।")
+
+
+@app.post("/api/complaint", response_class=HTMLResponse)
+def complaint_draft(
+    record_id: str = Form("", max_length=64), country: str = Form("", max_length=2), worker: str = Form("", max_length=20),
+    papers_held: bool = Form(False), abroad: bool = Form(False),
+    amount: list[str] = Form(default_factory=list), date: list[str] = Form(default_factory=list),
+    paid_to: list[str] = Form(default_factory=list), method: list[str] = Form(default_factory=list),
+    receipt: list[str] = Form(default_factory=list),
+):
+    """A Bangla complaint to print. Worked out by code from the record and the form; nothing here is stored or sent."""
+    _complaint_on()
+    rid = record_id.strip()
+    body = record.load(rid) if rid else None
+    draft = complaint.build(body, complaint.payments_from_form(amount, date, paid_to, method, receipt), worker, country,
+                            papers_held, abroad)
+    return HTMLResponse(complaint.render(draft, lost_record=bool(rid) and body is None), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/complaint/demo", response_class=HTMLResponse)
+def complaint_demo():
+    """The SPECIMEN complaint. Uses no AI, so it opens even when the AI service is down."""
+    _complaint_on()
+    return complaint.render(complaint.demo())
+
+
+def _dates(received: str, ended: str):
+    _complaint_on()
+    start, end = complaint.parse_date(received), complaint.parse_date(ended)
+    if start is None or (ended.strip() and end is None):
+        raise HTTPException(400, "তারিখটি ঠিক করে দিন।")
+    if end and end < start:
+        raise HTTPException(400, "তদন্ত শেষের তারিখ অভিযোগ জমার আগে হতে পারে না।")
+    return start, end
+
+
+@app.get("/api/deadline")
+def deadline(received: str = Query(..., max_length=10), ended: str = Query("", max_length=10)):
+    """Section 41 dates, from the day the complaint was received."""
+    return complaint.deadlines(*_dates(received, ended))
+
+
+@app.get("/api/deadline.ics")
+def deadline_calendar(received: str = Query(..., max_length=10), ended: str = Query("", max_length=10)):
+    return Response(complaint.ics(*_dates(received, ended)), media_type="text/calendar; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="protishruti-deadline.ics"'})

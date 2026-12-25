@@ -30,7 +30,7 @@ import java.io.ByteArrayInputStream
 
 /** The server's printable page, with printing (or saving as PDF) through Android. */
 @Composable
-fun RecordScreen(id: String, baseUrl: String, load: suspend (String) -> String) {
+fun RecordScreen(id: String, baseUrl: String, opening: String = "রেকর্ড খোলা হচ্ছে…", load: suspend (String) -> String) {
     val context = LocalContext.current
     var html by remember(id) { mutableStateOf<String?>(null) }
     var problem by remember(id) { mutableStateOf<Problem?>(null) }
@@ -46,7 +46,7 @@ fun RecordScreen(id: String, baseUrl: String, load: suspend (String) -> String) 
     if (page == null) Page {
         item {
             when (problem) {
-                null -> Working("রেকর্ড খোলা হচ্ছে…", null, null)
+                null -> Working(opening, null, null)
                 Problem.NOT_FOUND -> Card(border = Ink.violet) {
                     Heading("রেকর্ডটি সার্ভারে আর নেই", small = true)
                     Body("পরীক্ষামূলক সার্ভার চালু-বন্ধ হলে পুরনো রেকর্ড মুছে যায়। দরকার হলে যাচাইটি আবার করুন, আর তখনই PDF করে রাখুন।")
@@ -68,7 +68,7 @@ fun RecordScreen(id: String, baseUrl: String, load: suspend (String) -> String) 
 }
 
 /** The page's own print button needs JavaScript, which is off here. */
-fun withoutButtons(html: String) = html.replace(Regex("""<div class="actions">.*?</div>""", RegexOption.DOT_MATCHES_ALL), "")
+fun withoutButtons(html: String) = html.replace(Regex("""<div class="actions[^"]*">.*?</div>""", RegexOption.DOT_MATCHES_ALL), "")
 
 @SuppressLint("SetJavaScriptEnabled")
 private fun recordView(context: Context, onLoaded: () -> Unit) = WebView(context).apply {
@@ -86,7 +86,10 @@ private fun recordView(context: Context, onLoaded: () -> Unit) = WebView(context
 
         override fun onPageFinished(view: WebView, url: String?) = onLoaded()
 
-        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            if (request.hasGesture()) view.context.browse(request.url.toString()) // the official law pages open in the browser
+            return true
+        }
     }
 }
 

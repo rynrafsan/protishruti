@@ -62,6 +62,7 @@ fun severityIcon(severity: String?): ImageVector = when (severity) {
 fun ResultScreen(
     r: CheckResult, content: Content, countryNames: Map<String, String>, baseUrl: String, speaking: Boolean, onSpeak: ((String) -> Unit)?,
     onAsk: (String) -> Unit, onHelp: () -> Unit, onRecord: (String) -> Unit, onAgain: () -> Unit,
+    recordDays: Double? = null, onErase: (suspend (String) -> Boolean)? = null, onComplaint: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     var sharing by rememberSaveable { mutableStateOf(false) }
@@ -120,6 +121,9 @@ fun ResultScreen(
                     Act(Icons.Print, "রেকর্ড খুলুন, PDF করে রাখুন", { onRecord(id) }, Modifier.fillMaxWidth(), Look.MAIN)
                     r.recordHash?.let { Act(Icons.Copy, "হ্যাশ কপি করুন", { context.copy("SHA-256", it) }, Modifier.fillMaxWidth()) }
                     Small("পরীক্ষামূলক সার্ভার রেকর্ড মুছে ফেলতে পারে, তাই এখনই PDF করে রাখুন।")
+                    recordDays?.let { Small("রেকর্ডটি ${bn(it.toInt())} দিন পর নিজে থেকেই মুছে যাবে।") }
+                    onComplaint?.let { Act(Icons.Write, "অভিযোগের খসড়া বানান", it, Modifier.fillMaxWidth(), Look.MAIN) }
+                    onErase?.let { EraseRecord(id, it) }
                 }
             }
         }

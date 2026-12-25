@@ -14,6 +14,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -70,7 +71,7 @@ class AskModel(app: Application, private val saved: SavedStateHandle) : AndroidV
         launch(Asking.LISTENING) {
             try {
                 if (!ok) { _message.value = Message("রেকর্ড হয়নি। আবার চেষ্টা করুন।", true); return@launch }
-                val text = api.transcribe(files.recording(file).upload("question"))
+                val text = api.transcribe(files.recording(file).upload("question"), (getApplication<Application>() as App).store.consent.first())
                 if (text.isBlank()) { _message.value = Message("কোনো কথা শোনা যায়নি। আবার বলুন, বা লিখে দিন।", true); return@launch }
                 setQuestion(text)
                 _message.value = Message("লেখা হয়েছে। দেখে নিন, ভুল থাকলে ঠিক করুন, তারপর “জিজ্ঞেস করুন” চাপুন।")

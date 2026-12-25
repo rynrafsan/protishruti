@@ -28,6 +28,9 @@ import com.protishruti.app.ui.CheckActions
 import com.protishruti.app.ui.CheckScreen
 import com.protishruti.app.ui.FeesScreen
 import com.protishruti.app.ui.Frame
+import com.protishruti.app.ui.ComplaintScreen
+import com.protishruti.app.ui.ConsentDialog
+import com.protishruti.app.ui.DeadlineDays
 import com.protishruti.app.ui.HelpScreen
 import com.protishruti.app.ui.HistoryScreen
 import com.protishruti.app.ui.HomeScreen
@@ -54,7 +57,7 @@ import java.io.File
 class ScreensTest(private val font: Float) {
     companion object {
         @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "font {0}") fun fonts() = listOf(arrayOf<Any>(1f), arrayOf<Any>(2f))
-        private val names = legal.caps.namesBn
+        private val names = legalNow.caps.namesBn
         private val live = PublicConfig("groq", true, "groq", true)
     }
 
@@ -120,14 +123,39 @@ class ScreensTest(private val font: Float) {
     @Test fun askFact() { draw("07-ask-fact", Screen.ASK) { ask("ask_fact") }; shows("২,৯৯,২২০ টাকা বেশি"); shows("সরকারি তালিকা") }
     @Test fun askExtractive() = draw("08-ask-sourced", Screen.ASK) { ask("ask_extractive") }
     @Test fun askNoMatch() { draw("09-ask-none", Screen.ASK) { ask("ask_no_match") }; shows("তথ্যভান্ডারে নেই") }
-    @Test fun rights() { draw("10-rights", Screen.RIGHTS) { RightsScreen(content, legal, {}, {}) }; shows("ধারা ৩১"); shows("আইনি পর্যালোচনা চলছে") }
+    @Test fun rights() { draw("10-rights", Screen.RIGHTS) { RightsScreen(content, legalNow, {}, {}) }; shows("ধারা ৩১"); shows("আইনি পর্যালোচনা চলছে") }
     @Test fun fees() {
-        draw("11-fees", Screen.FEES) { FeesScreen(content, legal) {} }
+        draw("11-fees", Screen.FEES) { FeesScreen(content, legalNow) {} }
         rule.onNodeWithText("৪ লাখ").performClick()
         check("12-fees-over"); shows("সীমার চেয়ে ২,৩৫,০০০ টাকা বেশি (২.৪ গুণ)"); shows("শূন্য টাকা")
     }
+    @Test fun feesForAWoman() {
+        draw("19-fees-woman", Screen.FEES) { FeesScreen(content, legalNow) {} }
+        rule.onNodeWithText("৪ লাখ").performClick()
+        rule.onNodeWithText("পুরুষ").performClick()
+        rule.onNodeWithText("নারী, অন্য কাজে").performClick()
+        rule.waitForIdle()
+        shows("সরকারি সীমা পাওয়া যায়নি")
+        assertTrue("no amount without a cap", rule.onAllNodesWithText("সীমার চেয়ে", substring = true).fetchSemanticsNodes().isEmpty())
+    }
+    @Test fun complaint() {
+        var sent = emptyList<Pair<String, String>>()
+        draw("20-complaint", Screen.COMPLAINT) { ComplaintScreen(legalNow, DraftSource("abc", "SA", listOf(450000.0)), { sent = it }, {}, { _, _ -> deadline }, {}) }
+        rule.onAllNodesWithText("জানা নেই")[2].performClick() // how it was paid
+        rule.onNodeWithText("নগদ").performClick()
+        rule.waitForIdle()
+        shows("নগদ টাকা দেওয়া হয়েছে"); shows("২০১৭ সালের সরকারি আদেশে")
+        rule.onNodeWithText("খসড়া তৈরি করুন").performClick()
+        assertEquals("abc", sent.toMap()["record_id"])
+        assertEquals(listOf("৪,৫০,০০০", "cash", "SA"), listOf("amount", "method", "country").map { sent.toMap()[it] })
+    }
+    @Test fun deadlines() { draw("21-deadline", Screen.COMPLAINT) { DeadlineDays(deadline) { _, _ -> } }; shows("৭ ফেব্রুয়ারি ২০২৭ (আনুমানিক)"); shows("৭ মে ২০২৭") }
+    @Test fun consent() {
+        rule.setContent { ProtishrutiTheme { ConsentDialog(com.protishruti.app.data.BUNDLED_CONSENT, {}, {}) } }
+        rule.waitForIdle(); shows("আমার বয়স ১৮ বা তার বেশি"); shows("রাজি নই")
+    }
     @Test fun feesOffline() { draw("13-fees-offline", Screen.FEES) { FeesScreen(content, null) {} }; shows("একবার ইন্টারনেট লাগবে") }
-    @Test fun help() { draw("14-help", Screen.HELP) { HelpScreen(content) }; listOf("১৬১৩৫", "+৮৮০ ৯৬১০ ১০২০৩০", "১৬৬৯৯", "৯৯৯", "চার মাস", "শিগগির আসছে").forEach(::shows) }
+    @Test fun help() { draw("14-help", Screen.HELP) { HelpScreen(content) {} }; listOf("১৬১৩৫", "+৮৮০ ৯৬১০ ১০২০৩০", "১৬৬৯৯", "৯৯৯", "চার মাস", "অভিযোগের খসড়া বানান").forEach(::shows) }
     @Test fun channels() { draw("15-channels", Screen.CHANNELS) { ChannelsScreen(content, live) }; shows("পরীক্ষামূলক পর্যায়"); shows("imo") }
     @Test fun safety() = draw("16-safety", Screen.SAFETY) { SafetyScreen(content, live, ServerState.READY, "https://x", "0.1.0") }
     @Test fun history() { draw("17-history", Screen.HISTORY) { HistoryScreen(listOf(HistoryEntry("2a32d80ccb69", 1_798_000_000_000, 3, 1, 0), HistoryEntry("3a32d80ccb69", 1_797_000_000_000, 0, 0, 0)), {}, {}, {}, {}) }; shows("এর মানে চাকরিটি নিরাপদ, তা নয়") }

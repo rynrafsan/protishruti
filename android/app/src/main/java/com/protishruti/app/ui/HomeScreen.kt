@@ -23,7 +23,8 @@ import com.protishruti.app.ServerState
 import com.protishruti.app.data.Content
 
 @Composable
-fun HomeScreen(content: Content, server: ServerState, onRetry: () -> Unit, open: (Screen) -> Unit, onLastResult: (() -> Unit)? = null) = Page {
+fun HomeScreen(content: Content, server: ServerState, onRetry: () -> Unit, open: (Screen) -> Unit, onLastResult: (() -> Unit)? = null,
+               onComplaint: (() -> Unit)? = null) = Page {
     item {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.darkGreen).padding(20.dp), Arrangement.spacedBy(14.dp)) {
             Text(content.hero.title, Modifier.semantics { heading() }, Color.White, style = MaterialTheme.typography.displaySmall)
@@ -36,6 +37,7 @@ fun HomeScreen(content: Content, server: ServerState, onRetry: () -> Unit, open:
     item { LinkRow(Icons.Ask, "প্রশ্ন করুন", "নিজের ভাষায় লিখুন বা বলুন") { open(Screen.ASK) } }
     item { LinkRow(Icons.Money, "খরচের হিসাব", content.fees.title) { open(Screen.FEES) } }
     item { LinkRow(Icons.Help, "বের হওয়ার পথ", "১৬১৩৫, ১৬৬৯৯, ৯৯৯ আর ধাপে ধাপে কী করবেন") { open(Screen.HELP) } }
+    onComplaint?.let { item { LinkRow(Icons.Write, "অভিযোগের খসড়া", "নিজে জমা দেওয়ার জন্য বাংলা অভিযোগ বানান", it) } }
     item { LinkRow(Icons.History, "আগের যাচাই", "রেকর্ড খুলুন বা PDF করে রাখুন") { open(Screen.HISTORY) } }
     item { LinkRow(Icons.Chat, "WhatsApp ও imo", "অন্য অ্যাপ থেকে বার্তা বা ছবি পাঠান") { open(Screen.CHANNELS) } }
     item { LinkRow(Icons.Shield, "নিরাপত্তা ও পরিচিতি", content.safety.title) { open(Screen.SAFETY) } }

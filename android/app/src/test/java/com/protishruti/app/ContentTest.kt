@@ -32,10 +32,11 @@ class ContentTest {
     @Test fun coversTheWholeWebsite() {
         val c = content
         assertEquals((1..12).map { "R%02d".format(it) }, c.journey.stages.flatMap { it.rules }.map { it.id }.sorted())
-        assertEquals(6, c.rights.laws.size)
+        assertEquals(7, c.rights.laws.size) // section 26 got its own card
         assertEquals(3, c.samples.size)
         val numbers = c.help.lanes.flatMap { it.steps }.mapNotNull { it.call?.number }
         assertEquals(listOf("16135", "16699", "+8809610102030"), numbers)
+        assertTrue(c.help.lanes.flatMap { it.steps }.any { it.draft != null })
         assertTrue("চার মাস" in c.help.reality && "৯৯৯" in c.help.emergency)
     }
 }

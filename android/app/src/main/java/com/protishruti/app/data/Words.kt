@@ -32,6 +32,23 @@ fun asOfDate(iso: String?): String? = iso?.let {
     }.getOrDefault(bn(it))
 }
 
+/** Used until the server has sent its own copy; tests/test_cb_app_text.py keeps the two the same. */
+val BUNDLED_CONSENT = Consent(true, "2026-12-25", "যাচাই করার জন্য আপনার দেওয়া ভয়েস নোট, লেখা ও কাগজের ছবি আমরা ব্যবহার করব। পাসপোর্ট, এনআইডি ও ফোন নম্বর আমাদের সার্ভারেই ঢেকে দেওয়া হয়; ঢাকা কপিটি বিশ্লেষণের জন্য বিদেশে থাকা একটি এআই সেবায় যায়। ফলাফল ৩০ দিন এনক্রিপ্ট করে রাখা হয়, তারপর মুছে যায়। যেকোনো সময় ফলাফলের নিচের “রেকর্ড মুছুন” চাপলে আপনার রেকর্ড মুছে দেওয়া হবে।")
+
+/** 2026-12-27 for the server, from the date picker's UTC time. */
+fun isoDate(utc: Long): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(Date(utc))
+
+fun utcTime(iso: String): Long? = runCatching {
+    SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.parse(iso)!!.time
+}.getOrNull()
+
+/** The caps in the 2017 order are for male workers. Null: no official cap was found, so nothing is worked out. */
+fun capFor(cap: Double, country: String, worker: String): Double? = when {
+    worker == "female_domestic" && country == "SA" -> 0.0
+    worker.startsWith("female") -> null
+    else -> cap
+}
+
 // ---- messages --------------------------------------------------------------------------------------
 
 fun Problem.words(): String = when (this) {

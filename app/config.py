@@ -64,5 +64,7 @@ RATE_LIMIT_SCALE = float(os.getenv("RATE_LIMIT_SCALE", "1") or 1)  # 2 = twice a
 RECORD_TTL_DAYS = float(os.getenv("RECORD_TTL_DAYS", "30") or 30)
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "30") or 30)        # per request, all files together
 WEBHOOK_SIGNATURE = True  # not an environment setting on purpose: the webhook must never accept unsigned posts
+# Congress features. "false" hides one of them on the website and in the app, and closes its address.
+FEATURE_COMPLAINT = _flag("FEATURE_COMPLAINT", True)  # complaint draft, deadline tracker, sample complaint
 # The WhatsApp number shown on the website (digits with country code, e.g. 8801XXXXXXXXX). Empty = pilot.
 WA_DISPLAY_NUMBER = "".join(ch for ch in os.getenv("WA_DISPLAY_NUMBER", "").split("#")[0] if ch.isdigit())

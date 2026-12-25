@@ -22,16 +22,22 @@ data class PublicConfig(
     val chainValid: Boolean? = null,
     val whatsappNumber: String? = null,
     val whatsappLink: String? = null,
+    val consent: Consent? = null,
+    val recordDays: Double? = null,
 ) {
     /** In mock mode the server reads .json samples but not photos. */
     val readsPhotos get() = llmProvider != null && llmProvider != "mock"
 }
 
+/** What the worker agrees to before the first voice note or paper leaves the phone. */
+@Serializable
+data class Consent(val required: Boolean = false, val version: String = "", val textBn: String = "")
+
 @Serializable
 data class Transcript(val text: String = "")
 
 @Serializable
-data class Fee(val amountBdt: Double? = null)
+data class Fee(val amountBdt: Double? = null, val paidTo: String? = null)
 
 @Serializable
 data class Promise(val source: String? = null, val country: String? = null, val feesPaid: List<Fee> = emptyList())
@@ -71,13 +77,49 @@ data class Caps(
     val namesBn: Map<String, String> = emptyMap(),
     val special: Map<String, String> = emptyMap(),
     val sources: Map<String, String> = emptyMap(),
+    val officialUrl: String? = null,
+    val sourceDateBn: String? = null,
+    val verifiedBn: String? = null,
 )
 
 @Serializable
 data class LegalSource(val title: String = "", val url: String = "")
 
 @Serializable
-data class Legal(val caps: Caps = Caps(), val sources: List<LegalSource> = emptyList())
+data class LawLink(val url: String = "", val title: String = "", val checkedBn: String? = null)
+
+@Serializable
+data class Option(val value: String = "", val label: String = "")
+
+/** The choices, warnings and wording of the complaint form, written on the server (app/complaint.py). */
+@Serializable
+data class DraftForm(
+    val workers: List<Option> = emptyList(),
+    val paidTo: List<Option> = emptyList(),
+    val methods: List<Option> = emptyList(),
+    val receipt: List<Option> = emptyList(),
+    val warnings: Map<String, String> = emptyMap(),
+    val paymentRule: String = "",
+    val paymentRuleUrl: String? = null,
+    val filing: String = "",
+    val disclaimer: String = "",
+)
+
+/** The last days under section 41, worked out by the server. */
+@Serializable
+data class Deadline(
+    val investigationBy: String = "", val investigationByBn: String = "", val investigationLabel: String = "",
+    val settleBy: String = "", val settleByBn: String = "", val settleLabel: String = "",
+    val approximate: Boolean = false, val passed: List<String> = emptyList(), val noteBn: String = "", val actionBn: String = "",
+    val law: LawRef? = null,
+)
+
+@Serializable
+data class LawRef(val label: String = "", val url: String = "")
+
+@Serializable
+data class Legal(val caps: Caps = Caps(), val sources: List<LegalSource> = emptyList(), val laws: Map<String, LawLink> = emptyMap(),
+                 val act: LegalSource? = null, val complaint: DraftForm? = null)
 
 @Serializable
 data class Topic(

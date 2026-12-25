@@ -31,3 +31,9 @@ def test_app_text_is_on_the_website():
 def test_new_texts_never_promise_safety():
     html = (config.ROOT / "frontend" / "index.html").read_text(encoding="utf-8")
     assert "রেকর্ড বদলানো যায় না" not in html and "পরিবর্তন করলে ধরা পড়ে" in html
+
+
+def test_the_apps_own_consent_text_is_the_servers():
+    from app import privacy
+    words = (config.ROOT / "android/app/src/main/java/com/protishruti/app/data/Words.kt").read_text(encoding="utf-8")
+    assert f'Consent(true, "{privacy.CONSENT_VERSION}", "{privacy.WEB_CONSENT_BN}")' in words

@@ -19,8 +19,8 @@
         "ফ্রি ভিসা ও ভিসা কেনাবেচা"
       ],
       "sources": [
+        "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
         "https://www.dhakatribune.com/amp/bangladesh/399203/highest-costs-lowest-returns-bangladeshi",
-        "https://www.dhakatribune.com/bangladesh/399203/highest-costs-lowest-returns-bangladeshi",
         "https://www.thedailystar.net/frontpage/saudi-job-tk-165-lakh-1278076",
         "https://www.thedailystar.net/node/2959876"
       ]
@@ -82,14 +82,20 @@
         "আইনটি কী",
         "ধারা ৩১: মিথ্যা প্রতিশ্রুতি দিয়ে টাকা নেওয়া অপরাধ",
         "ধারা ২৮: ক্ষতিপূরণের মামলা",
-        "ধারা ২২: তথ্য পাওয়ার অধিকার",
+        "ধারা ২২: কর্মসংস্থান চুক্তি",
         "ধারা ২৭: আইনি সহায়তার অধিকার",
         "ধারা ২৯: দেশে ফেরার অধিকার",
-        "অধ্যায় ৩: রিক্রুটিং এজেন্সি ও লাইসেন্স"
+        "অধ্যায় ৩: রিক্রুটিং এজেন্সি ও লাইসেন্স",
+        "ধারা ২৬: তথ্যের অধিকার"
       ],
       "sources": [
-        "https://www.tbsnews.net/node/260497",
-        "https://www.thedailystar.net/node/3391481"
+        "https://bdlaws.minlaw.gov.bd/act-1131/section-43291.html",
+        "https://bdlaws.minlaw.gov.bd/act-1131/section-43298.html",
+        "https://bdlaws.minlaw.gov.bd/act-1131/section-43299.html",
+        "https://bdlaws.minlaw.gov.bd/act-1131/section-43301.html",
+        "https://bdlaws.minlaw.gov.bd/act-1131/section-43302.html",
+        "https://bdlaws.minlaw.gov.bd/act-1131/section-43321.html",
+        "https://www.tbsnews.net/node/260497"
       ]
     },
     {
@@ -138,7 +144,7 @@
       ]
     }
   ],
-  "passages": 28,
+  "passages": 29,
   "contextual": true,
   "generate": false
 }

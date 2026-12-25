@@ -28,7 +28,7 @@ data class Content(
     @Serializable data class Stat(val value: String, val label: String)
     @Serializable data class Help(val title: String, val text: String, val emergency: String, val lanes: List<Lane>, val reality: String)
     @Serializable data class Lane(val title: String, val text: String, val steps: List<Step>)
-    @Serializable data class Step(val title: String, val text: String, val call: CallTo? = null, val tag: String? = null)
+    @Serializable data class Step(val title: String, val text: String, val call: CallTo? = null, val tag: String? = null, val draft: String? = null)
     @Serializable data class CallTo(val number: String, val label: String, val note: String? = null)
     @Serializable data class WhatsApp(val title: String, val text: String, val steps: List<TitleText>, val pilot: String)
     @Serializable data class Safety(val title: String, val text: String, val items: List<TitleText>)

@@ -3,6 +3,16 @@
   "asr_enabled": false,
   "asr_backend": "local",
   "chain_valid": true,
+  "consent": {
+    "required": true,
+    "version": "2026-12-25",
+    "text_bn": "যাচাই করার জন্য আপনার দেওয়া ভয়েস নোট, লেখা ও কাগজের ছবি আমরা ব্যবহার করব। পাসপোর্ট, এনআইডি ও ফোন নম্বর আমাদের সার্ভারেই ঢেকে দেওয়া হয়; ঢাকা কপিটি বিশ্লেষণের জন্য বিদেশে থাকা একটি এআই সেবায় যায়। ফলাফল ৩০ দিন এনক্রিপ্ট করে রাখা হয়, তারপর মুছে যায়। যেকোনো সময় ফলাফলের নিচের “রেকর্ড মুছুন” চাপলে আপনার রেকর্ড মুছে দেওয়া হবে।",
+    "text_en": "To run the check we use the voice note, text and document photos you send. Passport, NID and phone numbers are masked on our own server; the masked copy is analysed by an AI service hosted abroad. Results are kept encrypted for 30 days and then erased. Send \"delete\" at any time to erase your record. If you are 18 or older and agree, reply \"agree\"."
+  },
+  "record_days": 30.0,
+  "features": {
+    "complaint": true
+  },
   "whatsapp_number": null,
   "whatsapp_link": null
 }

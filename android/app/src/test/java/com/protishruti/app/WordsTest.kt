@@ -21,7 +21,7 @@ import org.junit.Test
 import java.io.File
 
 class WordsTest {
-    private val names = legal.caps.namesBn
+    private val names = legalNow.caps.namesBn
 
     @Test fun numbers() {
         assertEquals("১,৬৫,০০০", money(165000.0)); assertEquals("৭৮,৯৯০", money(78990.0)); assertEquals("৫০০", money(500.0))
@@ -104,6 +104,14 @@ class WordsTest {
     }
 
     @Test fun spokenTextHasNoMarks() = assertEquals(listOf("ক খ", "গ"), Speech.spoken("ক [1]খ\n• গ\n(আইনি তথ্য, আইনি পরামর্শ নয়।)"))
+
+    @Test fun capsAreForMen() {
+        assertEquals(165000.0, com.protishruti.app.data.capFor(165000.0, "SA", "male"))
+        assertEquals(0.0, com.protishruti.app.data.capFor(165000.0, "SA", "female_domestic"))
+        assertEquals(listOf(null, null), listOf(com.protishruti.app.data.capFor(1.0, "QA", "female_domestic"), com.protishruti.app.data.capFor(1.0, "SA", "female_other")))
+        assertEquals("2026-12-27", com.protishruti.app.data.isoDate(com.protishruti.app.data.utcTime("2026-12-27")!!))
+        assertEquals("", com.protishruti.app.ui.withoutButtons("<div class=\"actions top\"><button>x</button></div>"))
+    }
 
     @Test fun recordPageLosesItsScriptButton() =
         assertEquals("<main>a</main>", withoutButtons("<main>a<div class=\"actions\"><button onclick=\"print()\">x</button></div></main>"))

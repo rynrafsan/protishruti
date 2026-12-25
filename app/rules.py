@@ -66,6 +66,7 @@ JOB_CATEGORIES = {
     "domestic": ["domestic", "housemaid", "house maid", "driver (house)", "খাদেম", "গৃহকর্মী", "عاملة منزلية", "منزلي"],
     "cleaning": ["cleaner", "cleaning", "ক্লিনার", "পরিচ্ছন্ন", "عامل نظافة", "نظافة"],
     "factory": ["factory", "production", "operator", "ফ্যাক্টরি", "কারখানা", "مصنع", "عامل إنتاج"],
+    "loading": ["loader", "loading", "লোডার", "تحميل", "حمال"],  # before construction: "عامل تحميل" also holds "عامل"
     "construction": ["construction", "mason", "labour", "laborer", "নির্মাণ", "রাজমিস্ত্রি", "بناء", "عامل"],
     "driver": ["driver", "ড্রাইভার", "سائق"],
     "agriculture": ["farm", "agricultur", "plantation", "কৃষি", "زراعة"],

@@ -369,6 +369,36 @@ details.sources ul { margin: 8px 0 0; padding-left: 20px; }
 .tag { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--gold-soft); border: 1px solid rgba(233,217,174,.45); padding: 2px 9px; border-radius: 99px; }
 .reality { margin-top: 18px; padding: 14px 18px; border: 1px dashed rgba(233,217,174,.5); color: #DCE7E1; font-size: 15px; max-width: 56em; }
 
+/* ---------- Complaint draft and deadlines ---------- */
+.complaint { padding: 80px 0; background: var(--sheet); }
+.demo-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 20px; color: var(--muted); font-size: 14.5px; }
+.demo-row a { text-decoration: none; }
+.draft-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 28px; margin-top: 22px; align-items: start; }
+.draft { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); padding: 24px; min-width: 0; }
+.draft h3 { font: 400 24px/1.3 var(--display); color: var(--green-900); margin: 0 0 6px; }
+.draft label { display: block; font-weight: 600; margin: 12px 0 0; min-width: 0; }
+.draft select, .draft input:not([type=checkbox]) { display: block; width: 100%; min-width: 0; min-height: 46px; margin-top: 5px; font: 17px var(--body); color: var(--ink); padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 4px; background: #fff; }
+.draft select:focus, .draft input:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(27,107,83,.18); }
+.draft .two, .payrow { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.payrow { border: 1px dashed var(--line); margin: 18px 0 0; padding: 4px 14px 14px; min-width: 0; }
+.payrow[hidden] { display: none; }
+.payrow legend { font-weight: 700; color: var(--green-600); padding: 0 6px; }
+.draft .tick { display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: 500; }
+.draft .tick input { width: 24px; height: 24px; flex: none; accent-color: var(--green); }
+.draft > .tool { margin-top: 14px; }
+.draft .go { margin-top: 18px; }
+.linked { margin: 0; padding: 10px 14px; background: #EEF5F1; border-left: 3px solid var(--green-600); font-size: 15px; }
+.complaint .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.dates { margin: 18px 0 0; }
+.dates dt { font-size: 14.5px; color: var(--muted); }
+.dates dd { font: 400 25px/1.35 var(--display); margin: 0 0 12px; color: var(--green-900); }
+.dates .late { color: var(--red); }
+#dateOut p { font-size: 14.5px; }
+.pay-warn { margin: 12px 0 0; padding: 10px 14px; background: #FFF1F0; border-left: 3px solid var(--red); font-size: 14.5px; }
+.receipt .row { flex-wrap: wrap; }
+.draft .call { background: var(--green); color: #fff; }
+a.tool { text-decoration: none; }
+
 /* Law inside a result */
 .law { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; border-top: 1px dashed var(--line); }
 .law div { padding-top: 10px; }
@@ -383,6 +413,7 @@ details.sources ul { margin: 8px 0 0; padding-left: 20px; }
   .why-grid, .calc { grid-template-columns: 1fr; }
   .statutes { grid-template-columns: 1fr 1fr; }
   .lanes { grid-template-columns: 1fr; gap: 28px; }
+  .draft-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .statutes { grid-template-columns: 1fr; }
@@ -395,6 +426,8 @@ details.sources ul { margin: 8px 0 0; padding-left: 20px; }
   .law { grid-template-columns: 1fr; }
   .law div + div { padding-left: 0; border-left: 0; margin-left: 0; }
   .calc { padding: 18px; }
+  .draft { padding: 18px 16px; }
+  .draft .two, .payrow { grid-template-columns: 1fr; }
   .wayout-head { grid-template-columns: 1fr; }
 }
 
@@ -616,6 +649,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
       <li><a class="sec" href="#fees">খরচের হিসাব</a></li>
       <li><a class="sec" href="#ask">প্রশ্ন করুন</a></li>
       <li><a class="sec" href="#wayout">বের হওয়ার পথ</a></li>
+      <li><a class="sec" href="#complaint">অভিযোগের খসড়া</a></li>
       <li><a class="sec" href="#whatsapp">WhatsApp</a></li>
       <li><a class="sec" href="#safety">নিরাপত্তা</a></li>
     </ul>
@@ -911,17 +945,24 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
           <p>দেশ আর টাকার পরিমাণ দিন, সরকার-নির্ধারিত সর্বোচ্চ খরচের সাথে মিলিয়ে দেখুন। <span class="en">Compare what you're asked to pay with the government cap.</span></p>
           <label for="feeCountry">কোন দেশে যাচ্ছেন?</label>
           <select id="feeCountry"></select>
+          <label for="feeWorker">কে যাচ্ছেন?</label>
+          <select id="feeWorker"><option value="male">পুরুষ কর্মী</option><option value="female_domestic">নারী, গৃহকর্মীর কাজে</option><option value="female_other">নারী, অন্য কাজে</option></select>
           <label for="feeAmount">মোট কত টাকা চাওয়া হয়েছে বা দিয়েছেন?</label>
           <input id="feeAmount" inputmode="numeric" autocomplete="off" placeholder="যেমন ৪০০০০০">
           <div class="quick" aria-label="দ্রুত পরিমাণ">
             <button type="button" data-amt="100000">১ লাখ</button><button type="button" data-amt="200000">২ লাখ</button><button type="button" data-amt="300000">৩ লাখ</button><button type="button" data-amt="400000">৪ লাখ</button><button type="button" data-amt="600000">৬ লাখ</button>
           </div>
+          <label for="feeMethod">টাকা কীভাবে দিয়েছেন বা দেবেন?</label>
+          <select id="feeMethod" data-opts="methods"></select>
+          <label for="feeReceipt">রসিদ আছে?</label>
+          <select id="feeReceipt" data-opts="receipt"></select>
         </div>
         <div class="meter-wrap" aria-live="polite">
           <div class="meter"><div class="fill" id="feeFill"></div><div class="cap" id="feeCap"><span id="feeCapLabel"></span></div></div>
           <p class="calc-out" id="feeOut">টাকার পরিমাণ দিন</p>
           <p class="calc-note" id="feeNote">সীমার মধ্যে থাকলেও প্রতিটি টাকার রসিদ নিন।</p>
           <p class="calc-special" id="feeSpecial" hidden></p>
+          <div class="pay-warn" id="feeWarn" hidden></div>
           <p class="calc-note" id="feeSrc"></p>
         </div>
       </div>
@@ -996,7 +1037,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
           <ol>
             <li><b>আর টাকা দেবেন না, প্রমাণ রাখুন</b><p>রসিদ, ভয়েস নোট, ভিসার ছবি আর প্রতিশ্রুতি রেকর্ড সংরক্ষণ করুন।</p><span class="tag">প্রতিশ্রুতি রেকর্ড = তারিখসহ প্রমাণ</span></li>
             <li><b>প্রবাসবন্ধু কল সেন্টারে ফোন করুন</b><p>সরকারি, বিনা খরচে, ২৪ ঘণ্টা খোলা।</p><a class="call" href="tel:16135">১৬১৩৫ <small>টোল ফ্রি</small></a></li>
-            <li><b>বিএমইটি-তে অভিযোগ করুন</b><p>বিএমইটি বা আপনার জেলার জনশক্তি অফিসে (DEMO) অভিযোগ দিলে সালিশে টাকা ফেরত বা ক্ষতিপূরণ পাওয়া যায়।</p><span class="tag">অভিযোগের খসড়া: শিগগির আসছে</span></li>
+            <li><b>বিএমইটি-তে অভিযোগ করুন</b><p>বিএমইটি বা আপনার জেলার জনশক্তি অফিসে (DEMO) অভিযোগ দিলে সালিশে টাকা ফেরত বা ক্ষতিপূরণ পাওয়া যেতে পারে।</p><a class="call" href="#complaint">অভিযোগের খসড়া বানান</a></li>
             <li><b>বিনা খরচে আইনি সহায়তা নিন</b><p>সরকারি লিগ্যাল এইড মামলা করতে সাহায্য করে (অভিবাসী আইন ২০১৩, ধারা ২৮ ও ৩১)।</p><a class="call" href="tel:16699">১৬৬৯৯ <small>লিগ্যাল এইড</small></a></li>
           </ol>
         </div>
@@ -1012,6 +1053,61 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
         </div>
       </div>
       <p class="reality"><b>সৎভাবে বলি:</b> বিএমইটি-র সালিশে সাধারণত অন্তত চার মাস লাগে, আর ক্ষতিপূরণ অনেক সময় দাবির চেয়ে কম হয়। তাই শুরু থেকেই প্রমাণ রাখা সবচেয়ে জরুরি, আর সেখানেই প্রতিশ্রুতি কাজে লাগে। <span class="en" style="display:inline;color:#A9C6B9">Arbitration usually takes at least four months and awards are often small, so evidence from day one matters most.</span></p>
+    </div>
+  </section>
+
+  <section class="complaint" id="complaint">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>অভিযোগের খসড়া বানান</h2>
+        <p>যাচাইয়ের রেকর্ড আর কয়টি প্রশ্নের উত্তর থেকে একটি বাংলা অভিযোগ তৈরি হবে। প্রিন্ট করে বা PDF করে নিজে জমা দেবেন। যা জানা নেই, খালি রাখুন। <span class="en" style="display:inline">A Bangla complaint to print, check and file yourself. We never send it.</span></p>
+      </div>
+      <div class="demo-row"><a class="tool primary" href="/complaint/demo" target="_blank" rel="noopener">নমুনা অভিযোগ দেখুন</a><span>বানানো ঘটনা, দেখার জন্য</span></div>
+      <div class="draft-grid">
+        <form class="draft" id="draftForm" action="/api/complaint" method="post" target="_blank" rel="noopener">
+          <p class="linked" id="draftRecord">এখনো কোনো যাচাইয়ের রেকর্ড নেই। আগে <a href="#check">যাচাই করলে</a> অমিলগুলো খসড়ায় আসবে।</p>
+          <input type="hidden" name="record_id" id="draftId">
+          <div class="two">
+            <label>কোন দেশ<select name="country" id="draftCountry"></select></label>
+            <label>কর্মী<select name="worker" id="draftWorker" data-opts="workers"></select></label>
+          </div>
+            <fieldset class="payrow"><legend>প্রথম টাকা দেওয়া</legend>
+              <label>কত টাকা<input name="amount" inputmode="numeric" autocomplete="off" placeholder="যেমন ৪৫০০০০"></label>
+              <label>কবে<input name="date" type="date"></label>
+              <label>কাকে<select name="paid_to" data-opts="paid_to"></select></label>
+              <label>কীভাবে<select name="method" data-opts="methods"></select></label>
+              <label>রসিদ<select name="receipt" data-opts="receipt"></select></label>
+            </fieldset>
+            <fieldset class="payrow" hidden><legend>দ্বিতীয় টাকা দেওয়া</legend>
+              <label>কত টাকা<input name="amount" inputmode="numeric" autocomplete="off" placeholder="যেমন ৪৫০০০০"></label>
+              <label>কবে<input name="date" type="date"></label>
+              <label>কাকে<select name="paid_to" data-opts="paid_to"></select></label>
+              <label>কীভাবে<select name="method" data-opts="methods"></select></label>
+              <label>রসিদ<select name="receipt" data-opts="receipt"></select></label>
+            </fieldset>
+            <fieldset class="payrow" hidden><legend>তৃতীয় টাকা দেওয়া</legend>
+              <label>কত টাকা<input name="amount" inputmode="numeric" autocomplete="off" placeholder="যেমন ৪৫০০০০"></label>
+              <label>কবে<input name="date" type="date"></label>
+              <label>কাকে<select name="paid_to" data-opts="paid_to"></select></label>
+              <label>কীভাবে<select name="method" data-opts="methods"></select></label>
+              <label>রসিদ<select name="receipt" data-opts="receipt"></select></label>
+            </fieldset>
+          <button type="button" class="tool" id="morePay">আরেকবার টাকা দিয়েছি</button>
+          <label class="tick"><input type="checkbox" name="papers_held" value="true"><span>পাসপোর্ট বা কাগজপত্র আটকে রেখেছে</span></label>
+          <label class="tick"><input type="checkbox" name="abroad" value="true"><span>কর্মী এখন বিদেশে আছেন</span></label>
+          <button class="go" type="submit">খসড়া তৈরি করুন</button>
+          <p class="fine">নাম, ফোন আর পরিচয় নম্বর এখানে চাই না। প্রিন্ট করার পর হাতে লিখবেন। এই ফর্মের কিছুই আমরা রাখি না।</p>
+        </form>
+        <form class="draft" id="dateForm">
+          <h3>অভিযোগের পর কত দিন?</h3>
+          <p>অভিযোগ জমা হওয়ার তারিখ দিন। আইনের ৪১ ধারার শেষ দিনগুলো দেখুন।</p>
+          <label>অভিযোগ জমা হওয়ার তারিখ<input type="date" id="gotOn" required></label>
+          <label>তদন্ত শেষ হওয়ার তারিখ (জানা থাকলে)<input type="date" id="endedOn"></label>
+          <button class="tool primary" type="submit">শেষ দিন দেখুন</button>
+          <div id="dateOut" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <p class="fine" id="draftFiling"></p>
     </div>
   </section>
 
@@ -1278,8 +1374,19 @@ const toNum = v => Number(String(v).replace(/[০-৯]/g, d => '০১২৩৪�
 let CAPS = null;
 function feeUpdate() {
   if (!CAPS) return;
-  const code = $('feeCountry').value, cap = CAPS.caps_bdt[code], paid = toNum($('feeAmount').value);
-  const max = Math.max(cap * 1.15, paid * 1.05);
+  feeWarn();
+  const code = $('feeCountry').value, who = $('feeWorker').value, paid = toNum($('feeAmount').value);
+  const zero = who === 'female_domestic' && code === 'SA', unknown = who !== 'male' && !zero;
+  document.querySelector('.meter').hidden = unknown;
+  $('feeSpecial').hidden = !unknown && !(CAPS.special || {})[code];
+  if (unknown) {  // the 2017 order's caps are for male workers
+    $('feeOut').className = 'calc-out'; $('feeOut').textContent = 'সরকারি সীমা পাওয়া যায়নি';
+    $('feeNote').textContent = 'নারী কর্মীর এই কাজের জন্য কোনো সরকারি খরচের সীমা আমরা পাইনি, তাই হিসাব করা হয়নি। ১৬১৩৫ নম্বরে ফোন করে জেনে নিন।';
+    $('feeSpecial').hidden = true;
+    return;
+  }
+  const cap = zero ? 0 : CAPS.caps_bdt[code];
+  const max = Math.max(cap * 1.15, paid * 1.05) || 1;
   $('feeCap').style.left = (cap / max * 100) + '%';
   $('feeCapLabel').textContent = 'সরকারি সীমা ' + bnMoney(cap);
   $('feeFill').style.width = (paid / max * 100) + '%';
@@ -1288,7 +1395,7 @@ function feeUpdate() {
   if (!paid) { out.className = 'calc-out'; out.textContent = 'টাকার পরিমাণ দিন'; }
   else if (paid > cap) {
     out.className = 'calc-out over';
-    out.textContent = `সীমার চেয়ে ${bnMoney(paid - cap)} টাকা বেশি (${bn((paid / cap).toFixed(1))} গুণ)`;
+    out.textContent = `সীমার চেয়ে ${bnMoney(paid - cap)} টাকা বেশি${cap ? ` (${bn((paid / cap).toFixed(1))} গুণ)` : ''}`;
   } else { out.className = 'calc-out ok'; out.textContent = 'সরকারি সীমার মধ্যে আছে'; }
   $('feeNote').textContent = paid > cap
     ? 'বেশি টাকা নেওয়ার অভিযোগ বিএমইটি-তে করা যায়। রসিদ চান, প্রমাণ রাখুন, প্রবাসবন্ধু ১৬১৩৫-এ ফোন করুন।'
@@ -1296,9 +1403,17 @@ function feeUpdate() {
   const sp = (CAPS.special || {})[code];
   $('feeSpecial').hidden = !sp; $('feeSpecial').textContent = sp || '';
 }
+/* Same payment warnings as the complaint draft; the words come from the server (app/complaint.py) */
+function feeWarn() {
+  if (!DRAFT) return;
+  const hits = [DRAFT.warnings[$('feeMethod').value], $('feeReceipt').value === 'no' ? DRAFT.warnings.no_receipt : ''].filter(Boolean);
+  $('feeWarn').hidden = !hits.length;
+  $('feeWarn').innerHTML = `<b>${hits.map(esc).join(' ')}</b><br>${esc(DRAFT.payment_rule)} <a href="${esc(DRAFT.payment_rule_url)}" target="_blank" rel="noopener">সরকারি নোটিশ</a>`;
+}
 fetch('/api/legal').then(r => r.ok ? r.json() : null).then(d => {
   if (!d) return;
   CAPS = d.caps;
+  draftSetup(d);
   $('feeCountry').innerHTML = Object.keys(CAPS.caps_bdt).map(c =>
     `<option value="${c}">${esc(CAPS.names_bn[c] || c)}: সীমা ${bnMoney(CAPS.caps_bdt[c])} টাকা</option>`).join('');
   $('feeSrc').innerHTML = `সূত্র: <a href="${esc(CAPS.official_url)}" target="_blank" rel="noopener">বিএমইটির নোটিশ, ${esc(CAPS.source_date_bn)}</a>। সর্বশেষ যাচাই: ${esc(CAPS.verified_bn)}। সীমাটি পুরুষ কর্মীর জন্য। আইনজীবীর যাচাই বাকি।`;
@@ -1310,7 +1425,7 @@ fetch('/api/legal').then(r => r.ok ? r.json() : null).then(d => {
   $('legalSources').innerHTML = d.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('');
   feeUpdate();
 }).catch(() => {});
-$('feeCountry').addEventListener('change', feeUpdate);
+['feeCountry', 'feeWorker', 'feeMethod', 'feeReceipt'].forEach(id => $(id).addEventListener('change', feeUpdate));
 $('feeAmount').addEventListener('input', feeUpdate);
 document.querySelectorAll('[data-amt]').forEach(b => b.addEventListener('click', () => { $('feeAmount').value = b.dataset.amt; feeUpdate(); }));
 
@@ -1504,6 +1619,53 @@ $('askMic').addEventListener('click', async () => {
   } catch { $('askStatus').innerHTML = '<span class="err">মাইক্রোফোন চালু করা যায়নি। ব্রাউজারে মাইকের অনুমতি দিন, বা লিখে প্রশ্ন করুন।</span>'; }
 });
 
+/* ---------- Complaint draft and section 41 dates ---------- */
+let lastCheck = null, DRAFT = null;
+function draftSetup(d) {
+  DRAFT = d.complaint;
+  $('complaint').hidden = !DRAFT;
+  document.querySelectorAll('[href="#complaint"]').forEach(a => { a.hidden = !DRAFT; if (a.closest('li') && a.classList.contains('sec')) a.closest('li').hidden = !DRAFT; });
+  if (!DRAFT) return;
+  document.querySelectorAll('[data-opts]').forEach(s => {
+    s.innerHTML = '<option value="">জানা নেই</option>' + DRAFT[s.dataset.opts].map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+  });
+  $('draftCountry').innerHTML = '<option value="">জানা নেই</option>' + Object.entries(d.caps.names_bn).map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
+  $('draftFiling').textContent = DRAFT.filing + ' ' + DRAFT.disclaimer;
+}
+function draftFrom(d) {
+  lastCheck = d;
+  $('draftId').value = d && d.record_id || '';
+  $('draftRecord').innerHTML = d && d.record_id ? `আপনার যাচাইয়ের রেকর্ড <b>${esc(d.record_id)}</b> থেকে অমিলগুলো খসড়ায় আসবে।`
+    : 'এখনো কোনো যাচাইয়ের রেকর্ড নেই। আগে <a href="#check">যাচাই করলে</a> অমিলগুলো খসড়ায় আসবে।';
+  if (!d) return;
+  const p = d.promise || {};
+  if (p.country && CAPS && CAPS.names_bn[p.country]) $('draftCountry').value = p.country;
+  document.querySelectorAll('.payrow').forEach((row, i) => {
+    const fee = (p.fees_paid || [])[i];
+    if (fee && fee.amount_bdt) { row.hidden = false; row.querySelector('[name=amount]').value = bn(Math.round(fee.amount_bdt)); }
+  });
+}
+$('morePay').addEventListener('click', () => {
+  const next = document.querySelector('.payrow[hidden]');
+  if (next) { next.hidden = false; next.querySelector('input').focus(); }
+  $('morePay').hidden = !document.querySelector('.payrow[hidden]');
+});
+$('dateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = new URLSearchParams({ received: $('gotOn').value, ended: $('endedOn').value }), out = $('dateOut');
+  out.textContent = 'হিসাব হচ্ছে…';
+  try {
+    const r = await fetch('/api/deadline?' + q), d = await r.json();
+    if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : '');
+    const late = k => d.passed.includes(k) ? ' class="late"' : '', about = d.approximate ? ' (আনুমানিক)' : '';
+    out.innerHTML = `<dl class="dates"><dt>${esc(d.investigation_label)}</dt><dd${late('investigation')}>${esc(d.investigation_by_bn)}${about}</dd>
+      <dt>${esc(d.settle_label)}</dt><dd${late('settlement')}>${esc(d.settle_by_bn)}${about}</dd></dl>
+      <a class="tool" href="/api/deadline.ics?${esc(q.toString())}">ক্যালেন্ডারে রাখুন</a>
+      <p>${esc(d.note_bn)} <a href="${esc(d.law.url)}" target="_blank" rel="noopener">${esc(d.law.label)}</a></p>
+      <p><b>${esc(d.action_bn)}</b></p><a class="call" href="tel:16135">১৬১৩৫</a> <a class="call" href="tel:16699">১৬৬৯৯</a>`;
+  } catch (err) { out.textContent = (err instanceof TypeError ? '' : err.message) || 'এখন হিসাব করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা ১৬১৩৫ নম্বরে ফোন করুন।'; }
+});
+
 /* From a check result: one tap asks about that warning */
 function askForFlag(fl, d) {
   const p = d.promise || {}, name = CAPS && p.country ? CAPS.names_bn[p.country] : '';
@@ -1570,12 +1732,14 @@ function render(d) {
 
   $('explain').textContent = d.explanation_bn;
   $('notchecked').innerHTML = d.not_checked.map(x => `<li>${esc(x)}</li>`).join('');
+  draftFrom(d);
   $('record').innerHTML = d.record_id ? `
     <h4>প্রতিশ্রুতি রেকর্ড</h4>
     <span class="rid">${esc(d.record_id)}</span>
     <code id="hashText">SHA-256 ${esc(d.record_hash)}</code>
     <div class="row">
       <a class="tool primary" href="/api/records/${esc(d.record_id)}" target="_blank" rel="noopener">রেকর্ড খুলুন ও প্রিন্ট করুন</a>
+      ${DRAFT ? '<a class="tool primary" href="#complaint">অভিযোগের খসড়া বানান</a>' : ''}
       <button type="button" class="tool" id="copyHash">হ্যাশ কপি করুন</button>
       <button type="button" class="tool" id="again">আরেকটি যাচাই</button>
       <button type="button" class="tool" id="erase">রেকর্ড মুছুন</button>
@@ -1586,6 +1750,7 @@ function render(d) {
   $('erase')?.addEventListener('click', async () => {
     if (!confirm('রেকর্ডটি মুছলে আর ফেরত আনা যাবে না। মুছবেন?')) return;
     const res = await fetch('/api/records/' + encodeURIComponent(d.record_id), { method: 'DELETE' }).catch(() => null);
+    if (res && res.ok) draftFrom(null);
     $('record').innerHTML = res && res.ok ? '<h4>রেকর্ড মুছে দেওয়া হয়েছে</h4>' : $('record').innerHTML + '<p class="err">মোছা যায়নি। আবার চেষ্টা করুন।</p>';
   });
   $('again')?.addEventListener('click', () => {

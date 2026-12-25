@@ -1,0 +1,4 @@
+{
+  "_note": "Government holidays, used only to count the 30 working days of section 41 (app/complaint.py). Fridays and Saturdays are skipped by code; do not list them. Add a year only from the official holiday list of the Ministry of Public Administration (mopa.gov.bd), after a person has read it. A year with no list here is shown to the worker as an approximate date.",
+  "years": {}
+}

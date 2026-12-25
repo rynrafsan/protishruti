@@ -24,6 +24,10 @@ class Store(context: Context) {
     val topics: Flow<Topics?> = cached(TOPICS, Topics.serializer())
     val history: Flow<List<HistoryEntry>> = data.data.map { read(it) }.distinctUntilChanged()
 
+    /** The version of the consent text the worker agreed to, or null. */
+    val consent: Flow<String?> = data.data.map { it[CONSENT] }.distinctUntilChanged()
+    suspend fun setConsent(version: String?) { data.edit { if (version == null) it.remove(CONSENT) else it[CONSENT] = version } }
+
     suspend fun acceptNotice() { data.edit { it[NOTICE] = true } }
     suspend fun saveLegal(json: String) = saveIfValid(LEGAL, Legal.serializer(), json)
     suspend fun saveTopics(json: String) = saveIfValid(TOPICS, Topics.serializer(), json)
@@ -52,6 +56,7 @@ class Store(context: Context) {
     private companion object {
         val NOTICE = booleanPreferencesKey("notice_seen")
         val LEGAL = stringPreferencesKey("legal")
+        val CONSENT = stringPreferencesKey("consent")
         val TOPICS = stringPreferencesKey("topics")
         val HISTORY = stringPreferencesKey("history")
         val LIST = ListSerializer(HistoryEntry.serializer())

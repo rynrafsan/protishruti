@@ -7,9 +7,12 @@ import androidx.lifecycle.viewModelScope
 import com.protishruti.app.data.ApiException
 import com.protishruti.app.data.ApiJson
 import com.protishruti.app.data.Attachment
+import com.protishruti.app.data.BUNDLED_CONSENT
+import com.protishruti.app.data.Consent
 import com.protishruti.app.data.FileKind
 import com.protishruti.app.data.ImportException
 import com.protishruti.app.data.ImportProblem
+import com.protishruti.app.data.Problem
 import com.protishruti.app.data.PublicConfig
 import com.protishruti.app.data.words
 import kotlinx.coroutines.Job
@@ -17,16 +20,21 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
-enum class Screen { HOME, CHECK, ASK, RIGHTS, HELP, RESULT, RECORD, FEES, CHANNELS, HISTORY, SAFETY, SHARED;
+enum class Screen { HOME, CHECK, ASK, RIGHTS, HELP, RESULT, RECORD, FEES, CHANNELS, HISTORY, SAFETY, SHARED, COMPLAINT, DRAFT;
     val isTab get() = ordinal <= HELP.ordinal
 }
 
 enum class ServerState { CONNECTING, WAKING, READY, UNREACHABLE }
+
+/** What a complaint draft starts from. */
+@Serializable
+data class DraftSource(val recordId: String = "", val country: String = "", val amounts: List<Double> = emptyList())
 
 /** Something shared from another app, waiting for the worker's decision. */
 @Serializable
@@ -59,6 +67,29 @@ class AppModel(app: Application, private val saved: SavedStateHandle) : AndroidV
     fun push(screen: Screen) {
         if (stack.value.last() != screen.name) saved["stack"] = ArrayList(stack.value.filter { it != screen.name } + screen.name)
     }
+
+    // ---- complaint draft ----
+    /** The check whose mismatches go into the draft: record, country and amounts. Null: no check was made. */
+    val draftFrom: StateFlow<DraftSource> = saved.getStateFlow("draftFrom", "").map { json ->
+        if (json.isEmpty()) DraftSource() else ApiJson.decodeFromString(DraftSource.serializer(), json)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, DraftSource())
+    /** What was filled in, as sent; empty for the sample complaint. */
+    val draft: StateFlow<ArrayList<String>> = saved.getStateFlow("draft", arrayListOf<String>())
+
+    fun openComplaint(from: DraftSource = DraftSource()) {
+        saved["draftFrom"] = ApiJson.encodeToString(DraftSource.serializer(), from)
+        open(Screen.COMPLAINT)
+    }
+
+    fun openDraft(fields: List<Pair<String, String>>) {
+        saved["draft"] = ArrayList(fields.flatMap { listOf(it.first, it.second) })
+        open(Screen.DRAFT)
+    }
+
+    suspend fun draftHtml(fields: List<String>) =
+        if (fields.isEmpty()) api.sampleComplaintHtml() else api.complaintHtml(fields.chunked(2).map { it[0] to it[1] })
+
+    suspend fun deadline(received: String, ended: String) = api.deadline(received, ended)
 
     fun openRecord(id: String) { saved["record"] = id; open(Screen.RECORD) }
     fun back() { if (stack.value.size > 1) saved["stack"] = ArrayList(stack.value.dropLast(1)) }
@@ -96,6 +127,23 @@ class AppModel(app: Application, private val saved: SavedStateHandle) : AndroidV
     val legal = store.legal.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val topics = store.topics.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val history = store.history.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val consent = store.consent.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** The text to agree to, or null when this server does not ask. Before the server answers, the app's own copy. */
+    fun consentNeeded(): Consent? = when (val c = _config.value) {
+        null -> BUNDLED_CONSENT
+        else -> c.consent?.takeIf { it.required }
+    }?.takeIf { it.version != consent.value }
+
+    fun setConsent(version: String?, then: () -> Unit = {}) { viewModelScope.launch { store.setConsent(version); then() } }
+
+    /** Destroys the record on the server and takes it off the list. False: try again. */
+    suspend fun eraseRecord(id: String): Boolean {
+        try { api.deleteRecord(id) } catch (e: ApiException) { if (e.problem != Problem.NOT_FOUND) return false }
+        store.deleteHistory(id)
+        return true
+    }
 
     fun acceptNotice() { viewModelScope.launch { store.acceptNotice() } }
     fun deleteHistory(id: String) { viewModelScope.launch { store.deleteHistory(id) } }

@@ -24,6 +24,10 @@ import com.protishruti.app.ui.CheckActions
 import com.protishruti.app.ui.CheckScreen
 import com.protishruti.app.ui.FeesScreen
 import com.protishruti.app.ui.Frame
+import com.protishruti.app.ui.ComplaintScreen
+import com.protishruti.app.ui.ConsentDialog
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.protishruti.app.ui.HelpScreen
 import com.protishruti.app.ui.HistoryScreen
 import com.protishruti.app.ui.HomeScreen
@@ -104,9 +108,20 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
     val busy by check.busy.collectAsStateWithLifecycle()
     LaunchedEffect(busy) { keepAwake(busy == Busy.CHECKING || busy == Busy.RECORDING) }
 
+    // nothing recorded or photographed leaves the phone before the worker has agreed
+    var waiting by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val agreed by app.consent.collectAsStateWithLifecycle()
+    fun afterConsent(action: () -> Unit) { if (app.consentNeeded() == null) action() else waiting = action }
+    waiting?.let { action ->
+        val text = app.consentNeeded()
+        if (text == null) LaunchedEffect(Unit) { waiting = null }
+        else ConsentDialog(text, onAgree = { waiting = null; app.setConsent(text.version, action) }, onClose = { waiting = null })
+    }
+    val complaint: (() -> Unit)? = if (legal?.complaint != null) ({ app.openComplaint(result.draftSource()) }) else null
+
     Frame(screen, screens.size > 1, app::back, app::open) {
         when (screen) {
-            Screen.HOME -> HomeScreen(content, server, app::connect, app::open, lastResult)
+            Screen.HOME -> HomeScreen(content, server, app::connect, app::open, lastResult, complaint)
             Screen.CHECK -> {
                 val form by check.form.collectAsStateWithLifecycle()
                 val seconds by check.seconds.collectAsStateWithLifecycle()
@@ -114,8 +129,8 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
                 val playing by check.player.playing.collectAsStateWithLifecycle()
                 val actions = remember {
                     CheckActions(check::setTranscript, check::useSample, check::startRecording, check::stopRecording, check::microphoneRefused, check::pickAudio,
-                        { check.form.value.audio?.let { check.player.toggle(it.path) } }, check::removeAudio, check::transcribe, check::addFiles, check::addPhoto,
-                        check::remove, { check.check { app.open(Screen.RESULT) } }, check::cancel, check::noCamera)
+                        { check.form.value.audio?.let { check.player.toggle(it.path) } }, check::removeAudio, { afterConsent(check::transcribe) }, check::addFiles, check::addPhoto,
+                        check::remove, { afterConsent { check.check { app.open(Screen.RESULT) } } }, check::cancel, check::noCamera)
                 }
                 CheckScreen(content, form, busy, seconds, message, playing, config, actions, lastResult)
             }
@@ -123,12 +138,12 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
                 result?.let { r ->
                     ResultScreen(r, content, names, BuildConfig.BASE_URL, speaking, onSpeak,
                         onAsk = { app.push(Screen.ASK); ask.ask(it) }, onHelp = { app.push(Screen.HELP) }, onRecord = app::openRecord,
-                        onAgain = { app.open(Screen.CHECK) })
+                        onAgain = { app.open(Screen.CHECK) }, recordDays = config?.recordDays, onErase = config?.recordDays?.let { app::eraseRecord }, onComplaint = complaint)
                 } ?: LaunchedEffect(Unit) { app.open(Screen.CHECK) }
             }
             Screen.RECORD -> {
                 val id by app.recordId.collectAsStateWithLifecycle()
-                id?.let { RecordScreen(it, BuildConfig.BASE_URL, app::recordHtml) }
+                id?.let { RecordScreen(it, BuildConfig.BASE_URL, load = app::recordHtml) }
             }
             Screen.ASK -> {
                 val question by ask.question.collectAsStateWithLifecycle()
@@ -137,16 +152,27 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
                 val answer by ask.answer.collectAsStateWithLifecycle()
                 val topics by app.topics.collectAsStateWithLifecycle()
                 AskScreen(content, question, asking, message, answer, topics?.topics.orEmpty(), config?.asrEnabled != false, names, speaking, onSpeak,
-                    ask::setQuestion, ask::ask, ask::startRecording, ask::stopRecording, ask::microphoneRefused, ask::cancel, app::connect)
+                    ask::setQuestion, ask::ask, { afterConsent(ask::startRecording) }, ask::stopRecording, ask::microphoneRefused, ask::cancel, app::connect)
             }
             Screen.RIGHTS -> RightsScreen(content, legal, { app.open(Screen.FEES) }, { app.open(Screen.HELP) })
             Screen.FEES -> FeesScreen(content, legal, app::connect)
-            Screen.HELP -> HelpScreen(content)
+            Screen.HELP -> HelpScreen(content, complaint)
             Screen.CHANNELS -> ChannelsScreen(content, config)
-            Screen.SAFETY -> SafetyScreen(content, config, server, BuildConfig.BASE_URL, BuildConfig.VERSION_NAME)
+            Screen.SAFETY -> SafetyScreen(content, config, server, BuildConfig.BASE_URL, BuildConfig.VERSION_NAME,
+                if (agreed != null) ({ app.setConsent(null) }) else null)
             Screen.HISTORY -> {
                 val history by app.history.collectAsStateWithLifecycle()
-                HistoryScreen(history, app::openRecord, app::deleteHistory, app::clearHistory) { app.open(Screen.CHECK) }
+                HistoryScreen(history, app::openRecord, app::deleteHistory, app::clearHistory, { app.open(Screen.CHECK) },
+                    onErase = config?.recordDays?.let { app::eraseRecord },
+                    onDraft = if (legal?.complaint != null) ({ id -> app.openComplaint(DraftSource(id)) }) else null)
+            }
+            Screen.COMPLAINT -> {
+                val from by app.draftFrom.collectAsStateWithLifecycle()
+                ComplaintScreen(legal, from, app::openDraft, { app.openDraft(emptyList()) }, app::deadline, { app.open(Screen.CHECK) })
+            }
+            Screen.DRAFT -> {
+                val fields by app.draft.collectAsStateWithLifecycle()
+                RecordScreen("complaint", BuildConfig.BASE_URL, "খসড়া তৈরি হচ্ছে…") { app.draftHtml(fields) }
             }
             Screen.SHARED -> {
                 val inbox by app.inbox.collectAsStateWithLifecycle()
@@ -157,3 +183,7 @@ private fun MainActivity.Root(app: AppModel, check: CheckModel, ask: AskModel) {
         }
     }
 }
+
+/** What the last check says about the complaint: its record, country and the amounts paid. */
+private fun com.protishruti.app.data.CheckResult?.draftSource() =
+    if (this?.recordId == null) DraftSource() else DraftSource(recordId, promise.country.orEmpty(), promise.feesPaid.mapNotNull { it.amountBdt })

@@ -37,6 +37,7 @@ JOB_WORDS = {
     "construction worker": ["নির্মাণ", "construction"],
     "domestic worker": ["বাসাবাড়ি", "গৃহকর্মী", "housemaid"],
     "hotel worker": ["হোটেল", "রেস্টুরেন্ট", "hotel"],
+    "loader": ["লোডার", "loader"],
 }
 
 

@@ -218,6 +218,32 @@ def verify_chain() -> bool:
 SEVERITY_BN = {"critical": "গুরুতর", "warning": "সতর্কতা", "info": "তথ্য"}
 
 
+FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@500&family=Tiro+Bangla&display=swap" rel="stylesheet">"""
+STYLE = """:root{--green:#0E4B3B;--paper:#F7F9F6;--ink:#1F2D28;--muted:#5B6B65;--line:#CFD9D3;--red:#C0262D;--violet:#5D3A9B;--gold:#C8A456}
+*{box-sizing:border-box}body{margin:0;background:#E9EFEB;color:var(--ink);font:16px/1.65 'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}
+.sheet{max-width:860px;margin:24px auto;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
+.sheet::after{content:'PROTOTYPE · SYNTHETIC DATA';position:absolute;top:42%;left:-10%;right:-10%;text-align:center;transform:rotate(-18deg);
+font:700 64px/1 'Hind Siliguri',sans-serif;color:rgba(192,38,45,.07);pointer-events:none}
+header{background:var(--green);color:#fff;padding:22px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+header .logo{flex:none;align-self:center;border-radius:11px;box-shadow:0 0 0 1px rgba(200,164,86,.45)}header h1{font:400 30px/1.2 'Tiro Bangla',serif;margin:0}header p{margin:2px 0 0;color:#cfe1d8;font-size:14px}
+.id{font:500 13px/1.4 'IBM Plex Mono',monospace;color:var(--gold);text-align:right}
+main{padding:8px 28px 28px}h2{font:400 21px/1.3 'Tiro Bangla',serif;margin:26px 0 10px;color:var(--green)}
+.note{background:#fff;border:1px dashed var(--red);color:var(--red);padding:8px 12px;font-size:14px;margin-top:18px}
+.flag{display:grid;grid-template-columns:96px 1fr;gap:14px;border-left:5px solid var(--line);background:#fff;padding:12px 14px;margin:10px 0}
+.flag.critical{border-color:var(--red)}.flag.warning{border-color:var(--violet)}.flag.info{border-color:var(--green)}
+.sev{font-weight:700}.critical .sev{color:var(--red)}.warning .sev{color:var(--violet)}.info .sev{color:var(--green)}
+.sev small{display:block;font:500 12px 'IBM Plex Mono',monospace;color:var(--muted)}.en{color:var(--muted);font-size:14px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:8px 0 0;font-size:14px}dt{color:var(--muted)}dd{margin:0}
+blockquote{margin:0;padding:10px 14px;border-left:3px solid var(--gold);background:#fff}
+pre{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(--line);padding:14px;margin:0}
+ul{padding-left:20px}li code,.hash code{display:block;font:500 12px/1.5 'IBM Plex Mono',monospace;word-break:break-all;color:var(--muted)}
+.hash{border-top:2px dashed var(--line);margin-top:26px;padding-top:14px}
+.actions{margin-top:18px}button{font:600 15px 'Hind Siliguri',sans-serif;background:var(--green);color:#fff;border:0;padding:10px 18px;cursor:pointer}
+@media print{body{background:#fff}.sheet{margin:0;border:0}.actions{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:560px){header,main{padding-left:16px;padding-right:16px}.flag{grid-template-columns:1fr}}"""
+
+
 def render_html(record_id: str) -> str:
     """Printable record page, styled like the main site (and fine on paper)."""
     body = load(record_id)
@@ -242,31 +268,9 @@ def render_html(record_id: str) -> str:
     return f"""<!doctype html><html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>প্রতিশ্রুতি রেকর্ড {e(record_id)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=IBM+Plex+Mono:wght@500&family=Tiro+Bangla&display=swap" rel="stylesheet">
+{FONTS}
 <style>
-:root{{--green:#0E4B3B;--paper:#F7F9F6;--ink:#1F2D28;--muted:#5B6B65;--line:#CFD9D3;--red:#C0262D;--violet:#5D3A9B;--gold:#C8A456}}
-*{{box-sizing:border-box}}body{{margin:0;background:#E9EFEB;color:var(--ink);font:16px/1.65 'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}}
-.sheet{{max-width:860px;margin:24px auto;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}}
-.sheet::after{{content:'PROTOTYPE · SYNTHETIC DATA';position:absolute;top:42%;left:-10%;right:-10%;text-align:center;transform:rotate(-18deg);
-font:700 64px/1 'Hind Siliguri',sans-serif;color:rgba(192,38,45,.07);pointer-events:none}}
-header{{background:var(--green);color:#fff;padding:22px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}}
-header .logo{{flex:none;align-self:center;border-radius:11px;box-shadow:0 0 0 1px rgba(200,164,86,.45)}}header h1{{font:400 30px/1.2 'Tiro Bangla',serif;margin:0}}header p{{margin:2px 0 0;color:#cfe1d8;font-size:14px}}
-.id{{font:500 13px/1.4 'IBM Plex Mono',monospace;color:var(--gold);text-align:right}}
-main{{padding:8px 28px 28px}}h2{{font:400 21px/1.3 'Tiro Bangla',serif;margin:26px 0 10px;color:var(--green)}}
-.note{{background:#fff;border:1px dashed var(--red);color:var(--red);padding:8px 12px;font-size:14px;margin-top:18px}}
-.flag{{display:grid;grid-template-columns:96px 1fr;gap:14px;border-left:5px solid var(--line);background:#fff;padding:12px 14px;margin:10px 0}}
-.flag.critical{{border-color:var(--red)}}.flag.warning{{border-color:var(--violet)}}.flag.info{{border-color:var(--green)}}
-.sev{{font-weight:700}}.critical .sev{{color:var(--red)}}.warning .sev{{color:var(--violet)}}.info .sev{{color:var(--green)}}
-.sev small{{display:block;font:500 12px 'IBM Plex Mono',monospace;color:var(--muted)}}.en{{color:var(--muted);font-size:14px}}
-dl{{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:8px 0 0;font-size:14px}}dt{{color:var(--muted)}}dd{{margin:0}}
-blockquote{{margin:0;padding:10px 14px;border-left:3px solid var(--gold);background:#fff}}
-pre{{white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(--line);padding:14px;margin:0}}
-ul{{padding-left:20px}}li code,.hash code{{display:block;font:500 12px/1.5 'IBM Plex Mono',monospace;word-break:break-all;color:var(--muted)}}
-.hash{{border-top:2px dashed var(--line);margin-top:26px;padding-top:14px}}
-.actions{{margin-top:18px}}button{{font:600 15px 'Hind Siliguri',sans-serif;background:var(--green);color:#fff;border:0;padding:10px 18px;cursor:pointer}}
-@media print{{body{{background:#fff}}.sheet{{margin:0;border:0}}.actions{{display:none}}header{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
-@media (max-width:560px){{header,main{{padding-left:16px;padding-right:16px}}.flag{{grid-template-columns:1fr}}}}
+{STYLE}
 </style></head><body><div class="sheet">
 <header><img class="logo" src="/brand/icon.svg" width="48" height="48" alt=""><div style="flex:1"><h1>প্রতিশ্রুতি রেকর্ড</h1><p>Protishruti Record. Legal information, not legal advice.</p></div>
 <div class="id">{e(record_id)}<br>{e(body['created_utc'])} UTC</div></header>

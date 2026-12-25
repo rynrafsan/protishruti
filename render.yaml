@@ -36,3 +36,5 @@ services:
         sync: false
       - key: PSEUDONYM_KEY
         generateValue: true
+      - key: FEATURE_COMPLAINT
+        value: "true"

@@ -66,18 +66,31 @@ class Api(private val baseUrl: String, timeoutSeconds: Long = 240) {
     suspend fun topicsJson(): String = send(get("/api/ask/topics"))
     suspend fun recordHtml(id: String): String = send(get("/api/records/$id"))
 
-    suspend fun transcribe(audio: Upload): String {
-        val body = form().addFormDataPart("audio", audio.name, audio.body()).build()
-        return parse(Transcript.serializer(), send(post("/api/transcribe", body))).text
+    /** The worker's own "delete my data". */
+    suspend fun deleteRecord(id: String) { send(Request.Builder().url("$baseUrl/api/records/$id").delete().build()) }
+
+    /** A page to print. The server works it out and keeps nothing. */
+    suspend fun complaintHtml(fields: List<Pair<String, String>>): String =
+        send(post("/api/complaint", FormBody.Builder().apply { fields.forEach { (k, v) -> add(k, v) } }.build()))
+    suspend fun sampleComplaintHtml(): String = send(get("/complaint/demo"))
+    suspend fun deadline(received: String, ended: String): Deadline =
+        parse(Deadline.serializer(), send(get("/api/deadline?received=$received&ended=$ended")))
+
+    suspend fun transcribe(audio: Upload, consent: String? = null): String {
+        val body = form().addFormDataPart("audio", audio.name, audio.body())
+        consent?.let { body.addFormDataPart("consent", it) }
+        return parse(Transcript.serializer(), send(post("/api/transcribe", body.build()))).text
     }
 
     suspend fun ask(question: String): Answer =
         parse(Answer.serializer(), send(post("/api/ask", FormBody.Builder().add("question", question).build())))
 
     /** Returns the raw reply so that it can be kept across a restart; read it with [parse]. */
-    suspend fun check(transcript: String, fromVoice: Boolean, audio: Upload?, documents: List<Upload>, payslips: List<Upload>): String {
+    suspend fun check(transcript: String, fromVoice: Boolean, audio: Upload?, documents: List<Upload>, payslips: List<Upload>,
+                      consent: String? = null): String {
         val body = form().addFormDataPart("transcript", transcript)
         if (fromVoice) body.addFormDataPart("from_voice", "true")
+        consent?.let { body.addFormDataPart("consent", it) }
         audio?.let { body.addFormDataPart("audio", it.name, it.body()) }
         documents.forEach { body.addFormDataPart("documents", it.name, it.body()) }
         payslips.forEach { body.addFormDataPart("payslips", it.name, it.body()) }

@@ -1,7 +1,7 @@
 {
   "caps": {
-    "_note": "Government-fixed maximum migration cost per worker in BDT (Bangladesh end). Compiled from news reports of the official circulars; a legal team will verify each figure against the latest Ministry of Expatriates' Welfare circular. Singapore is left out because reports disagree.",
-    "as_of": "2026-11-19",
+    "_note": "Written by tools/build_fees.py from data/official/fees_official.json; do not edit the figures here. Government maximum migration cost per male worker in BDT (Bangladesh end). Legal review pending.",
+    "as_of": "2025-09-08",
     "caps_bdt": {
       "SA": 165000,
       "MY": 78990,
@@ -14,10 +14,12 @@
       "LB": 117780,
       "IQ": 129540,
       "LY": 145780,
-      "EG": 120780,
+      "EG": 120080,
       "MV": 115780,
       "BN": 120780,
-      "RU": 166640
+      "RU": 166640,
+      "SG": 262270,
+      "JP": 148500
     },
     "names_bn": {
       "SA": "সৌদি আরব",
@@ -34,18 +36,22 @@
       "EG": "মিসর",
       "MV": "মালদ্বীপ",
       "BN": "ব্রুনাই",
-      "RU": "রাশিয়া"
+      "RU": "রাশিয়া",
+      "SG": "সিঙ্গাপুর",
+      "JP": "জাপান"
     },
     "special": {
-      "SA": "সৌদি আরবে নারী গৃহকর্মীদের জন্য খরচ শূন্য টাকা (\"জিরো কস্ট\" চুক্তি)। Female domestic workers to Saudi Arabia: zero cost."
+      "SA": "সৌদি আরবে নারী গৃহকর্মীদের জন্য খরচ শূন্য টাকা (\"জিরো কস্ট\" চুক্তি)। Female domestic workers to Saudi Arabia: zero cost.",
+      "SG": "এর মধ্যে প্রশিক্ষণ ১,২০,৮০০ টাকা আর অভিবাসন খরচ ১,৪১,৪৭০ টাকা।"
     },
     "sources": {
-      "SA": "https://www.thedailystar.net/frontpage/saudi-job-tk-165-lakh-1278076",
-      "MY": "https://www.tbsnews.net/node/454158",
-      "_list": "https://www.dhakatribune.com/bangladesh/399203/highest-costs-lowest-returns-bangladeshi",
+      "SA": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+      "MY": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+      "_list": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
       "_list2": "https://thefinancialexpress.com.bd/economy/record-number-of-workers-went-abroad-in-2017-1516033631",
       "_zero_cost": "https://www.thedailystar.net/node/2959876",
-      "_actual": "https://www.thedailystar.net/node/2959876"
+      "_actual": "https://www.thedailystar.net/node/2959876",
+      "_official": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91"
     },
     "actual_avg_bdt": {
       "SA": 436000,
@@ -54,9 +60,40 @@
       "OM": 308000,
       "SG": 574000
     },
-    "actual_note": "Average actually paid per worker, Bangladesh Bureau of Statistics cost-of-migration survey 2015-18, as reported by The Daily Star."
+    "actual_note": "Average actually paid per worker, Bangladesh Bureau of Statistics cost-of-migration survey 2015-18, as reported by The Daily Star.",
+    "verified_on": "2026-12-25",
+    "official_url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+    "scope_url": "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d",
+    "issuer": "BMET, Madaripur district office notice",
+    "breakdown_bdt": {
+      "SG": {
+        "training": 120800,
+        "migration": 141470
+      }
+    },
+    "zero_cost": [
+      {
+        "country": "SA",
+        "who": "female domestic workers",
+        "cap": 0
+      }
+    ],
+    "verified_bn": "২৫ ডিসেম্বর ২০২৬",
+    "source_date_bn": "৮ সেপ্টেম্বর ২০২৫"
   },
   "sources": [
+    {
+      "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন, ২০১৩ (official text, bdlaws.minlaw.gov.bd)",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131.html"
+    },
+    {
+      "title": "BMET notice: maximum migration cost by country, 8 September 2025",
+      "url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91"
+    },
+    {
+      "title": "Ministry order 2017: service charge and migration cost for male workers",
+      "url": "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d"
+    },
     {
       "title": "The Daily Star: OEMA 2013 sections 22, 27, 28, 29, 31",
       "url": "https://www.thedailystar.net/node/3391481"
@@ -81,5 +118,399 @@
       "title": "BMET-licensed agencies on the Overseas Employment Platform",
       "url": "https://oep.gov.bd/"
     }
-  ]
+  ],
+  "complaint": {
+    "workers": [
+      {
+        "value": "male",
+        "label": "পুরুষ"
+      },
+      {
+        "value": "female_domestic",
+        "label": "নারী, গৃহকর্মীর কাজে"
+      },
+      {
+        "value": "female_other",
+        "label": "নারী, অন্য কাজে"
+      }
+    ],
+    "paid_to": [
+      {
+        "value": "broker",
+        "label": "দালাল"
+      },
+      {
+        "value": "agency",
+        "label": "রিক্রুটিং এজেন্সি"
+      },
+      {
+        "value": "other",
+        "label": "অন্য কেউ"
+      }
+    ],
+    "methods": [
+      {
+        "value": "cash",
+        "label": "নগদ"
+      },
+      {
+        "value": "agency_bank",
+        "label": "চেক, ব্যাংক ড্রাফট বা পে-অর্ডার, এজেন্সির হিসাবে"
+      },
+      {
+        "value": "personal",
+        "label": "কারও ব্যক্তিগত ব্যাংক হিসাবে"
+      },
+      {
+        "value": "mobile",
+        "label": "মোবাইলে (বিকাশ, নগদ, রকেট)"
+      }
+    ],
+    "receipt": [
+      {
+        "value": "yes",
+        "label": "আছে"
+      },
+      {
+        "value": "no",
+        "label": "নেই"
+      }
+    ],
+    "max_rows": 3,
+    "warnings": {
+      "cash": "নগদ টাকা দেওয়া হয়েছে।",
+      "personal": "টাকা কারও ব্যক্তিগত হিসাবে গেছে।",
+      "mobile": "টাকা মোবাইলে দেওয়া হয়েছে, এজেন্সির ব্যাংক হিসাবে নয়।",
+      "no_receipt": "টাকার রসিদ নেই।"
+    },
+    "payment_rule": "২০১৭ সালের সরকারি আদেশে টাকা দেওয়ার নিয়ম: চেক, ব্যাংক ড্রাফট বা পে-অর্ডারে, এজেন্সির অফিসিয়াল ব্যাংক হিসাবে, আর রসিদ নিতে হবে। (আইনজীবীর যাচাই বাকি)",
+    "payment_rule_url": "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d",
+    "over_label": "সরকারি সীমার অতিরিক্ত",
+    "filing": "এই খসড়া আমরা কোথাও পাঠাই না। আপনি পড়ে, ঠিক করে, নিজে জমা দেবেন। কোথায় আর কীভাবে জমা দেবেন, তা জানতে প্রবাসবন্ধু ১৬১৩৫ নম্বরে ফোন করুন। বিনা খরচে আইনি সহায়তার জন্য ১৬৬৯৯।",
+    "disclaimer": "এটি আইনি তথ্য, আইনি পরামর্শ নয়। জমা দেওয়ার আগে সব তথ্য নিজে মিলিয়ে নিন, পারলে একজন আইনজীবীকে দেখান।"
+  },
+  "laws": {
+    "১": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43276.html",
+      "title": "সংক্ষিপ্ত শিরোনাম ও প্রবর্তন",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১০": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43304.html",
+      "title": "লাইসেন্স প্রাপ্তির যোগ্যতা",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১১": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43305.html",
+      "title": "লাইসেন্সের মেয়াদ ও নবায়ন",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১২": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43310.html",
+      "title": "লাইসেন্স স্থগিতকরণ ও বাতিল",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৩": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43311.html",
+      "title": "লাইসেন্স প্রত্যাহার",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৪": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43314.html",
+      "title": "শাখা অফিস",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৪ক": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-52936.html",
+      "title": "সাব-এজেন্ট বা প্রতিনিধি নিয়োগ, ইত্যাদি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৫": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43315.html",
+      "title": "রিক্রুটিং এজেন্টের দায়িত্ব",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৬": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43318.html",
+      "title": "রিক্রুটিং এজেন্টের শ্রেণীবিভাগ",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৭": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43319.html",
+      "title": "লাইসেন্স হস্তান্তর ও ঠিকানা পরিবর্তন, ইত্যাদি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৮": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43320.html",
+      "title": "জামানত বাজেয়াপ্তকরণ, ইত্যাদি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "১৯": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43286.html",
+      "title": "অভিবাসী কর্মীর নিবন্ধন ও স্বার্থ সংরক্ষণ",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43281.html",
+      "title": "সংজ্ঞা",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২০": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43287.html",
+      "title": "বহির্গমন ছাড়পত্র",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২১": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43288.html",
+      "title": "অভিবাসন ব্যয়",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২২": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43291.html",
+      "title": "কর্মসংস্থান চুক্তি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২৩": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43294.html",
+      "title": "শ্রম কল্যাণ উইং",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২৪": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43295.html",
+      "title": "শ্রম কল্যাণ উইং এর দায়িত্ব",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২৫": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43297.html",
+      "title": "অভিবাসন বিষয়ক দ্বিপাক্ষিক চুক্তি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২৬": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43298.html",
+      "title": "তথ্যের অধিকার",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২৭": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43299.html",
+      "title": "আইনগত সহায়তা",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২৮": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43301.html",
+      "title": "দেওয়ানী মামলা দায়েরের অধিকার",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "২৯": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43302.html",
+      "title": "দেশে ফিরিয়া আসিবার অধিকার",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43284.html",
+      "title": "অভিবাসী কর্মী প্রেরণের কর্তৃত্ব",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩০": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43303.html",
+      "title": "আর্থিক ও অন্যান্য কল্যাণমূলক কর্মসূচি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩০ক": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-52937.html",
+      "title": "অভিবাসী কর্মীর দায়-দায়িত্ব",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩১": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43321.html",
+      "title": "অবৈধভাবে বিদেশে কর্মী প্রেরণ, অর্থ গ্রহণ, ইত্যাদির দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩২": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43326.html",
+      "title": "অননুমোদিত বিজ্ঞাপন প্রকাশের দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৩": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43327.html",
+      "title": "বৈদেশিক কর্মসংস্থান সম্পর্কিত চাহিদাপত্র, ভিসা বা কার্যানুমতিপত্র সংগ্রহে অবৈধ পন্থা গ্রহণ বা ক্রয়-বিক্রয়ের দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৩ক": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-52938.html",
+      "title": "লাইসেন্স বাতিল বা প্রত্যাহারের পর রিক্রুটমেন্ট সংক্রান্ত কার্যক্রমের দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৪": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43333.html",
+      "title": "বহির্গমন স্থান ব্যতীত অন্য স্থান দিয়া বহির্গমনের ব্যবস্থাকরণের দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৫": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43334.html",
+      "title": "ধারা ১৪ বা ১৪ক এর বিধান লঙ্ঘন করিয়া শাখা অফিস পরিচালনা ও সাব-এজেন্ট নিয়োপের দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৫ক": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-54317.html",
+      "title": "অন্যান্য অপরাধের দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৬": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43335.html",
+      "title": "অপরাধ সংঘটনের সহায়তা, প্ররোচনা, ইত্যাদির দণ্ড",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৭": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43336.html",
+      "title": "কোম্পানী কর্তৃক অপরাধ সংঘটন",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৮": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43337.html",
+      "title": "বিচার",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৩৯": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43338.html",
+      "title": "অপরাধের আমলযোগ্যতা, আপসযোগ্যতা, ইত্যাদি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43289.html",
+      "title": "অভিবাসন",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪০": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43339.html",
+      "title": "মোবাইল কোর্ট আইন, ২০০৯ এর প্রয়োগ",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪১": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43340.html",
+      "title": "সরকারের নিকট অভিযোগ উত্থাপন",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪২": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43306.html",
+      "title": "তল্লাশি",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪৩": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43307.html",
+      "title": "অবৈধভাবে গৃহীত অর্থ উদ্ধার",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪৪": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43308.html",
+      "title": "ক্ষমতার্পণ এবং প্রতিনিধি নিয়োগ",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪৫": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43309.html",
+      "title": "অসুবিধা দূরীকরণে সরকারের ক্ষমতা",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪৬": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43312.html",
+      "title": "অন্যান্য আইনের পরিপূরক গণ্য হওয়া",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪৭": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43313.html",
+      "title": "বিধি প্রণয়নের ক্ষমতা",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪৮": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43316.html",
+      "title": "ইংরেজিতে অনূদিত পাঠ প্রকাশ",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৪৯": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43317.html",
+      "title": "রহিতকরণ ও হেফাজত",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৫": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43290.html",
+      "title": "কতিপয় ব্যক্তির বহির্গমনের ক্ষেত্রে এই আইনের অপ্রযোজ্যতা",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৬": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43292.html",
+      "title": "সমতা নীতির প্রয়োগ",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৭": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43293.html",
+      "title": "বহির্গমনের স্থান",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৮": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43296.html",
+      "title": "অভিবাসন সংক্রান্ত নিষেধাজ্ঞা",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    },
+    "৯": {
+      "url": "https://bdlaws.minlaw.gov.bd/act-1131/section-43300.html",
+      "title": "লাইসেন্স",
+      "checked": "2026-12-25",
+      "checked_bn": "২৫ ডিসেম্বর ২০২৬"
+    }
+  },
+  "act": {
+    "title": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন, ২০১৩",
+    "url": "https://bdlaws.minlaw.gov.bd/act-1131.html"
+  }
 }

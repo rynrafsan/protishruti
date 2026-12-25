@@ -9,6 +9,7 @@ Read this and `CLAUDE.md` first if your context was cleared. Plan: `MASTER_PROMP
 | 0 Read the project | done, see `PROJECT_MAP.md` |
 | 1 Correct the facts | done: 17 caps from one file (`tools/build_fees.py`), ধারা ২২/২৬, record wording, sources and dates |
 | 2 Privacy | done: signature, limits, clean logs, masking, vault, consent, `মুছুন`. Settings are in `.env.example` |
+| 3 Complaint draft, fee warnings, deadlines | done on the website and in the Android app; the app also got consent, erase and law links |
 
 ## Decisions
 
@@ -25,3 +26,6 @@ Read this and `CLAUDE.md` first if your context was cleared. Plan: `MASTER_PROMP
 - `RECORD_MASTER_KEY` missing: records are encrypted with a key that dies with the process, never stored in plain text. `/health` shows `record_key`.
 - Old Android builds do not send consent, so their uploads get a clear 400 until the new APK is installed.
 - PDF uploads: before this build a PDF could not be read by the photo reader ("not an image"), and that is unchanged; `.json`, JPG and PNG work.
+- Complaint draft: nothing is stored on the server. It shows 16135 and 16699 only, because no official online complaint channel could be confirmed (`employee.oep.gov.bd` is a login page).
+- The rule "pay by cheque, draft or pay order" is only in the image attached to the 2017 notice, so it carries "আইনজীবীর যাচাই বাকি". `data/holidays.json` is empty until someone copies the official list; until then deadlines are marked "আনুমানিক".
+- Two old Android test lines had to follow the plan: law cards 6 → 7 (section 26 added) and the help page's "শিগগির আসছে" → "অভিযোগের খসড়া বানান" (the feature now exists). The old 15-country check still runs unchanged, on the server answer it was written for (`legal_first_version.json`).

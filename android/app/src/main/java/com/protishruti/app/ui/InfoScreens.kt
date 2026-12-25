@@ -40,6 +40,7 @@ import com.protishruti.app.data.PublicConfig
 import com.protishruti.app.data.amountFrom
 import com.protishruti.app.data.asOfDate
 import com.protishruti.app.data.bn
+import com.protishruti.app.data.capFor
 import com.protishruti.app.data.date
 import com.protishruti.app.data.money
 import com.protishruti.app.data.severityWord
@@ -54,6 +55,9 @@ fun RightsScreen(content: Content, legal: Legal?, onFees: () -> Unit, onHelp: ()
                 Heading(law.title, small = true, color = Ink.text)
                 Body(law.text)
                 Row { Icon(Icons.Check, null, Modifier.size(20.dp), Ink.muted); Column(Modifier.padding(start = 8.dp)) { Small(law.uses) } }
+                val official = if (law.unit == "ধারা") legal?.laws?.get(law.number) else null
+                (official?.url ?: legal?.act?.url)?.let { WebLink("সরকারি আইনের পাতা", it) }
+                official?.checkedBn?.let { Small("সর্বশেষ যাচাই: $it") }
             }
         }
     }
@@ -78,6 +82,10 @@ fun FeesScreen(content: Content, legal: Legal?, onRetry: () -> Unit) {
     var country by rememberSaveable { mutableStateOf<String?>(null) }
     var amount by rememberSaveable { mutableStateOf("") }
     var choosing by rememberSaveable { mutableStateOf(false) }
+    var worker by rememberSaveable { mutableStateOf("male") }
+    var method by rememberSaveable { mutableStateOf("") }
+    var receipt by rememberSaveable { mutableStateOf("") }
+    val form = legal?.complaint
     val caps = legal?.caps?.takeIf { it.capsBdt.isNotEmpty() }
     Page {
         item { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { Heading(content.fees.title); Body(content.fees.text, Ink.muted) } }
@@ -91,27 +99,40 @@ fun FeesScreen(content: Content, legal: Legal?, onRetry: () -> Unit) {
             return@Page
         }
         val code = country?.takeIf { it in caps.capsBdt } ?: caps.capsBdt.keys.first()
-        val cap = caps.capsBdt.getValue(code)
+        val listed = caps.capsBdt.getValue(code)
+        val cap = capFor(listed, code, worker)
         val paid = amountFrom(amount)
         item {
             Card {
                 Small("কোন দেশে যাচ্ছেন?", Ink.text)
-                Act(Icons.Down, "${caps.namesBn[code] ?: code}: সীমা ${money(cap)} টাকা", { choosing = true }, Modifier.fillMaxWidth())
+                Act(Icons.Down, "${caps.namesBn[code] ?: code}: সীমা ${money(listed)} টাকা", { choosing = true }, Modifier.fillMaxWidth())
+                form?.let { Picker("কে যাচ্ছেন?", it.workers, worker, blank = null) { v -> worker = v } }
                 OutlinedTextField(amount, { amount = it.take(15) }, Modifier.fillMaxWidth(), singleLine = true, textStyle = MaterialTheme.typography.bodyLarge,
                     label = { Text("মোট কত টাকা চাওয়া হয়েছে বা দিয়েছেন?") }, placeholder = { Text("যেমন ৪০০০০০", color = Ink.muted) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     QUICK.forEach { n -> Act(Icons.Money, "${bn(n)} লাখ", { amount = bn(n * 100_000) }) }
                 }
+                form?.let {
+                    Picker("টাকা কীভাবে দিয়েছেন বা দেবেন?", it.methods, method) { v -> method = v }
+                    Picker("রসিদ আছে?", it.receipt, receipt) { v -> receipt = v }
+                }
             }
         }
-        item {
+        if (form != null) PayWarning(form, method, receipt)
+        if (cap == null) item {
+            Card(border = Ink.violet) {
+                Heading("সরকারি সীমা পাওয়া যায়নি", small = true, color = Ink.text)
+                Body("নারী কর্মীর এই কাজের জন্য কোনো সরকারি খরচের সীমা আমরা পাইনি, তাই হিসাব করা হয়নি। ১৬১৩৫ নম্বরে ফোন করে জেনে নিন।")
+                CallButton("16135", "১৬১৩৫", "প্রবাসবন্ধু (টোল ফ্রি)")
+            }
+        } else item {
             val over = paid > cap
             Card(Ink.sheet, if (over) Ink.red else Ink.line) {
                 Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(8.dp)) {
                     if (over) Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Critical, null, Modifier.size(26.dp), Ink.red)
-                        Text("সীমার চেয়ে ${money(paid - cap)} টাকা বেশি (${bn(java.lang.String.format(java.util.Locale.US, "%.1f", paid / cap))} গুণ)",
+                        Text("সীমার চেয়ে ${money(paid - cap)} টাকা বেশি" + if (cap > 0) " (${bn(java.lang.String.format(java.util.Locale.US, "%.1f", paid / cap))} গুণ)" else "",
                             Modifier.padding(start = 10.dp), Ink.red, style = MaterialTheme.typography.titleLarge)
                     } else Heading(if (paid > 0) "সরকারি সীমার মধ্যে আছে" else "টাকার পরিমাণ দিন", small = true, color = Ink.text)
                 }
@@ -126,8 +147,12 @@ fun FeesScreen(content: Content, legal: Legal?, onRetry: () -> Unit) {
         item {
             Card {
                 Small(listOfNotNull(asOfDate(caps.asOf)?.let { "তালিকার তারিখ: $it।" }, "আইনি দল চূড়ান্ত যাচাই করবে।").joinToString(" "))
-                caps.sources["_list"]?.let { WebLink("সরকারি খরচের তালিকা", it) }
-                caps.sources["MY"]?.let { WebLink("মালয়েশিয়া: সংশোধিত সীমা", it) }
+                caps.officialUrl?.let {
+                    WebLink("বিএমইটির নোটিশ, ${caps.sourceDateBn.orEmpty()}", it)
+                    Small("সর্বশেষ যাচাই: ${caps.verifiedBn.orEmpty()}। সীমাটি পুরুষ কর্মীর জন্য। আইনজীবীর যাচাই বাকি।")
+                }
+                caps.sources["_list"]?.takeIf { it != caps.officialUrl }?.let { WebLink("সরকারি খরচের তালিকা", it) }
+                caps.sources["MY"]?.takeIf { it != caps.officialUrl }?.let { WebLink("মালয়েশিয়া: সংশোধিত সীমা", it) }
             }
         }
         item { PrototypeNotice(content.notice) }
@@ -151,7 +176,7 @@ fun FeesScreen(content: Content, legal: Legal?, onRetry: () -> Unit) {
 }
 
 @Composable
-fun HelpScreen(content: Content) = Page {
+fun HelpScreen(content: Content, onComplaint: (() -> Unit)? = null) = Page {
     item { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { Heading(content.help.title); Body(content.help.text, Ink.muted) } }
     item {
         Card(Ink.sheet, Ink.red) {
@@ -168,6 +193,7 @@ fun HelpScreen(content: Content) = Page {
                     Body(step.text)
                     step.call?.let { CallButton(it.number, it.label, it.note) }
                     step.tag?.let { Small(it) }
+                    if (step.draft != null && onComplaint != null) Act(Icons.Write, step.draft, onComplaint, Modifier.fillMaxWidth(), Look.MAIN)
                 }
             }
         }
@@ -211,7 +237,8 @@ fun ChannelsScreen(content: Content, config: PublicConfig?) {
 }
 
 @Composable
-fun SafetyScreen(content: Content, config: PublicConfig?, server: ServerState, baseUrl: String, version: String) = Page {
+fun SafetyScreen(content: Content, config: PublicConfig?, server: ServerState, baseUrl: String, version: String,
+                 onWithdraw: (() -> Unit)? = null) = Page {
     item { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { Heading(content.safety.title); Body(content.safety.text, Ink.muted) } }
     item { PrototypeNotice(content.notice) }
     content.safety.items.forEach { item { Card { Title(it.title); Body(it.text) } } }
@@ -219,6 +246,10 @@ fun SafetyScreen(content: Content, config: PublicConfig?, server: ServerState, b
         Card {
             Title("এই ফোনে যা থাকে")
             Body("শুধু আগের যাচাইয়ের আইডি, তারিখ আর কয়টি অমিল, এবং সরকারি খরচের তালিকা। ছবি আর ভয়েস নোটের কপি যাচাইয়ের পরে মুছে ফেলা হয়।")
+            onWithdraw?.let {
+                Small("আপনি কাগজ ও ভয়েস দেওয়ার জন্য রাজি হয়েছেন।")
+                Act(Icons.Close, "রাজি ফিরিয়ে নিন", it, Modifier.fillMaxWidth())
+            }
         }
     }
     item {
@@ -250,7 +281,8 @@ private fun Status(on: Boolean, text: String) = Row(verticalAlignment = Alignmen
 }
 
 @Composable
-fun HistoryScreen(history: List<HistoryEntry>, onOpen: (String) -> Unit, onDelete: (String) -> Unit, onClear: () -> Unit, onCheck: () -> Unit) {
+fun HistoryScreen(history: List<HistoryEntry>, onOpen: (String) -> Unit, onDelete: (String) -> Unit, onClear: () -> Unit,
+                  onCheck: () -> Unit, onErase: (suspend (String) -> Boolean)? = null, onDraft: ((String) -> Unit)? = null) {
     var deleting by rememberSaveable { mutableStateOf<String?>(null) }
     Page {
         item {
@@ -268,6 +300,8 @@ fun HistoryScreen(history: List<HistoryEntry>, onOpen: (String) -> Unit, onDelet
                     val counts = listOf("critical" to h.critical, "warning" to h.warning, "info" to h.info).filter { it.second > 0 }
                     Body(if (counts.isEmpty()) "দেখানো কাগজে অমিল পাওয়া যায়নি। এর মানে চাকরিটি নিরাপদ, তা নয়।" else counts.joinToString(" · ") { "${bn(it.second)}টি ${severityWord(it.first)}" })
                     Act(Icons.File, "রেকর্ড খুলুন", { onOpen(h.id) }, Modifier.fillMaxWidth())
+                    onDraft?.let { Act(Icons.Write, "অভিযোগের খসড়া বানান", { it(h.id) }, Modifier.fillMaxWidth()) }
+                    onErase?.let { EraseRecord(h.id, it) }
                     Act(Icons.Trash, "তালিকা থেকে মুছুন", { deleting = h.id }, Modifier.fillMaxWidth())
                 }
             }

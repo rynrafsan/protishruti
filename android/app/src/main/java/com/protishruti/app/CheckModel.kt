@@ -21,6 +21,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -136,7 +137,7 @@ class CheckModel(app: Application, private val saved: SavedStateHandle) : Androi
         if (_busy.value != null) return
         player.stop()
         run(Busy.LISTENING) {
-            val text = api.transcribe(audio.upload("voice-note"))
+            val text = api.transcribe(audio.upload("voice-note"), store.consent.first())
             if (text.isBlank()) { say("কোনো কথা শোনা যায়নি। আবার রেকর্ড করুন, বা লিখে দিন।", true); return@run }
             change { it.copy(transcript = text.take(MAX_TEXT), fromVoice = true) }
             say("লেখা হয়েছে। পড়ে দেখুন, ভুল শব্দ বা সংখ্যা ঠিক করুন, তারপর যাচাই চাপুন।")
@@ -211,7 +212,7 @@ class CheckModel(app: Application, private val saved: SavedStateHandle) : Androi
         run(Busy.CHECKING) {
             val json = api.check(f.transcript.trim(), f.fromVoice, f.audio?.upload("voice-note"),
                 f.documents.mapIndexed { i, a -> a.upload("document-${i + 1}") },
-                f.payslips.mapIndexed { i, a -> a.upload("payslip-${i + 1}") })
+                f.payslips.mapIndexed { i, a -> a.upload("payslip-${i + 1}") }, store.consent.first())
             val r = Api.parse(CheckResult.serializer(), json)
             saved["result"] = json
             _result.value = r
