@@ -55,5 +55,14 @@ RECORDS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Safety: refuse real data on free tiers unless explicitly allowed
 ALLOW_REAL_DATA = os.getenv("ALLOW_REAL_DATA", "false").lower() == "true"
+# Privacy (congress build). Each one can be turned off alone; see DEPLOY.md.
+CONSENT_REQUIRED = _flag("CONSENT_REQUIRED", True)  # ask before the first upload, on every channel
+IMAGE_MASKING = _flag("IMAGE_MASKING", True)        # mask ID numbers on photos here, before any AI sees them
+RECORD_VAULT = _flag("RECORD_VAULT", True)          # new records: encrypted, 30-day expiry, erasable
+RATE_LIMITS = _flag("RATE_LIMITS", True)
+RATE_LIMIT_SCALE = float(os.getenv("RATE_LIMIT_SCALE", "1") or 1)  # 2 = twice as many requests allowed
+RECORD_TTL_DAYS = float(os.getenv("RECORD_TTL_DAYS", "30") or 30)
+MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "30") or 30)        # per request, all files together
+WEBHOOK_SIGNATURE = True  # not an environment setting on purpose: the webhook must never accept unsigned posts
 # The WhatsApp number shown on the website (digits with country code, e.g. 8801XXXXXXXXX). Empty = pilot.
 WA_DISPLAY_NUMBER = "".join(ch for ch in os.getenv("WA_DISPLAY_NUMBER", "").split("#")[0] if ch.isdigit())

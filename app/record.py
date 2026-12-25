@@ -2,6 +2,8 @@
 
 Each record stores the SHA-256 of its canonical JSON plus the previous record's hash
 (a simple hash chain). Changing any old record breaks every later hash.
+New records go into the encrypted vault (app/privacy_kit/vault.py): 30-day expiry, erasable, and the chain
+still verifies after a record is erased. Older plain records stay readable and are still verified.
 Upgrade path: add an RFC 3161 trusted timestamp or OpenTimestamps proof per record.
 """
 from __future__ import annotations
@@ -9,14 +11,124 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import logging
+import os
 import re
+import secrets
+import threading
+import time
 import uuid
 from datetime import datetime, timezone
 
 from . import config
+from .privacy_kit.vault import RecordVault, master_key_from_env
 from .schema import CheckResult
 
+log = logging.getLogger("protishruti")
 CHAIN = config.RECORDS_DIR / "chain.json"
+LEGACY_ID, VAULT_ID = r"[0-9a-f]{12}", r"[A-Za-z0-9_-]{32}"
+
+
+# ---------------------------------------------------------------- the encrypted vault
+class _Vault:
+    """One vault per records folder, with who owns which record (keyed hashes only)."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.vault: RecordVault | None = None
+        self.where = None
+        self.key_kind = "none"
+        self.purged = 0.0
+
+    def open(self) -> RecordVault:
+        with self.lock:
+            where = config.RECORDS_DIR / "vault"
+            if self.vault is None or self.where != where:
+                try:
+                    key, self.key_kind = master_key_from_env(), "set"
+                except Exception:  # fail closed: a random key means the records die with this process, never plain text
+                    key, self.key_kind = secrets.token_bytes(32), "temporary"
+                    log.warning("RECORD_MASTER_KEY is not set (or not valid): records can only be opened until the next restart")
+                self.vault, self.where, self.purged = RecordVault(where, key, ttl_days=config.RECORD_TTL_DAYS), where, 0.0
+            v = self.vault
+            if time.time() - self.purged > 6 * 3600:
+                self.purged = time.time()
+                try:
+                    v.purge_expired()
+                except ValueError:
+                    log.error("The record vault is damaged and could not be purged")
+            return v
+
+    def _owners(self) -> dict:
+        try:
+            return json.loads((self.where / "owners.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    def _save_owners(self, d: dict) -> None:
+        tmp = self.where / "owners.tmp"
+        tmp.write_text(json.dumps(d), encoding="utf-8")
+        os.replace(tmp, self.where / "owners.json")
+
+    def own(self, owner: str, token: str) -> None:
+        with self.lock:
+            d = self._owners()
+            d.setdefault(owner, []).append(RecordVault._id_hash(token))
+            self._save_owners(d)
+
+    def erase_owner(self, owner: str) -> int:
+        v = self.open()
+        with self.lock:
+            d = self._owners()
+            ids = d.pop(owner, [])
+            if ids:
+                self._save_owners(d)
+        return v._erase_ids(ids)
+
+
+_store = _Vault()
+
+
+def key_kind() -> str:
+    """"set" when records survive a restart, "temporary" when RECORD_MASTER_KEY is missing."""
+    if config.RECORD_VAULT:
+        _store.open()
+    return _store.key_kind
+
+
+def count() -> int:
+    """How many records can still be opened."""
+    plain = len([p for p in config.RECORDS_DIR.glob("*.json") if re.fullmatch(LEGACY_ID, p.stem)])
+    try:
+        return plain + (_store.open().live_count() if config.RECORD_VAULT else 0)
+    except ValueError:
+        return plain
+
+
+def erase(record_id: str) -> bool:
+    """Destroy one record's key. Old plain records cannot be erased without breaking the chain."""
+    return bool(re.fullmatch(VAULT_ID, record_id)) and _store.open().erase(record_id)
+
+
+def erase_owner(owner: str) -> int:
+    return _store.erase_owner(owner)
+
+
+def load(record_id: str) -> dict | None:
+    """The record's body, from the vault or from an older plain file; None if unknown, erased or expired."""
+    if re.fullmatch(LEGACY_ID, record_id):
+        return _read_record(record_id)
+    if not re.fullmatch(VAULT_ID, record_id):
+        return None
+    try:
+        v = _store.open()
+        body, link = v.get(record_id), v.entry(record_id)
+    except (ValueError, KeyError):
+        return None
+    if not body or not link:
+        return None
+    return {**body, "record_id": record_id, "hash": link["hash"], "prev_hash": link["prev"],
+            "expires_utc": datetime.fromtimestamp(link["expires"], timezone.utc).isoformat(timespec="seconds")}
 
 
 def _canonical(obj) -> bytes:
@@ -44,10 +156,23 @@ def _read_record(record_id: str) -> dict | None:
 
 def exists(record_id: str) -> bool:
     """True for a readable record (not for chain.json, which sits in the same folder)."""
-    return bool(re.fullmatch(r"[0-9a-f]{12}", record_id)) and _read_record(record_id) is not None
+    return load(record_id) is not None
 
 
-def save_record(result: CheckResult, attachments: dict[str, bytes]) -> tuple[str, str]:
+def _hashes(attachments: dict[str, bytes | str]) -> dict[str, str]:
+    """SHA-256 per file; a channel may pass the hash itself and drop the file at once."""
+    return {n: b if isinstance(b, str) else hashlib.sha256(b).hexdigest() for n, b in attachments.items()}
+
+
+def save_record(result: CheckResult, attachments: dict[str, bytes | str], owner: str | None = None) -> tuple[str, str]:
+    if config.RECORD_VAULT:
+        v = _store.open()
+        token = v.add({"created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                       "attachments_sha256": _hashes(attachments),
+                       "result": result.model_dump(exclude={"record_id", "record_hash"})})
+        if owner:
+            _store.own(owner, token)
+        return token, v.entry(token)["hash"]
     chain = _read_chain()
     if chain is None:  # keep the damaged file as evidence; verify_chain() goes on reporting it
         CHAIN.rename(CHAIN.with_name(f"chain.damaged-{uuid.uuid4().hex[:8]}"))
@@ -57,7 +182,7 @@ def save_record(result: CheckResult, attachments: dict[str, bytes]) -> tuple[str
         "record_id": rid,
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "prev_hash": chain[-1]["hash"] if chain else "0" * 64,
-        "attachments_sha256": {name: hashlib.sha256(b).hexdigest() for name, b in attachments.items()},
+        "attachments_sha256": _hashes(attachments),
         "result": result.model_dump(exclude={"record_id", "record_hash"}),
     }
     digest = hashlib.sha256(_canonical(body)).hexdigest()
@@ -82,7 +207,12 @@ def verify_chain() -> bool:
         if body["prev_hash"] != prev or hashlib.sha256(_canonical(body)).hexdigest() != stored:
             return False
         prev = stored
-    return True
+    if not (config.RECORDS_DIR / "vault" / "chain.json").exists():
+        return True
+    try:
+        return _store.open().verify_chain()
+    except (ValueError, KeyError, TypeError):
+        return False
 
 
 SEVERITY_BN = {"critical": "গুরুতর", "warning": "সতর্কতা", "info": "তথ্য"}
@@ -90,7 +220,7 @@ SEVERITY_BN = {"critical": "গুরুতর", "warning": "সতর্কত�
 
 def render_html(record_id: str) -> str:
     """Printable record page, styled like the main site (and fine on paper)."""
-    body = json.loads((config.RECORDS_DIR / f"{record_id}.json").read_text(encoding="utf-8"))
+    body = load(record_id)
     r = body["result"]
     e = html.escape
     flags = "".join(
@@ -103,6 +233,9 @@ def render_html(record_id: str) -> str:
         {f"<dt>এখন যা করবেন</dt><dd>{e(f['action_bn'])}</dd>" if f.get('action_bn') else ''}
         {("<dt>যাচাই করা সূত্র</dt><dd>" + "; ".join(f"{e(r['section'])} ({e(r['source'])})" for r in f.get('refs', [])) + "</dd>") if f.get('refs') else ''}</dl></div></div>"""
         for f in r["flags"]) or "<p>দেখানো কাগজে অমিল পাওয়া যায়নি। এর মানে চাকরিটি নিরাপদ, তা নয়।</p>"
+    delete = ("" if re.fullmatch(LEGACY_ID, record_id) else f"""
+<button style="background:#fff;color:var(--red);border:1px solid var(--red);margin-left:8px" onclick="if(confirm('রেকর্ডটি মুছলে আর ফেরত আনা যাবে না। মুছবেন?'))fetch('/api/records/{e(record_id)}',{{method:'DELETE'}}).then(r=>{{document.querySelector('main').textContent=r.ok?'রেকর্ড মুছে দেওয়া হয়েছে।':'মোছা যায়নি। আবার চেষ্টা করুন।'}})">রেকর্ড মুছুন</button>
+<p class="en">রেকর্ডটি {e((body.get('expires_utc') or '')[:10])} তারিখের পর নিজে থেকেই মুছে যাবে।</p>""")
     atts = "".join(f"<li>{e(n)}<code>{h}</code></li>" for n, h in body["attachments_sha256"].items())
     heard = (f"<h2>যা শোনা বা পড়া হয়েছে</h2><blockquote>{e(r['transcript'])}</blockquote>"
              if r.get("transcript") else "")
@@ -144,7 +277,7 @@ ul{{padding-left:20px}}li code,.hash code{{display:block;font:500 12px/1.5 'IBM 
 <h2>প্রমাণের আঙুলের ছাপ</h2><ul>{atts or '<li>কোনো ফাইল নেই · no files</li>'}</ul>
 <div class="hash"><b>রেকর্ড হ্যাশ (SHA-256)</b><code>{e(body['hash'])}</code>
 <b>আগের রেকর্ডের হ্যাশ</b><code>{e(body['prev_hash'])}</code>
-<p class="en">প্রতিটি রেকর্ড আগেরটির হ্যাশের সাথে জোড়া। পরে কেউ বদলালে হিসাব মিলবে না।
+<p class="en">প্রতিটি রেকর্ড আগেরটির হ্যাশের সাথে জোড়া। পরিবর্তন করলে ধরা পড়ে।
 Each record is chained to the previous one, so a later change breaks the chain.</p></div>
-<div class="actions"><button onclick="print()">প্রিন্ট বা PDF সেভ করুন</button></div>
+<div class="actions"><button onclick="print()">প্রিন্ট বা PDF সেভ করুন</button>{delete}</div>
 </main></div></body></html>"""

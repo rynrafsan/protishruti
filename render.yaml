@@ -30,3 +30,9 @@ services:
         sync: false
       - key: DOCS_GITHUB_TOKEN
         sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: RECORD_MASTER_KEY
+        sync: false
+      - key: PSEUDONYM_KEY
+        generateValue: true

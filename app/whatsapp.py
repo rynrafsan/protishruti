@@ -14,10 +14,10 @@ from __future__ import annotations
 import os
 
 import httpx
-from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from fastapi.responses import PlainTextResponse
 
-from . import chat
+from . import chat, privacy
 from .chat import HELP
 
 router = APIRouter(prefix="/whatsapp")
@@ -35,7 +35,7 @@ def verify(request: Request):
     raise HTTPException(403, "verification failed")
 
 
-@router.post("/webhook")
+@router.post("/webhook", dependencies=[Depends(privacy.meta_signature)])
 async def receive(request: Request, background: BackgroundTasks):
     body = await request.json()
     for entry in body.get("entry", []):
@@ -61,10 +61,13 @@ async def download_media(media_id: str) -> tuple[bytes, str]:
 
 
 async def handle_message(msg: dict):
-    user = msg["from"]
+    number = msg["from"]  # used only to send the reply; everything else knows the person by a keyed hash
+    user = privacy.person(number)
     kind = msg.get("type")
     try:
-        if kind == "text":
+        if kind in ("audio", "image", "document") and not chat.may_upload(user):
+            reply = chat.CONSENT  # asked before the file is even downloaded
+        elif kind == "text":
             reply = chat.on_text(user, msg["text"]["body"])
         elif kind == "audio":
             data, _ = await download_media(msg["audio"]["id"])
@@ -75,6 +78,6 @@ async def handle_message(msg: dict):
             reply = chat.on_file(user, media["id"], data, media.get("filename", "photo.jpg"), mime)
         else:
             reply = HELP
-        await send_text(user, reply)
+        await send_text(number, reply)
     except Exception as e:  # never leave the user hanging
-        await send_text(user, chat.on_error(e))
+        await send_text(number, chat.on_error(e))

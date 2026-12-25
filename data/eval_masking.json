@@ -1,0 +1,371 @@
+{
+ "languages": "eng+ben+ara",
+ "photos": 24,
+ "sent": 24,
+ "numbers_on_sent_photos": 96,
+ "still_readable_in_sent_images": 0,
+ "still_readable_in_sent_text": 0,
+ "seconds": 42,
+ "rows": [
+  {
+   "n": 1,
+   "photo": "clean",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.6
+  },
+  {
+   "n": 2,
+   "photo": "tilt 2°",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.8
+  },
+  {
+   "n": 3,
+   "photo": "tilt 5°",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "cleaner",
+    "1500",
+    "2027"
+   ],
+   "seconds": 2.1
+  },
+  {
+   "n": 4,
+   "photo": "tilt 8°",
+   "bangla_digits": true,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "১৫০০",
+    "2027"
+   ],
+   "seconds": 2.1
+  },
+  {
+   "n": 5,
+   "photo": "dim",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.5
+  },
+  {
+   "n": 6,
+   "photo": "glare",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "cleaner",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.6
+  },
+  {
+   "n": 7,
+   "photo": "blur",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.7
+  },
+  {
+   "n": 8,
+   "photo": "small",
+   "bangla_digits": true,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "১৫০০",
+    "2027"
+   ],
+   "seconds": 1.4
+  },
+  {
+   "n": 9,
+   "photo": "dim + tilt",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.9
+  },
+  {
+   "n": 10,
+   "photo": "low contrast",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.5
+  },
+  {
+   "n": 11,
+   "photo": "noise",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "cleaner",
+    "1500",
+    "2027"
+   ],
+   "seconds": 2.9
+  },
+  {
+   "n": 12,
+   "photo": "glare + tilt",
+   "bangla_digits": true,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "cleaner",
+    "১৫০০",
+    "2027"
+   ],
+   "seconds": 2.3
+  },
+  {
+   "n": 13,
+   "photo": "clean",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.5
+  },
+  {
+   "n": 14,
+   "photo": "tilt 2°",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "cleaner",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.9
+  },
+  {
+   "n": 15,
+   "photo": "tilt 5°",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "1500",
+    "2027"
+   ],
+   "seconds": 2.5
+  },
+  {
+   "n": 16,
+   "photo": "tilt 8°",
+   "bangla_digits": true,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "cleaner",
+    "১৫০০",
+    "2027"
+   ],
+   "seconds": 2.5
+  },
+  {
+   "n": 17,
+   "photo": "dim",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.7
+  },
+  {
+   "n": 18,
+   "photo": "glare",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.7
+  },
+  {
+   "n": 19,
+   "photo": "blur",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.8
+  },
+  {
+   "n": 20,
+   "photo": "small",
+   "bangla_digits": true,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "১৫০০",
+    "2027"
+   ],
+   "seconds": 1.4
+  },
+  {
+   "n": 21,
+   "photo": "dim + tilt",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "cleaner",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.9
+  },
+  {
+   "n": 22,
+   "photo": "low contrast",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "loader",
+    "1500",
+    "2027"
+   ],
+   "seconds": 1.7
+  },
+  {
+   "n": 23,
+   "photo": "noise",
+   "bangla_digits": false,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "1500",
+    "2027"
+   ],
+   "seconds": 3.1
+  },
+  {
+   "n": 24,
+   "photo": "glare + tilt",
+   "bangla_digits": true,
+   "sent": true,
+   "numbers": 4,
+   "left_in_image": [],
+   "left_in_text": [],
+   "useful_words_read": [
+    "driver",
+    "১৫০০",
+    "2027"
+   ],
+   "seconds": 1.7
+  }
+ ]
+}

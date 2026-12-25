@@ -6,6 +6,7 @@ Production prompts live in `app/prompts.py` (the source of truth). This file rec
 |---|---|---|---|---|
 | EXTRACT_PROMISE | V1 | `app/extract.py` | Groq qwen/qwen3.8-27b (default); Gemini / Claude optional | Voice-note transcript → promise JSON |
 | READ_DOCUMENT | V1 | `app/docreader.py` | Groq qwen/qwen3.8-27b (vision); Gemini / Claude optional | Document photo → promise JSON |
+| READ_DOCUMENT_TEXT | V1 | `app/docreader.py` | same as READ_DOCUMENT | Masked OCR text of a document → promise JSON; tried before the masked photo |
 | EXPLAIN_FLAGS | V1 | `app/explain.py` | Bangla template by default; Gemini / Claude optional | Rule flags → plain-Bangla explanation |
 | ANSWER_PROMPT | V2 | `app/rag.py` | Groq qwen/qwen3.8-27b; grounding check, then word-for-word fallback | Question + retrieved passages → cited Bangla answer |
 | RAG_CONTEXT | V1 | `tools/rag_contexts.py` | Groq qwen/qwen3.8-27b (one-off, offline) | Chunk + document → one context sentence for indexing |

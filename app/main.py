@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from .redact import redact, redact_promise
-from . import asr, config, docreader, explain, extract, record, rules, whatsapp
+from . import asr, config, docreader, explain, extract, privacy, record, rules, whatsapp
 from .docsite import live as docs_live, routes as docs_routes
 from .schema import CheckResult, Promise
 
@@ -27,6 +27,7 @@ app.include_router(docs_routes.router)
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
 BRAND = FRONTEND.parent / "brand"
 log = logging.getLogger("protishruti")
+privacy.install_log_scrubber()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
 
@@ -39,6 +40,10 @@ async def count_requests(request: Request, call_next):
     docs_live.record_request(request.method, getattr(route, "path", "unmatched"), response.status_code,
                              (time.perf_counter() - t) * 1000)
     return response
+
+
+app.add_middleware(privacy.BodyCap)
+app.add_middleware(privacy.Guard)  # outermost: limits, security headers
 
 
 async def _step(label: str, fn, *args, **kwargs):
@@ -54,7 +59,7 @@ async def _step(label: str, fn, *args, **kwargs):
 async def unexpected_error(request: Request, exc: Exception):
     """Always answer in JSON so the page can show the reason; the full traceback goes to the terminal."""
     log.exception("Unhandled error on %s", request.url.path)
-    return JSONResponse(status_code=500, content={"detail": f"Server error: {type(exc).__name__}: {exc}"[:500]})
+    return JSONResponse(status_code=500, content={"detail": privacy.clean(f"Server error: {type(exc).__name__}: {exc}"[:500])})
 
 
 def _read_safely(data: bytes, filename: str, mime: str | None, hint: str | None = None) -> Promise:
@@ -93,7 +98,8 @@ def favicon():
 def health():
     """Liveness check for the host; also reports whether the record hash chain is intact."""
     return {"ok": True, "llm_provider": config.LLM_PROVIDER, "asr_enabled": config.ASR_ENABLED, "asr_backend": config.ASR_BACKEND,
-            "chain_valid": record.verify_chain()}
+            "chain_valid": record.verify_chain(), "record_key": record.key_kind(),
+            "image_masking": config.IMAGE_MASKING and docreader.ocr_ready()}
 
 
 @app.get("/api/public-config")
@@ -102,6 +108,7 @@ def public_config():
     n = config.WA_DISPLAY_NUMBER
     return {"llm_provider": config.LLM_PROVIDER, "asr_enabled": config.ASR_ENABLED,
             "asr_backend": config.ASR_BACKEND, "chain_valid": record.verify_chain(),
+            "consent": privacy.public_consent(), "record_days": config.RECORD_TTL_DAYS if config.RECORD_VAULT else None,
             "whatsapp_number": f"+{n}" if n else None,
             "whatsapp_link": f"https://wa.me/{n}?text=%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF" if n else None}
 
@@ -138,8 +145,9 @@ def ask_topics():
 
 
 @app.post("/api/transcribe")
-async def transcribe(audio: UploadFile = File(...)):
+async def transcribe(audio: UploadFile = File(...), consent: Optional[str] = Form(None)):
     """Speech-to-text only, so the worker can read and correct the text before the check."""
+    privacy.require_web_consent(consent)
     data = await audio.read()
     try:
         heard = (await _step("Speech-to-text", asr.transcribe, data,
@@ -158,15 +166,18 @@ async def check(
     audio: Optional[UploadFile] = File(None),
     documents: list[UploadFile] = File(default_factory=list),
     payslips: list[UploadFile] = File(default_factory=list),
+    consent: Optional[str] = Form(None, description="Consent version; needed with any file"),
 ):
     """Check a promise against documents: rules decide, AI explains; saves a hash-chained Promise Record."""
-    attachments: dict[str, bytes] = {}
+    if documents or payslips or (audio is not None and audio.filename):
+        privacy.require_web_consent(consent)
+    attachments: dict[str, str] = {}  # only fingerprints: the files themselves are dropped after reading
 
     # 1. Promise: from audio, transcript or JSON. A transcript the worker checked wins over
-    # re-transcribing the audio; the audio is still kept in the record.
+    # re-transcribing the audio; the record keeps the audio's SHA-256, never the audio.
     if audio is not None and audio.filename:
         data = await audio.read()
-        attachments[f"audio:{redact(audio.filename)}"] = data
+        attachments[f"audio:{redact(audio.filename)}"] = privacy.file_hash(data)
     if audio is not None and audio.filename and not (transcript or "").strip():
         try:
             heard = (await _step("Speech-to-text", asr.transcribe, data, suffix=Path(audio.filename).suffix or ".ogg"))["text"]
@@ -190,11 +201,11 @@ async def check(
     docs, slips = [], []
     for up in documents:
         b = await up.read()
-        attachments[f"doc:{redact(up.filename or '')}"] = b
+        attachments[f"doc:{redact(up.filename or '')}"] = privacy.file_hash(b)
         docs.append(await _step(f"Reading {redact(up.filename or '')}", _read_safely, b, up.filename, up.content_type))
     for up in payslips:
         b = await up.read()
-        attachments[f"payslip:{redact(up.filename or '')}"] = b
+        attachments[f"payslip:{redact(up.filename or '')}"] = privacy.file_hash(b)
         slips.append(await _step(f"Reading {redact(up.filename or '')}", _read_safely, b, up.filename, up.content_type, hint="payslip"))
     slips += [d for d in docs if d.source == "payslip"]  # a payslip uploaded as a document
     docs = [d for d in docs if d.source != "payslip"]
@@ -218,3 +229,13 @@ def get_record(record_id: str):
     if not record.exists(record_id):
         raise HTTPException(404, "Record not found")
     return record.render_html(record_id)
+
+
+@app.delete("/api/records/{record_id}")
+def delete_record(record_id: str):
+    """The worker's own "delete my data": the record's key is destroyed, so nobody can read it again."""
+    if record.erase(record_id):
+        return {"deleted": True}
+    if record.exists(record_id):  # an old plain record: erasing it would break the chain
+        raise HTTPException(409, "এটি পুরনো ধরনের রেকর্ড, তাই এখান থেকে মোছা যায় না।")
+    raise HTTPException(404, "Record not found")

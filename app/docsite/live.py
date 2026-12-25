@@ -104,7 +104,7 @@ def features() -> list[dict]:
         cooling = time.time() < __import__("app.llm", fromlist=["_down_until"])._down_until
     except Exception:
         cooling = False
-    n_records = len([p for p in config.RECORDS_DIR.glob("*.json") if p.name != "chain.json"])
+    n_records = record.count()
     rag_gen = ai and config.RAG_GENERATE
 
     def f(name, status, detail, module):

@@ -185,6 +185,11 @@ aside.side { position: sticky; top: calc(var(--navh) + 16px); display: grid; gap
 .side .box h3 { font: 400 20px/1.3 var(--display); margin: 0 0 10px; color: #fff; }
 .side .box p { margin: 0; font-size: 15px; }
 .side .box q { display: block; font: italic 400 22px/1.35 var(--display); color: var(--gold-soft); margin-bottom: 8px; quotes: none; }
+.consent { margin: 4px 0 18px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); }
+.consent label { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; cursor: pointer; }
+.consent input { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--green); }
+.consent p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.consent.ask-now { border-color: #C0262D; }
 .status-list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
 .status-list li { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.12); }
 .status-list li:first-child { border-top: 0; }
@@ -805,6 +810,11 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
               </div>
             </div>
 
+            <div class="consent" id="consentBox" hidden>
+              <label for="consent"><input type="checkbox" id="consent"><span><b>আমার বয়স ১৮ বা তার বেশি, আর আমি রাজি।</b> <span class="en" style="display:inline">I am 18 or older and I agree.</span></span></label>
+              <p id="consentText"></p>
+            </div>
+
             <div class="submit">
               <button id="go" class="go" type="submit">যাচাই করুন<small>Check</small></button>
               <p id="status" role="status" aria-live="polite"></p>
@@ -1044,9 +1054,11 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
         <p>যা আমরা করি, আর যা কখনো করি না। What Protishruti does with your information.</p>
       </div>
       <div class="safety-grid">
-        <div><b>পরিচয়ের নম্বর ঢেকে দেওয়া হয়</b><p>লেখা থেকে পাসপোর্ট, NID আর ফোন নম্বর AI-তে যাওয়ার আগেই ঢেকে দেওয়া হয়। ছবিতে এখনো নয়, তাই প্রোটোটাইপে শুধু নমুনা কাগজ দিন।</p></div>
+        <div><b>পরিচয়ের নম্বর ঢেকে দেওয়া হয়</b><p>লেখা আর ছবি থেকে পাসপোর্ট, NID ও ফোন নম্বর আমাদের সার্ভারেই ঢাকার চেষ্টা হয়, তারপর AI-তে যায়। ছবি পরিষ্কার না হলে পাঠানো হয় না। সব ছবিতে নিখুঁত হয় না, নামও ঢাকা হয় না, তাই এখন শুধু নমুনা কাগজ দিন।</p></div>
         <div><b>“নিরাপদ” বলা হয় না</b><p>প্রতিশ্রুতি কখনো বলে না চাকরি বা কাগজ নিরাপদ বা আসল। শুধু বলে কী মিলেছে, কী মেলেনি, আর কী যাচাই করা যায়নি।</p></div>
         <div><b>পরিবর্তন করলে ধরা পড়ে</b><p>প্রতিটি যাচাইয়ের রেকর্ড আগেরটির হ্যাশের সাথে জোড়া। পরে একটি রেকর্ড বদলালে হিসাব মেলে না। তবে সার্ভার যে চালায়, সে পুরো চেইন নতুন করে বানাতে পারে। তাই রেকর্ডটি প্রিন্ট বা PDF করে নিজের কাছে রাখুন।</p></div>
+        <div><b>৩০ দিন পর মুছে যায়</b><p>রেকর্ড তালা দেওয়া (এনক্রিপ্ট করা) অবস্থায় থাকে, ৩০ দিন পর আর খোলা যায় না। চাইলে আগেই মুছতে পারেন। ভয়েস নোট, কাগজের ছবি আর ফোন নম্বর আমরা জমা রাখি না।</p></div>
+        <div><b>আপনার তথ্য যারা পায়</b><p>Groq (AI): ভয়েস নোট, নম্বর ঢাকা লেখা আর দরকার হলে নম্বর ঢাকা ছবি। Meta: WhatsApp-এ যা পাঠান। Render: আমাদের সার্ভার যেখানে চলে। Google: পাতার অক্ষর আনতে আপনার ফোনের ঠিকানা (IP)। আমরা তথ্য বিক্রি করি না।</p></div>
         <div><b>সিদ্ধান্ত আপনার</b><p>প্রতিশ্রুতি তথ্য দেয়, সিদ্ধান্ত আপনার। সন্দেহ হলে টাকা দেওয়ার আগে প্রবাসবন্ধু ১৬১৩৫ বা লিগ্যাল এইড ১৬৬৯৯-এ কথা বলুন।</p></div>
       </div>
     </div>
@@ -1077,10 +1089,28 @@ function bars(el, n, h, cls) {
 bars($('heroWave'), 46, 20); bars($('waBars'), 30, 16);
 
 /* ---------- Server features ---------- */
-let voiceOn = true;
+let voiceOn = true, consentVersion = null;
+const consentKept = () => { try { return localStorage.getItem('consent'); } catch { return null; } };
+/* Uploads need consent once. Returns the version to send, or null after pointing at the box. */
+function consentFor(tell) {
+  if (!consentVersion || $('consent').checked) return consentVersion || '';
+  $('consentBox').classList.add('ask-now'); $('consentBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  tell('আগে নিচের সম্মতির ঘরে টিক দিন। Please tick the consent box first.');
+  return null;
+}
+$('consent').addEventListener('change', e => {
+  $('consentBox').classList.remove('ask-now');
+  try { e.target.checked ? localStorage.setItem('consent', consentVersion) : localStorage.removeItem('consent'); } catch {}
+});
 fetch('/api/public-config').then(r => r.ok ? r.json() : null).then(c => {
   if (!c) return;
   voiceOn = !!c.asr_enabled;
+  if (c.consent && c.consent.required) {
+    consentVersion = c.consent.version;
+    $('consentText').textContent = c.consent.text_bn;
+    $('consent').checked = consentKept() === consentVersion;
+    $('consentBox').hidden = false;
+  }
   $('askMic').hidden = !(voiceOn && navigator.mediaDevices && window.MediaRecorder);
   const ai = c.llm_provider && c.llm_provider !== 'mock';
   $('stVoice').className = voiceOn ? 'on' : '';
@@ -1156,7 +1186,8 @@ $('transcript').addEventListener('input', () => { if (!$('transcript').value.tri
 $('tx').addEventListener('click', async () => {
   const audio = audioInput.files[0];
   if (!audio) { say('আগে একটি ভয়েস নোট দিন।', true); return; }
-  const fd = new FormData(); fd.append('audio', audio);
+  const agreed = consentFor(m => say(m, true)); if (agreed === null) return;
+  const fd = new FormData(); fd.append('audio', audio); fd.append('consent', agreed);
   $('tx').disabled = true;
   say('শুনে লেখা হচ্ছে…');
   try {
@@ -1207,7 +1238,8 @@ const clearDocs = fileZone('documents'), clearSlips = fileZone('payslips');
 /* ---------- Check ---------- */
 f.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const fd = new FormData();
+  const agreed = consentFor(m => say(m, true)); if (agreed === null) return;
+  const fd = new FormData(); fd.append('consent', agreed);
   const audio = audioInput.files[0];
   const transcript = $('transcript').value.trim();
   if (!audio && !transcript) { say('ভয়েস নোট দিন বা দালালের কথা লিখে দিন। Add a voice note or type the promise.', true); return; }
@@ -1445,6 +1477,7 @@ fetch('/api/ask/topics').then(r => r.ok ? r.json() : null).then(d => {
 let askRec = null;
 $('askMic').addEventListener('click', async () => {
   if (askRec && askRec.state === 'recording') { askRec.stop(); return; }
+  const agreed = consentFor(m => { $('askStatus').innerHTML = '<span class="err">' + esc(m) + '</span>'; }); if (agreed === null) return;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const parts = [];
@@ -1455,6 +1488,7 @@ $('askMic').addEventListener('click', async () => {
       $('askMic').classList.remove('on');
       const type = askRec.mimeType || 'audio/webm';
       const fd = new FormData(); fd.append('audio', new File(parts, 'question.' + (type.includes('ogg') ? 'ogg' : type.includes('mp4') ? 'm4a' : 'webm'), { type }));
+      fd.append('consent', agreed);
       $('askStatus').textContent = 'শুনে লেখা হচ্ছে…';
       try {
         const res = await fetch('/api/transcribe', { method: 'POST', body: fd });
@@ -1544,12 +1578,18 @@ function render(d) {
       <a class="tool primary" href="/api/records/${esc(d.record_id)}" target="_blank" rel="noopener">রেকর্ড খুলুন ও প্রিন্ট করুন</a>
       <button type="button" class="tool" id="copyHash">হ্যাশ কপি করুন</button>
       <button type="button" class="tool" id="again">আরেকটি যাচাই</button>
+      <button type="button" class="tool" id="erase">রেকর্ড মুছুন</button>
     </div>` : '';
   $('copyHash')?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(d.record_hash); $('copyHash').textContent = 'কপি হয়েছে'; } catch { $('copyHash').textContent = 'কপি করা যায়নি'; }
   });
+  $('erase')?.addEventListener('click', async () => {
+    if (!confirm('রেকর্ডটি মুছলে আর ফেরত আনা যাবে না। মুছবেন?')) return;
+    const res = await fetch('/api/records/' + encodeURIComponent(d.record_id), { method: 'DELETE' }).catch(() => null);
+    $('record').innerHTML = res && res.ok ? '<h4>রেকর্ড মুছে দেওয়া হয়েছে</h4>' : $('record').innerHTML + '<p class="err">মোছা যায়নি। আবার চেষ্টা করুন।</p>';
+  });
   $('again')?.addEventListener('click', () => {
-    f.reset(); setAudio(null); clearDocs(); clearSlips(); fromVoice = false;
+    const agreedBefore = $('consent').checked; f.reset(); $('consent').checked = agreedBefore; setAudio(null); clearDocs(); clearSlips(); fromVoice = false;
     $('out').hidden = true; say(''); $('check').scrollIntoView(); $('transcript').focus();
   });
 
