@@ -114,7 +114,7 @@ BANGLISH = {
     "verify": "যাচাই", "jachai": "যাচাই", "kivabe": "কীভাবে", "kothay": "কোথায়", "abroad": "বিদেশে",
     "bidesh": "বিদেশে", "bideshe": "বিদেশে", "free": "বিনা", "legal": "আইনি", "aid": "সহায়তা",
     "law": "আইন", "ain": "আইন", "adhikar": "অধিকার", "rights": "অধিকার", "kagoj": "কাগজ",
-    "document": "কাগজ", "passport": "পাসপোর্ট", "job": "কাজ", "kaj": "কাজ", "singapore": "সিঙ্গাপুর",
+    "document": "কাগজ", "passport": "পাসপোর্ট", "job": "কাজ", "kaj": "কাজ", "singapore": "সিঙ্গাপুর", "japan": "জাপান",
     "migrant": "অভিবাসী", "migrants": "অভিবাসী", "migration": "অভিবাসন", "worker": "কর্মী", "workers": "কর্মী",
     "protect": "রক্ষা", "protects": "রক্ষা", "protection": "রক্ষা", "act": "আইন", "bangladesh": "বাংলাদেশ",
     "offer": "অফার", "crime": "অপরাধ", "nalish": "নালিশ", "cambodia": "কম্বোডিয়া",
@@ -525,29 +525,32 @@ def fee_answer(question: str) -> dict | None:
         lo, hi = rows[0], rows[-1]
         lines.append(f"সরকার {bn_money(len(rows))}টি দেশের জন্য সর্বোচ্চ খরচ ঠিক করেছে [1]। সবচেয়ে কম {names[lo[0]]} "
                      f"({bn_money(lo[1])} টাকা), সবচেয়ে বেশি {names[hi[0]]} ({bn_money(hi[1])} টাকা) [1]।")
+        if hi[0] == "SG":
+            lines.append(f"সিঙ্গাপুরের হিসাবে প্রশিক্ষণের খরচও ধরা; তার পরে সবচেয়ে বেশি {names[rows[-2][0]]} ({bn_money(rows[-2][1])} টাকা) [1]।")
         lines.append(f"এর মধ্যে বিমান ভাড়া, পাসপোর্ট ও কল্যাণ ফি ধরা থাকে; প্রতিটি টাকার রসিদ নিন [{cite(rule_src)}]।")
-    elif country == "SG":
-        act = _chunk_hit("fees", "বাস্তবে")
-        sources = [act]
-        lines.append("সিঙ্গাপুরের সরকারি খরচের সীমা নিয়ে আমাদের পাওয়া সূত্রগুলো একমত নয়, তাই আমরা কোনো সংখ্যা বলছি না।")
-        lines.append(f"বাস্তবে ২০১৫–১৮ সালে সিঙ্গাপুরে যেতে গড়ে ৫.৭৪ লাখ টাকা খরচ হয়েছে [1]।")
-        lines.append("সঠিক সীমা জানতে প্রবাসবন্ধু ১৬১৩৫-এ ফোন করুন।")
     elif country not in caps:
         return None
     else:
         name, cap = names[country], caps[country]
-        if country == "SA" and any(w in t for w in WOMAN_DOMESTIC):
+        woman = any(w in t for w in WOMAN_DOMESTIC)
+        if country == "SA" and woman:
             zero = _chunk_hit("fees", "সৌদি আরবে নারী")
             sources = [zero]
             lines.append("সৌদি আরবে নারী গৃহকর্মীর কাছ থেকে অভিবাসন খরচ নেওয়ার কথা নয়: সরকারি চুক্তিতে খরচ শূন্য টাকা (“জিরো কস্ট”) [1]।")
             cap = 0
+        elif country == "SG":  # news reports disagree on this one; the BMET notice gives the figure in two parts
+            sources, part = [_chunk_hit("fees", "বাস্তবে"), table_src], data["breakdown_bdt"]["SG"]
+            lines.append(f"সিঙ্গাপুর যেতে সরকার-নির্ধারিত সর্বোচ্চ খরচ {bn_money(cap)} টাকা: প্রশিক্ষণ {bn_money(part['training'])} আর "
+                         f"অভিবাসন খরচ {bn_money(part['migration'])} টাকা [2]। খবরের কাগজের সংখ্যাগুলো একমত নয়, তাই এখানে বিএমইটির নোটিশের সংখ্যা দেখানো হলো।")
         else:
             lines.append(f"{name} যেতে সরকার-নির্ধারিত সর্বোচ্চ খরচ {bn_money(cap)} টাকা [1]। এর মধ্যে বিমান ভাড়া, পাসপোর্ট ও কল্যাণ ফি ধরা থাকে [{cite(rule_src)}]।")
         if country in actual and not (country == "SA" and cap == 0):
             act = _chunk_hit("fees", "বাস্তবে")
             lines.append(f"বাস্তবে ২০১৫–১৮ সালে {name} যেতে কর্মীরা গড়ে {str(actual[country] / 100000).rstrip('0').rstrip('.').translate(BN)} লাখ টাকা দিয়েছেন, "
                          f"যা সীমার কয়েক গুণ [{cite(act)}]।")
-        if paid:
+        if woman and country != "SA":
+            lines.append("এই সীমা পুরুষ কর্মীর জন্য ঠিক করা। নারী কর্মীর জন্য আলাদা সরকারি সীমা আমরা পাইনি, তাই বেশি-কমের হিসাব করছি না। প্রবাসবন্ধু ১৬১৩৫-এ জেনে নিন।")
+        elif paid:
             over = paid - cap
             compare = {"country": name, "cap_bdt": cap, "paid_bdt": paid, "over_bdt": max(0, over)}
             if over > 0:

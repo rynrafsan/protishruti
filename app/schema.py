@@ -81,7 +81,8 @@ class CheckResult(BaseModel):
 _COUNTRY_NAMES = {
     "saudi arabia": "SA", "ksa": "SA", "saudi": "SA", "malaysia": "MY", "qatar": "QA", "oman": "OM",
     "united arab emirates": "AE", "uae": "AE", "kuwait": "KW", "bahrain": "BH", "singapore": "SG",
-    "jordan": "JO", "lebanon": "LB", "russia": "RU", "cambodia": "KH", "bangladesh": "BD",
+    "jordan": "JO", "lebanon": "LB", "russia": "RU", "iraq": "IQ", "libya": "LY", "egypt": "EG",
+    "maldives": "MV", "brunei": "BN", "japan": "JP", "cambodia": "KH", "bangladesh": "BD",
 }
 
 

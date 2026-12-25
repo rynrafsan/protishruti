@@ -1,0 +1,14 @@
+"""Old tests describe the app without the congress-build privacy settings, so they run with those off.
+New tests (test_cb_*.py) run with the real defaults."""
+import pytest
+
+SETTINGS = ("CONSENT_REQUIRED", "IMAGE_MASKING", "RECORD_VAULT", "RATE_LIMITS", "WEBHOOK_SIGNATURE")
+
+
+@pytest.fixture(autouse=True)
+def privacy_settings(request, monkeypatch):
+    if request.module.__name__.startswith("test_cb_"):
+        return
+    from app import config
+    for name in SETTINGS:
+        monkeypatch.setattr(config, name, False, raising=False)

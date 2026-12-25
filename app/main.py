@@ -109,9 +109,11 @@ def public_config():
 @app.get("/api/legal")
 def legal_info():
     """Cost caps + legal sources for the website's rights section and fee calculator."""
-    from . import legal
+    from . import legal, official
     caps = json.loads((Path(__file__).resolve().parent.parent / "data" / "cost_caps.json").read_text(encoding="utf-8"))
-    return {"caps": caps, "sources": [{"title": t, "url": u} for t, u in legal.LEGAL_SOURCES]}
+    caps["verified_bn"], caps["source_date_bn"] = official.date_bn(caps["verified_on"]), official.date_bn(caps["as_of"])
+    return {"caps": caps, "sources": [{"title": t, "url": u} for t, u in legal.LEGAL_SOURCES],
+            "laws": official.law_links(), "act": {"title": official.ACT_BN, "url": official.ACT_URL}}
 
 
 @app.post("/api/ask")

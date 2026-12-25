@@ -27,6 +27,8 @@ COUNTRY_WORDS = {
     "EG": ["মিসর", "মিশর", "egypt"],
     "MV": ["মালদ্বীপ", "maldives"],
     "BN": ["ব্রুনাই", "brunei"],
+    "SG": ["সিঙ্গাপুর", "singapore"],
+    "JP": ["জাপান", "japan"],
 }
 JOB_WORDS = {
     "factory worker": ["ফ্যাক্টরি", "কারখানা", "factory"],

@@ -24,7 +24,8 @@ LEGAL = {
             f"প্রতিটি টাকার রসিদ চান। বিএমইটি বা জেলা কর্মসংস্থান ও জনশক্তি অফিসে (DEMO) অভিযোগ করুন। {HELP_HOME}।"),
     "R06": ("শুধু বিএমইটি-লাইসেন্সধারী (RL নম্বর আছে এমন) রিক্রুটিং এজেন্সি বিদেশে কর্মী পাঠাতে পারে (বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন ২০১৩, অধ্যায় ৩)।",
             "সরকারি Overseas Employment Platform-এ (oep.gov.bd) RL নম্বর মিলিয়ে নিন। লাইসেন্স না থাকলে টাকা দেবেন না।"),
-    "R07": ("চুক্তির মাধ্যমে অভিবাসন প্রক্রিয়া, কাজের পরিবেশ ও আইনি অধিকারের তথ্য পাওয়া আপনার অধিকার (ধারা ২২)।",
+    "R07": ("এজেন্সিকে কর্মী ও নিয়োগকর্তার মধ্যে লিখিত চুক্তি করাতে হয়; তাতে বেতন, থাকার জায়গা, কাজের মেয়াদ, মৃত্যু বা আঘাতের ক্ষতিপূরণ আর "
+            "যাওয়া-আসার খরচ লেখা থাকবে (ধারা ২২)। যাওয়ার আগে চুক্তি ও অধিকার সম্পর্কে জানা আপনার অধিকার (ধারা ২৬)।",
             "টাকা দেওয়ার বা বিমানে ওঠার আগে নিজের বোঝা ভাষায় লিখিত, স্বাক্ষরিত চুক্তিপত্র চান।"),
     "R08": ("এই দেশে প্রতারণা ও মানবপাচারের খবর বেশি। বাংলাদেশে মানবপাচার প্রতিরোধ ও দমন আইন ২০১২ আছে।",
             f"কাগজ সরকারি সূত্রে যাচাই না করে যাবেন না। জরুরি বিপদে ৯৯৯। {HELP_HOME}।"),
@@ -39,6 +40,9 @@ LEGAL = {
 }
 
 LEGAL_SOURCES = [
+    ("বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন, ২০১৩ (official text, bdlaws.minlaw.gov.bd)", "https://bdlaws.minlaw.gov.bd/act-1131.html"),
+    ("BMET notice: maximum migration cost by country, 8 September 2025", "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91"),
+    ("Ministry order 2017: service charge and migration cost for male workers", "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d"),
     ("The Daily Star: OEMA 2013 sections 22, 27, 28, 29, 31", "https://www.thedailystar.net/node/3391481"),
     ("The Business Standard: OEMA 2013, compensation and criminal cases", "https://www.tbsnews.net/node/260497"),
     ("The Financial Express: BMET complaint and arbitration", "https://thefinancialexpress.com.bd/views/the-migration-grievance-redress-mechanism-1547821416"),

@@ -1,0 +1,5 @@
+# For tools/law_ingest.py and tools/update_check.py (GitHub Actions or your own computer)
+httpx>=0.27
+beautifulsoup4>=4.12
+certifi
+pypdf>=5

@@ -1,0 +1,91 @@
+{
+ "currency": "BDT",
+ "source_url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+ "source_date": "2025-09-08",
+ "read_on": "2026-12-25",
+ "issuer": "BMET, Madaripur district office notice",
+ "payment_rule_and_male_worker_scope": "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d",
+ "legal_review": "pending",
+ "caps": [
+  {
+   "country": "Bahrain",
+   "cap": 97780
+  },
+  {
+   "country": "Brunei",
+   "cap": 120780
+  },
+  {
+   "country": "Egypt",
+   "cap": 120080
+  },
+  {
+   "country": "Iraq",
+   "cap": 129540
+  },
+  {
+   "country": "Japan",
+   "cap": 148500
+  },
+  {
+   "country": "Jordan",
+   "cap": 102780
+  },
+  {
+   "country": "Kuwait",
+   "cap": 106780
+  },
+  {
+   "country": "Lebanon",
+   "cap": 117780
+  },
+  {
+   "country": "Libya",
+   "cap": 145780
+  },
+  {
+   "country": "Malaysia",
+   "cap": 78990
+  },
+  {
+   "country": "Maldives",
+   "cap": 115780
+  },
+  {
+   "country": "Oman",
+   "cap": 100780
+  },
+  {
+   "country": "Qatar",
+   "cap": 100780
+  },
+  {
+   "country": "Russia",
+   "cap": 166640
+  },
+  {
+   "country": "Saudi Arabia",
+   "cap": 165000
+  },
+  {
+   "country": "Singapore",
+   "cap": 262270,
+   "breakdown": {
+    "training": 120800,
+    "migration": 141470
+   }
+  },
+  {
+   "country": "UAE",
+   "cap": 107780
+  }
+ ],
+ "special_cases": [
+  {
+   "country": "Saudi Arabia",
+   "who": "female domestic workers",
+   "cap": 0,
+   "legal_review": "pending"
+  }
+ ]
+}

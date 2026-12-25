@@ -1,6 +1,6 @@
 {
-  "_note": "Government-fixed maximum migration cost per worker in BDT (Bangladesh end). Compiled from news reports of the official circulars; a legal team will verify each figure against the latest Ministry of Expatriates' Welfare circular. Singapore is left out because reports disagree.",
-  "as_of": "2026-11-19",
+  "_note": "Written by tools/build_fees.py from data/official/fees_official.json; do not edit the figures here. Government maximum migration cost per male worker in BDT (Bangladesh end). Legal review pending.",
+  "as_of": "2025-09-08",
   "caps_bdt": {
     "SA": 165000,
     "MY": 78990,
@@ -13,10 +13,12 @@
     "LB": 117780,
     "IQ": 129540,
     "LY": 145780,
-    "EG": 120780,
+    "EG": 120080,
     "MV": 115780,
     "BN": 120780,
-    "RU": 166640
+    "RU": 166640,
+    "SG": 262270,
+    "JP": 148500
   },
   "names_bn": {
     "SA": "সৌদি আরব",
@@ -33,18 +35,22 @@
     "EG": "মিসর",
     "MV": "মালদ্বীপ",
     "BN": "ব্রুনাই",
-    "RU": "রাশিয়া"
+    "RU": "রাশিয়া",
+    "SG": "সিঙ্গাপুর",
+    "JP": "জাপান"
   },
   "special": {
-    "SA": "সৌদি আরবে নারী গৃহকর্মীদের জন্য খরচ শূন্য টাকা (\"জিরো কস্ট\" চুক্তি)। Female domestic workers to Saudi Arabia: zero cost."
+    "SA": "সৌদি আরবে নারী গৃহকর্মীদের জন্য খরচ শূন্য টাকা (\"জিরো কস্ট\" চুক্তি)। Female domestic workers to Saudi Arabia: zero cost.",
+    "SG": "এর মধ্যে প্রশিক্ষণ ১,২০,৮০০ টাকা আর অভিবাসন খরচ ১,৪১,৪৭০ টাকা।"
   },
   "sources": {
-    "SA": "https://www.thedailystar.net/frontpage/saudi-job-tk-165-lakh-1278076",
-    "MY": "https://www.tbsnews.net/node/454158",
-    "_list": "https://www.dhakatribune.com/bangladesh/399203/highest-costs-lowest-returns-bangladeshi",
+    "SA": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+    "MY": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+    "_list": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
     "_list2": "https://thefinancialexpress.com.bd/economy/record-number-of-workers-went-abroad-in-2017-1516033631",
     "_zero_cost": "https://www.thedailystar.net/node/2959876",
-    "_actual": "https://www.thedailystar.net/node/2959876"
+    "_actual": "https://www.thedailystar.net/node/2959876",
+    "_official": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91"
   },
   "actual_avg_bdt": {
     "SA": 436000,
@@ -53,5 +59,22 @@
     "OM": 308000,
     "SG": 574000
   },
-  "actual_note": "Average actually paid per worker, Bangladesh Bureau of Statistics cost-of-migration survey 2015-18, as reported by The Daily Star."
+  "actual_note": "Average actually paid per worker, Bangladesh Bureau of Statistics cost-of-migration survey 2015-18, as reported by The Daily Star.",
+  "verified_on": "2026-12-25",
+  "official_url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+  "scope_url": "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d",
+  "issuer": "BMET, Madaripur district office notice",
+  "breakdown_bdt": {
+    "SG": {
+      "training": 120800,
+      "migration": 141470
+    }
+  },
+  "zero_cost": [
+    {
+      "country": "SA",
+      "who": "female domestic workers",
+      "cap": 0
+    }
+  ]
 }

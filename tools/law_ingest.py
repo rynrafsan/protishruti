@@ -30,6 +30,10 @@ SUFFIX = {"ক": "A", "খ": "B", "গ": "C", "ঘ": "D"}
 MOJIBAKE = re.compile(r"\ufffd|Ã|à¦|à§|[\u0080-\u009f]")
 
 
+# Defects on the official page itself, repaired one known word at a time and written in the file ("repairs").
+KNOWN_DEFECTS = {("act-1131", "43"): [("ল\x8dঘন", "লঙ্ঘন")]}
+
+
 def tidy(text: str) -> str:
     """Same words, one space between them. Nothing else is changed."""
     text = unicodedata.normalize("NFC", text.replace("\xa0", " "))
@@ -131,8 +135,13 @@ def ingest_act(f, law: dict, refresh: bool, log: list) -> list[dict]:
         raw = page(f, f"{act_id}/{ln['section']}", ln["url"], refresh, log)
         if not raw:
             continue
+        repairs: list[str] = []
         try:
             sec = parse_section(of.decode(raw[0]))
+            for wrong, right in KNOWN_DEFECTS.get((act_id, ln["section"]), []):
+                if wrong in sec["text"]:
+                    sec["text"] = sec["text"].replace(wrong, right)
+                    repairs.append(f"control character in the official page removed: {right}")
             bad = problems(sec, ln["section_bn"])
         except (ValueError, UnicodeDecodeError) as e:
             sec, bad = {"act": law["title"], "chapter": "", "title": ln["title"], "text": "", "amendments": []}, [str(e)]
@@ -141,6 +150,8 @@ def ingest_act(f, law: dict, refresh: bool, log: list) -> list[dict]:
                "amendments": sec["amendments"], "url": ln["url"], "fetched_at": raw[1]["fetched_at"],
                "raw_sha256": raw[1]["sha256"], "content_hash": content_hash(sec["text"]),
                "status": "rejected: " + "; ".join(bad) if bad else "exact_text"}
+        if repairs:
+            rec["repairs"] = repairs
         write_json(LAWS / act_id / f"{ln['section']}.json", rec)
         rows.append(rec)
     return rows

@@ -1,0 +1,99 @@
+{
+ "note": "Pages for law_ingest.py and update_check.py. opened=true means the page was read on 24-25 Dec 2026; open the rest before use.",
+ "laws": [
+  {
+   "id": "act-1131",
+   "title": "Overseas Employment and Migrants Act 2013",
+   "url": "https://bdlaws.minlaw.gov.bd/act-1131.html",
+   "type": "index",
+   "opened": true,
+   "key_sections": {
+    "21": "https://bdlaws.minlaw.gov.bd/act-1131/section-43288.html",
+    "22": "https://bdlaws.minlaw.gov.bd/act-1131/section-43291.html",
+    "26": "https://bdlaws.minlaw.gov.bd/act-1131/section-43298.html",
+    "27": "https://bdlaws.minlaw.gov.bd/act-1131/section-43299.html",
+    "28": "https://bdlaws.minlaw.gov.bd/act-1131/section-43301.html",
+    "29": "https://bdlaws.minlaw.gov.bd/act-1131/section-43302.html",
+    "31": "https://bdlaws.minlaw.gov.bd/act-1131/section-43321.html",
+    "32": "https://bdlaws.minlaw.gov.bd/act-1131/section-43326.html",
+    "33": "https://bdlaws.minlaw.gov.bd/act-1131/section-43327.html",
+    "33A": "https://bdlaws.minlaw.gov.bd/act-1131/section-52938.html",
+    "35": "https://bdlaws.minlaw.gov.bd/act-1131/section-43334.html",
+    "35A": "https://bdlaws.minlaw.gov.bd/act-1131/section-54317.html",
+    "41": "https://bdlaws.minlaw.gov.bd/act-1131/section-43340.html",
+    "43": "https://bdlaws.minlaw.gov.bd/act-1131/section-43307.html"
+   }
+  },
+  {
+   "id": "act-1459",
+   "title": "2023 amendment",
+   "url": "https://bdlaws.minlaw.gov.bd/act-1459.html",
+   "opened": false
+  },
+  {
+   "id": "act-1671",
+   "title": "2026 amendment, Act No. 42",
+   "url": "https://bdlaws.minlaw.gov.bd/act-print-1671.html",
+   "opened": true
+  }
+ ],
+ "notices": [
+  {
+   "id": "fee-caps",
+   "url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
+   "opened": true
+  },
+  {
+   "id": "fee-order-2017",
+   "url": "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d",
+   "opened": true
+  },
+  {
+   "id": "saudi-skill-test",
+   "url": "https://bmet.madaripur.gov.bd/pages/notices/69956b6ff2b99fa8d157d151",
+   "opened": true
+  }
+ ],
+ "watch_lists": [
+  {
+   "id": "ministry-notices",
+   "url": "https://probashi.gov.bd/pages/notices"
+  },
+  {
+   "id": "bmet-home",
+   "url": "https://bmet.gov.bd/"
+  },
+  {
+   "id": "agency-licences",
+   "url": "https://raims.oep.gov.bd/agencies",
+   "caution": "no public API seen; ask permission before bulk reading"
+  }
+ ],
+ "worker_check_links": [
+  {
+   "country": "Saudi Arabia",
+   "url": "https://visa.mofa.gov.sa/Enjaz/GetVisaInformation/Org"
+  },
+  {
+   "country": "UAE",
+   "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud"
+  },
+  {
+   "country": "Qatar",
+   "url": "https://portal.moi.gov.qa/wps/portal/MOIInternet/services/inquiries/visaservices"
+  },
+  {
+   "country": "Singapore",
+   "url": "https://www.mom.gov.sg/check-wp"
+  }
+ ],
+ "phones": {
+  "probash_bondhu": "16135",
+  "probash_bondhu_from_abroad": "+8809610102030",
+  "legal_aid": "16699",
+  "emergency": "999"
+ },
+ "allowed_domains": [
+  "*.gov.bd"
+ ]
+}
