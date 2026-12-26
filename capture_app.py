@@ -239,25 +239,41 @@ def attach_visa():
     for _ in range(3):
         if in_app(): break
         shell("input keyevent 4"); rest(1.5)
-    if seen("নমুনা .json", part=True): return True
+    return visa_attached()
+
+
+def visa_attached():
+    """Exact match: the app's own help text also contains the words "নমুনা .json"."""
+    if seen("নমুনা .json"): return True
     swipe(-0.3)
-    return bool(scroll_to("নমুনা .json", part=True, tries=3))
+    return bool(scroll_to("নমুনা .json", tries=4))
+
+
+def visa_link():
+    """The phone's own link to the sample visa, so it can be shared without opening the file list."""
+    out = shell("content query --uri content://media/external/file --projection _id --where \"_data='%s'\"" %
+                VISA_ON_PHONE.replace("/sdcard/", "/storage/emulated/0/"), check=False)
+    found = re.search(r"_id=(\d+)", out)
+    return "content://media/external/file/" + found.group(1) if found else None
 
 
 def film_check():
     say("3/3  Checking a promise")
     fresh_start()
     script = OUT / "share.sh"
-    script.write_bytes(("am start -a android.intent.action.SEND -t text/plain -n %s/.MainActivity --es android.intent.extra.TEXT '%s'\n" % (PKG, PROMISE)).encode("utf-8"))
+    link = visa_link()
+    visa = "-d %s --eu android.intent.extra.STREAM %s --grant-read-uri-permission" % (link, link) if link else ""
+    script.write_bytes(("am start -a android.intent.action.SEND -t text/plain -n %s/.MainActivity --es android.intent.extra.TEXT '%s' %s\n" % (PKG, PROMISE, visa)).encode("utf-8"))
     adb("push", str(script), TMP + "share.sh"); script.unlink()
     shell("sh %sshare.sh; rm -f %sshare.sh" % (TMP, TMP))
     add = wait_for("যাচাইয়ে যোগ করুন", 15) or scroll_to("যাচাইয়ে যোগ করুন")
     if not add: notes.append("The sample promise could not be shared into the app."); return
     tap(add); rest(2)
-    if not attach_visa(): notes.append("The sample visa was not attached, so driver and loader will not appear.")
+    if not visa_attached() and not attach_visa(): notes.append("The sample visa was not attached, so driver and loader will not appear.")
     for _ in range(5): swipe(-0.45, 400)
     with Clip("app-check"):
         rest(1.5); picture("app-check")
+        if scroll_to("নমুনা .json"): rest(1.5); picture("app-visa")
         go = scroll_to("যাচাই করুন", tries=12)
         if not go: notes.append("The check button was not found."); return
         rest(0.8); tap(go); rest(1.5)
@@ -292,7 +308,8 @@ def main():
             sample.write_text(json.dumps(VISA, indent=2), encoding="utf-8")
             adb("push", str(sample), VISA_ON_PHONE); sample.unlink()
             shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://" + VISA_ON_PHONE, check=False)
-        for film in (film_home, film_fees, film_check): film()
+        films = {"home": film_home, "fees": film_fees, "check": film_check}
+        for name in [a for a in sys.argv[1:] if a in films] or films: films[name]()  # e.g. "check" records only that part
     finally:
         if zen == "0": shell("cmd notification set_dnd off", check=False)
         if awake.isdigit(): shell("settings put global stay_on_while_plugged_in " + awake, check=False)
