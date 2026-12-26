@@ -19,6 +19,7 @@ A prototype that checks what a broker promised a Bangladeshi migrant worker agai
 - `app/explain.py` — flags → Bangla text (LLM or template).
 - `app/record.py` — SHA-256 hash-chained records + HTML view.
 - `app/main.py` — FastAPI: `/api/check`, `/api/records/{id}`, `/health`; `app/chat.py` — the channel-neutral conversation; `app/whatsapp.py` — webhook, a thin adapter over it.
+- `app/chat_menu.py` — the WhatsApp menu, buttons and step-by-step forms for every website tool (`FEATURE_CHAT_MENU`). It calls the website's own functions; a new website tool needs a row in `MAIN`/`MORE` and a function in `PARTS`.
 - `app/calm.py` — calm reply when a text has nothing to check (insult, random text); raises no flags.
 - `app/law_search.py` — exact sections of the 2013 Act (`/api/law/{section}`); `app/numbers_check.py` — every number in a draft must be in the official text.
 - `app/passages.py` + `app/docsite/review.py` — approval queue at `/docs/admin/review`; only approved passages reach the assistant, with a label.

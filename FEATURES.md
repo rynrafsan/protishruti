@@ -17,6 +17,13 @@ State on 25 December 2026, branch `congress-build`. Nothing is pushed or deploye
 | A calm reply to insults or random text, without a check or a record; angry messages with real facts are checked | Both, WhatsApp |
 | Printable record that shows if it was changed | Both |
 
+### WhatsApp
+| Feature | Where |
+|---|---|
+| Menu with buttons for the website's tools: check, questions (text or voice), fee calculator, complaint draft with a printable page, deadlines, law sections, questions for everyone, official links, helplines, last record, erase, daily check | WhatsApp |
+| Shows what it heard and what it read, so mistakes are corrected before the check | WhatsApp |
+| Not possible there: reading answers aloud (it needs the phone's own Bangla voice) | – |
+
 ### Money, law and complaint
 | Feature | Where |
 |---|---|

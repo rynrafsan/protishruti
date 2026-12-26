@@ -146,7 +146,8 @@ def public_config():
             "consent": privacy.public_consent(), "record_days": config.RECORD_TTL_DAYS if config.RECORD_VAULT else None,
             "features": {"complaint": config.FEATURE_COMPLAINT, "law_search": config.FEATURE_LAW_SEARCH,
                          "update_notice": config.FEATURE_UPDATE_NOTICE, "read_aloud": config.FEATURE_READ_ALOUD,
-                         "check_links": config.FEATURE_CHECK_LINKS, "public_qa": config.FEATURE_PUBLIC_QA},
+                         "check_links": config.FEATURE_CHECK_LINKS, "public_qa": config.FEATURE_PUBLIC_QA,
+                         "chat_menu": config.FEATURE_CHAT_MENU},
             "app": app_download(),
             "whatsapp_number": f"+{n}" if n else None,
             "whatsapp_link": f"https://wa.me/{n}?text=%E0%A6%B8%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%AF%E0%A7%8D%E0%A6%AF" if n else None}
@@ -372,6 +373,16 @@ def complaint_draft(
     draft = complaint.build(body, complaint.payments_from_form(amount, date, paid_to, method, receipt), worker, country,
                             papers_held, abroad)
     return HTMLResponse(complaint.render(draft, lost_record=bool(rid) and body is None), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/complaint/{token}", response_class=HTMLResponse)
+def complaint_from_chat(token: str):
+    """The printable page of a draft made in WhatsApp. Kept in memory for an hour."""
+    _complaint_on()
+    d = complaint.kept(token)
+    if d is None:
+        raise HTTPException(404, "খসড়াটির মেয়াদ শেষ। WhatsApp-এ আবার বানান।")
+    return HTMLResponse(complaint.render(d), headers={"Cache-Control": "no-store"})
 
 
 @app.get("/complaint/demo", response_class=HTMLResponse)

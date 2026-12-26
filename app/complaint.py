@@ -8,6 +8,9 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import secrets
+import threading
+import time
 from calendar import monthrange
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -353,6 +356,73 @@ def demo() -> dict:
     digest = hashlib.sha256(json.dumps(result, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
     body = {"record_id": DEMO_ID, "hash": digest, "created_utc": datetime.now(timezone.utc).date().isoformat(), "result": result}
     return build(body, [Payment(450000, "2026-11-10", "broker", "cash", "no")], worker="male")
+
+
+# ---------------------------------------------------------------- the draft in a chat
+def render_text(d: dict) -> str:
+    """The same draft as render(), as a chat message."""
+    p, o = d["promise"], d["over"]
+    salary = p.get("monthly_salary") or {}
+    said = [("দেশ", d["country_bn"]), ("কাজ", p.get("job_title")),
+            ("মাসিক বেতন", f"{money(salary['amount'])} {salary.get('currency') or ''}".strip() if salary.get("amount") else ""),
+            ("কর্মী", d["worker_bn"]), ("এজেন্সির RL নম্বর", p.get("agency_license_no"))]
+    specimen = d["record_id"] == DEMO_ID
+    out = ["*অভিযোগের খসড়া*" + (" (নমুনা · SPECIMEN, সব তথ্য বানানো)" if specimen else "") + f"\n{official.ACT_BN}, ধারা ৪১",
+           "নাম, ঠিকানা, ফোন আর যাঁর বিরুদ্ধে অভিযোগ তাঁর নাম কাগজে হাতে লিখবেন। এখানে লিখবেন না।"]
+    if any(v for _, v in said):
+        out.append("*কী বলা হয়েছিল*\n" + "\n".join(f"{k}: {v}" for k, v in said if v))
+    if d["transcript"]:
+        out.append(f"“{d['transcript']}”")
+    if d["flags"]:
+        out.append("*কাগজে যা মেলেনি*\n" + "\n".join(
+            f"• {f['title_bn']}" + (f"। বলা হয়েছিল: {f['promised']}" if f.get("promised") else "") + (f"। পাওয়া গেছে: {f['found']}" if f.get("found") else "")
+            for f in d["flags"]))
+    elif d["record_id"]:
+        out.append("দেখানো কাগজে অমিল পাওয়া যায়নি। এর মানে চাকরিটি নিরাপদ, তা নয়।")
+    rows = [f"• {money(x.amount) + ' টাকা' if x.amount is not None else 'পরিমাণ লেখা নেই'}"
+            + "".join(f", {v}" for v in (official.date_bn(x.date), PAID_TO.get(x.paid_to), METHODS.get(x.method)) if v)
+            + (f", রসিদ {RECEIPT[x.receipt]}" if x.receipt else "") for x in d["payments"]]
+    pay = rows + ([f"মোট: {money(d['total'])} টাকা"] if d["total"] is not None else [])
+    pay += [f"*{OVER_LABEL}: {money(o.over)} টাকা*"] if o.over is not None else []
+    pay += [o.note + (f" সূত্র: বিএমইটির নোটিশ, {official.date_bn(caps()['as_of'])}, {caps()['official_url']}" if o.cap else "")]
+    pay += [f"⚠ {' '.join(d['warnings'])} {PAYMENT_RULE} {caps()['scope_url']}"] if d["warnings"] else []
+    out.append("*টাকার হিসাব*\n" + "\n".join(pay))
+    out.append("*আইনের যেসব ধারা প্রযোজ্য হতে পারে*\n" + "\n".join(f"• {s['label']}: {s['why']}\n{s['url']}" for s in d["sections"]))
+    out.append("*আমি যা চাই*\n" + "\n".join(f"{str(i).translate(BN)}. {a}" for i, a in enumerate(d["asks"], 1)))
+    out.append("*প্রমাণ*\n" + "\n".join(f"{k}: {v}" for k, v in d["evidence"]))
+    if d["record_id"] and not specimen:
+        out.append(f"রেকর্ডের তারিখ: {d['created_bn']}\nহ্যাশ (SHA-256): {d['hash']}")
+    return "\n\n".join(out + [DISCLAIMER, FILING])
+
+
+# A chat has no form to post, so its printable page waits here for an hour: in memory only, never in a file.
+KEEP_S, MAX_KEPT = 3600, 500
+_kept: dict[str, tuple[float, str, dict]] = {}  # token -> (until, whose, draft)
+_kept_lock = threading.Lock()
+
+
+def keep(d: dict, owner: str) -> str:
+    """An address nobody can guess for one draft."""
+    token, now = secrets.token_urlsafe(24), time.time()
+    with _kept_lock:
+        for t in [t for t, (until, _, _) in _kept.items() if until < now]:
+            del _kept[t]
+        while len(_kept) >= MAX_KEPT:
+            del _kept[next(iter(_kept))]
+        _kept[token] = (now + KEEP_S, owner, d)
+    return token
+
+
+def kept(token: str) -> dict | None:
+    with _kept_lock:
+        until, _, d = _kept.get(token, (0, "", None))
+        return d if until > time.time() else None
+
+
+def forget(owner: str) -> None:
+    with _kept_lock:
+        for t in [t for t, (_, who, _) in _kept.items() if who == owner]:
+            del _kept[t]
 
 
 def render(d: dict, *, lost_record: bool = False) -> str:

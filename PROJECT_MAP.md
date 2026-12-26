@@ -23,6 +23,7 @@ Written on 25 December 2026, at the start of the congress build. Baseline commit
 | Route | What it is |
 |---|---|
 | `GET /complaint/demo`, `POST /api/complaint` | Sample complaint; a draft from a record and the form |
+| `GET /api/complaint/{token}` | Printable page of a draft made in WhatsApp; in memory, for an hour |
 | `GET /api/deadline`, `/api/deadline.ics` | Section 41 dates, calendar file |
 | `GET /api/law/{section}` | One section of the Act, word for word |
 | `GET /status`, `/api/official-status` | Public status of the daily check |
@@ -34,6 +35,8 @@ Written on 25 December 2026, at the start of the congress build. Baseline commit
 ## WhatsApp flow
 
 `app/whatsapp.py` receives and sends; `app/chat.py` holds the conversation: text or voice = the promise, photo = a paper, `check`/`যাচাই` = run, `help`/`সাহায্য` = help, `প্রশ্ন …` or `? …` = a rights question.
+
+With `FEATURE_CHAT_MENU` (on by default) `app/chat_menu.py` answers first. `মেনু` shows buttons for: check, rights questions, fee calculator, complaint draft, deadlines, law sections, questions for everyone, help, official visa pages, last record, erase, sample complaint, daily check, privacy and the app. A choice can be tapped, typed as its number, or typed as its words. `বাতিল` leaves a form.
 
 ## Rules engine (`app/rules.py`)
 

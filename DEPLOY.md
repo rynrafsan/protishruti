@@ -47,7 +47,7 @@ Then check:
 1. `/health` answers, and `record_key` is `set`.
 2. The script in `DEMO.md` works on the live site.
 3. A JPG of a specimen paper is read. This is the heaviest step, and it has not been tried on Render itself.
-4. A WhatsApp message gets an answer.
+4. A WhatsApp message gets an answer: send `মেনু`, tap "খরচের হিসাব" and finish it, then make a complaint draft and open its link. `FEATURE_CHAT_MENU=false` brings back the small bot.
 5. The app downloads, installs and opens on a real phone.
 
 ## 4. Start the daily check

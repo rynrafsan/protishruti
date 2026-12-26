@@ -1194,9 +1194,9 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
           <div class="chat-head"><div class="av">প্র</div><div><b>প্রতিশ্রুতি</b><small>সাধারণত কয়েক সেকেন্ডে উত্তর দেয়</small></div></div>
           <div class="chat">
             <div class="msg me"><div class="vn"><span class="play"></span><span class="bars" id="waBars"></span><span>০:১৪</span></div><time>১০:২১</time></div>
-            <div class="msg bot">ভয়েস নোট পাওয়া গেছে। আমি যা বুঝেছি তা 'check' দিলে দেখাব।<time>১০:২১</time></div>
+            <div class="msg bot">আমি শুনেছি: “সৌদিতে ড্রাইভারের কাজ, ৪ লাখ টাকা দিয়েছি।” ভুল থাকলে আবার বলুন।<time>১০:২১</time></div>
             <div class="msg me"><div class="photo">VISA · SPECIMEN</div>ভিসার ছবি<time>১০:২২</time></div>
-            <div class="msg bot">কাগজ পাওয়া গেছে। আরও থাকলে পাঠান, না হলে 'check' লিখুন।<time>১০:২২</time></div>
+            <div class="msg bot">কাগজ পাওয়া গেছে (ভিসা)। আরও থাকলে পাঠান, না হলে 'যাচাই' দিন।<time>১০:২২</time></div>
             <div class="msg me">যাচাই<time>১০:২৩</time></div>
             <div class="msg bot"><span class="flagline">• কাগজে লেখা কাজ আর প্রতিশ্রুত কাজ আলাদা</span><br><span class="flagline">• সরকার-নির্ধারিত খরচের চেয়ে বেশি টাকা নেওয়া হয়েছে</span><br><br>আপনার করণীয়: টাকা দেওয়ার আগে লিখিত ও স্বাক্ষরিত চুক্তিপত্র চান।<br><br>রেকর্ড: …/api/records/a1b2c3<time>১০:২৩</time></div>
           </div>
@@ -1212,6 +1212,7 @@ main > section, #top, #fees, #slip { scroll-margin-top: calc(var(--navh) + 8px);
           <li><div><b>ভিসা ও চুক্তির ছবি পাঠান</b><span>পুরো পাতা যেন ছবিতে আসে।</span></div></li>
           <li><div><b><kbd>যাচাই</kbd> লিখে পাঠান</b><span>ফলাফল আর রেকর্ডের লিংক ফেরত আসবে। সাহায্য লাগলে <kbd>সাহায্য</kbd> লিখুন।</span></div></li>
         </ol>
+        <p id="waAll" hidden><b>ওয়েবসাইটের কাজগুলো WhatsApp-এও করা যায়।</b> <kbd>মেনু</kbd> লিখলে তালিকা আসবে: অধিকার নিয়ে প্রশ্ন, খরচের হিসাব, অভিযোগের খসড়া, সময়সীমা, আইনের ধারা, সবার প্রশ্ন আর হেল্পলাইন।</p>
         <div class="wa-cta" id="waCta">
           <p class="pilot" id="waPilot">পরীক্ষামূলক পর্যায়: WhatsApp নম্বরটি এখন একটি ছোট পরীক্ষক দলের জন্য খোলা। <span class="en" style="color:#A9C6B9">Pilot: the WhatsApp number is open to a small test group for now.</span></p>
         </div>
@@ -1337,6 +1338,7 @@ fetch('/api/public-config').then(r => r.ok ? r.json() : null).then(c => {
     $('voiceOff').hidden = false;
     $('recBtn').disabled = true; $('tx').disabled = true;
   }
+  $('waAll').hidden = !(c.features && c.features.chat_menu);
   if (c.whatsapp_number) {
     $('waCta').innerHTML = `<a class="btn btn-gold" href="${esc(c.whatsapp_link)}" target="_blank" rel="noopener">WhatsApp-এ চ্যাট শুরু করুন</a><span class="wa-num">${esc(c.whatsapp_number)}</span>`;
   }

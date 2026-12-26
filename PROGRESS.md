@@ -15,6 +15,7 @@ Read this and `CLAUDE.md` first if your context was cleared. Plan: `MASTER_PROMP
 | 6 Read aloud, official check links | done on the website and in the app |
 | 7 Questions for everyone | done on the website and in the app, with 9 samples |
 | 8 Freeze and rehearse | done: `DEMO.md`, `JUDGE_QA.md`, `DEPLOY.md`, `FEATURES.md` |
+| Added on request | The website's tools on WhatsApp: menu, buttons, forms (`app/chat_menu.py`, 26 Dec 2026). Not yet tried with a real WhatsApp number |
 | Added on request | "অ্যান্ড্রয়েড অ্যাপ নামান" on the website (`tools/publish_apk.py`, `/download/protishruti.apk`) |
 
 ## Scores (25 Dec 2026)
@@ -57,7 +58,9 @@ If everything were approved the old benchmark would fall to 38/41 first hits (41
 - Check links: the Saudi, Qatari and Singaporean pages opened in a browser. The UAE page answered a plain request with its full text but timed out in the test browser; its link is kept.
 - The 9 sample questions are our own and were not approved one by one by a person. Their label says both things.
 - Questions waiting for approval are a file on the server: lost at a restart on Render's free plan. Approving with `DOCS_GITHUB_*` set makes a commit, which starts a deploy.
-- Read aloud is not on the printed record and complaint pages. WhatsApp cannot send a question for everyone.
+- Read aloud is not on the printed record and complaint pages. WhatsApp can now send a question for everyone, after a preview.
+- WhatsApp menu: old tests run with `FEATURE_CHAT_MENU` off, like the calm reply; new ones are in `tests/test_cb_chat_menu.py`. A draft made in the chat waits in memory for an hour behind an address nobody can guess, because a chat has no form to post; "মুছুন" removes it at once. The last record's ID stays in the session for up to 24 hours. Sessions are in memory, so a restart in the middle of a form starts it again.
+- WhatsApp answers now run beside the event loop; before, one slow AI answer blocked the whole website. Meta's repeated deliveries are answered once, and long answers are split instead of cut at 4000 characters.
 - Phase 8 found and fixed: English "Failed to fetch" and raw server errors shown to the worker, a result page 5 px too wide at 360 px, and an uncompressed 160 KB page (on a 400 kbit/s connection, all data now arrives in about 6 s instead of 12 s).
 - One test floods the server on purpose, and its count could block a later test in the same process. `tests/conftest.py` now empties the counter between tests; no expectation changed.
 - Menu: folds behind a "মেনু" button whenever its links do not fit in one line (measured, not a fixed width). Pages checked from 280 to 2560 px.

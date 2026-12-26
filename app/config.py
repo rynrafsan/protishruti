@@ -74,6 +74,7 @@ FEATURE_CHECK_LINKS = _flag("FEATURE_CHECK_LINKS", True)  # links to foreign gov
 FEATURE_APP_DOWNLOAD = _flag("FEATURE_APP_DOWNLOAD", True)  # "অ্যাপ নামান": hidden while there is no APK and no link
 APP_DOWNLOAD_URL = os.getenv("APP_DOWNLOAD_URL", "").split("#")[0].strip()  # e.g. a Play Store page; empty = the APK in frontend/download
 FEATURE_CALM_REPLY = _flag("FEATURE_CALM_REPLY", True)  # an insult or random text gets a calm reply, not a check
+FEATURE_CHAT_MENU = _flag("FEATURE_CHAT_MENU", True)  # WhatsApp: menu, buttons and every website tool; off = only check, question, delete
 FEATURE_PUBLIC_QA = _flag("FEATURE_PUBLIC_QA", True)  # সবার প্রশ্ন: approved questions, and sending one without a name
 OFFICIAL_STATUS_URL = os.getenv("OFFICIAL_STATUS_URL", "").split(" #")[0].strip()  # status.json of the daily check
 FEATURE_REVIEWED_PASSAGES = _flag("FEATURE_REVIEWED_PASSAGES", True)  # approved passages (none until a person approves)
