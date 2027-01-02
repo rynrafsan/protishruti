@@ -1,6 +1,6 @@
 {
- "checked_at": "2027-01-01T14:11:45+06:00",
- "last_ok": "2027-01-01T14:11:45+06:00",
+ "checked_at": "2027-01-02T13:42:04+06:00",
+ "last_ok": "2027-01-02T13:42:04+06:00",
  "sources": {
   "act-1131": {
    "title": "Overseas Employment and Migrants Act 2013",
@@ -9,8 +9,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -21,8 +21,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -33,8 +33,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -45,8 +45,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -57,8 +57,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -69,10 +69,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectTimeout: timed out"
+   "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
   "act-1131/4": {
    "title": "ধারা ৪: অভিবাসন",
@@ -81,8 +81,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -93,8 +93,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -105,8 +105,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -117,10 +117,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectTimeout: timed out"
+   "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
   "act-1131/8": {
    "title": "ধারা ৮: অভিবাসন সংক্রান্ত নিষেধাজ্ঞা",
@@ -129,8 +129,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -141,8 +141,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -153,10 +153,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectError: [Errno 104] Connection reset by peer"
+   "error": "ConnectTimeout: timed out"
   },
   "act-1131/11": {
    "title": "ধারা ১১: লাইসেন্সের মেয়াদ ও নবায়ন",
@@ -165,8 +165,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -177,8 +177,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -189,8 +189,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -201,10 +201,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectTimeout: timed out"
+   "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
   "act-1131/14A": {
    "title": "ধারা ১৪ক: সাব-এজেন্ট বা প্রতিনিধি নিয়োগ, ইত্যাদি",
@@ -213,8 +213,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -225,8 +225,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -237,8 +237,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -249,8 +249,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -261,8 +261,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -273,8 +273,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -285,8 +285,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -297,8 +297,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -309,8 +309,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -321,8 +321,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -333,10 +333,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectError: [Errno 104] Connection reset by peer"
+   "error": "ConnectTimeout: timed out"
   },
   "act-1131/25": {
    "title": "ধারা ২৫: অভিবাসন বিষয়ক দ্বিপাক্ষিক চুক্তি",
@@ -345,8 +345,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -357,8 +357,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -369,8 +369,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -381,10 +381,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectError: [Errno 104] Connection reset by peer"
+   "error": "ConnectTimeout: timed out"
   },
   "act-1131/29": {
    "title": "ধারা ২৯: দেশে ফিরিয়া আসিবার অধিকার",
@@ -393,8 +393,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -405,8 +405,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -417,8 +417,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -429,8 +429,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -441,8 +441,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -453,8 +453,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -465,8 +465,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -477,8 +477,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -489,10 +489,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectError: [Errno 104] Connection reset by peer"
+   "error": "ConnectTimeout: timed out"
   },
   "act-1131/35A": {
    "title": "ধারা ৩৫ক: অন্যান্য অপরাধের দণ্ড",
@@ -501,8 +501,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -513,8 +513,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -525,8 +525,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -537,8 +537,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -549,8 +549,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -561,10 +561,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectTimeout: timed out"
+   "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
   "act-1131/41": {
    "title": "ধারা ৪১: সরকারের নিকট অভিযোগ উত্থাপন",
@@ -573,8 +573,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -585,8 +585,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -597,8 +597,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -609,10 +609,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectTimeout: timed out"
+   "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
   "act-1131/45": {
    "title": "ধারা ৪৫: অসুবিধা দূরীকরণে সরকারের ক্ষমতা",
@@ -621,8 +621,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -633,10 +633,10 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectTimeout: timed out"
+   "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
   "act-1131/47": {
    "title": "ধারা ৪৭: বিধি প্রণয়নের ক্ষমতা",
@@ -645,8 +645,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -657,8 +657,8 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
    "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
@@ -669,29 +669,28 @@
    "affects": "law",
    "last_ok": "2026-12-29T14:18:33+06:00",
    "last_change": null,
-   "fail_days": 3,
-   "last_fail": "2027-01-01",
+   "fail_days": 4,
+   "last_fail": "2027-01-02",
    "state": "unreachable",
-   "error": "ConnectTimeout: timed out"
+   "error": "ConnectError: [Errno 104] Connection reset by peer"
   },
   "notice/fee-caps": {
    "title": "fee-caps",
    "url": "https://bmet.madaripur.gov.bd/pages/notices/6995645ef2b99fa8d155fe91",
    "kind": "notice",
    "affects": "fees",
-   "last_ok": "2026-12-31T13:55:59+06:00",
+   "last_ok": "2027-01-02T13:42:04+06:00",
    "last_change": null,
-   "fail_days": 1,
-   "state": "unreachable",
-   "last_fail": "2027-01-01",
-   "error": "HTTP 500"
+   "fail_days": 0,
+   "state": "ok",
+   "error": ""
   },
   "notice/fee-order-2017": {
    "title": "fee-order-2017",
    "url": "https://bmet.jessore.gov.bd/pages/notices/6980da1ca31054345f1b0b6d",
    "kind": "notice",
    "affects": "fees",
-   "last_ok": "2027-01-01T14:11:45+06:00",
+   "last_ok": "2027-01-02T13:42:04+06:00",
    "last_change": null,
    "fail_days": 0,
    "state": "ok",
@@ -702,7 +701,7 @@
    "url": "https://bmet.madaripur.gov.bd/pages/notices/69956b6ff2b99fa8d157d151",
    "kind": "notice",
    "affects": "none",
-   "last_ok": "2027-01-01T14:11:45+06:00",
+   "last_ok": "2027-01-02T13:42:04+06:00",
    "last_change": null,
    "fail_days": 0,
    "state": "ok",
@@ -713,8 +712,8 @@
    "url": "https://probashi.gov.bd/pages/notices",
    "kind": "list",
    "affects": "none",
-   "last_ok": "2027-01-01T14:11:45+06:00",
-   "last_change": "2026-12-31T13:55:59+06:00",
+   "last_ok": "2027-01-02T13:42:04+06:00",
+   "last_change": "2027-01-02T13:42:04+06:00",
    "fail_days": 0,
    "state": "waiting",
    "error": ""
@@ -724,7 +723,7 @@
    "url": "https://bmet.gov.bd/",
    "kind": "list",
    "affects": "none",
-   "last_ok": "2027-01-01T14:11:45+06:00",
+   "last_ok": "2027-01-02T13:42:04+06:00",
    "last_change": null,
    "fail_days": 0,
    "state": "ok",
@@ -732,6 +731,23 @@
   }
  },
  "pending": [
+  {
+   "id": "notice:694033eb35ce18e1c056c24b",
+   "source": "list/ministry-notices",
+   "kind": "new_notice",
+   "title": "সভার নোটিশ (সিআইপি-২০২৬ সংক্রান্ত) ১৮-১১-২৫",
+   "url": "https://probashi.gov.bd/pages/notices/সভার-নোটিশ-সিআইপি-২০২৬-সংক্রান্ত-১৮-১১-২৫-949383-694033eb35ce18e1c056c24b",
+   "affects": "none",
+   "words": [
+    "নোটিশ"
+   ],
+   "detected_at": "2027-01-02T14:00:13+06:00",
+   "old": "",
+   "new": "সভার নোটিশ (সিআইপি-২০২৬ সংক্রান্ত) ১৮-১১-২৫",
+   "figures": [],
+   "new_hash": "694033eb35ce18e1c056c24b",
+   "uses": []
+  },
   {
    "id": "notice:694032da35ce18e1c05636fd",
    "source": "list/ministry-notices",
